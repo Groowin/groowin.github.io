@@ -583,7 +583,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 57 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 58 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -862,6 +862,18 @@ function drawCards(){
   const box=$('#cardList');if(!box)return;const cs=S.settings.cards||[];
   box.innerHTML=cs.length?cs.map(c=>{const B=BANKS[c.bank]||BANKS.Other;return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0"><i style="width:14px;height:14px;border-radius:5px;background:'+B.a+'"></i><div class="grow" style="flex:1">'+esc(c.name||B.n)+(c.last4?' <span class="t2">••'+esc(c.last4)+'</span>':'')+'</div><button class="btn ghost" data-act="delCard" data-id="'+esc(c.id)+'" aria-label="Өшіру" style="padding:6px 12px">Өшіру</button></div>'}).join(''):'';
 }
+function capitalData(){
+  const cs=S.settings.cards||[],last=new Map();
+  S.txs.forEach(t=>{if(t.bal==null||!isFinite(t.bal)||t.cat==='_x')return;const c=cardFor(t),k=c?'c:'+cs.indexOf(c):'b:'+(t.bank||'')+'|'+(t.card||'');const o=last.get(k);if(!o||t.ts>o.ts)last.set(k,{ts:t.ts,bal:t.bal,name:c?(c.name||(BANKS[c.bank]||BANKS.Other).n):(t.bank||'Карта')+(t.card?' ••'+t.card:'')})});
+  const arr=[...last.values()].sort((a,b)=>b.bal-a.bal);
+  return{total:arr.reduce((a,x)=>a+x.bal,0),arr,at:arr.length?Math.max.apply(null,arr.map(x=>x.ts)):0};
+}
+function capitalTile(){
+  const D=capitalData();
+  if(!D.arr.length)return '<article class="wcard"><div><p class="eyebrow"><span>Жалпы қаражат</span>'+ic('M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2')+'</p><div class="big" style="font-size:26px">Әзірге белгісіз</div></div><p class="sub2">Банк хабарламасында «Қолжетімді» сомасы келгенде, барлық картадағы жалпы қалдық осында көрінеді.</p></article>';
+  const lines=D.arr.slice(0,3).map(x=>'<div class="rrow" style="color:#fff"><span>'+esc(x.name)+'</span><b class="num">'+money(x.bal)+'</b></div>').join('');
+  return '<article class="wcard"><div><p class="eyebrow"><span>Жалпы қаражат</span>'+ic('M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2')+'</p><div class="big num">'+money(D.total)+'</div></div><div>'+lines+'</div><span class="wpill">'+D.arr.length+' шот · '+agoStr(D.at)+'</span></article>';
+}
 function viewHome(){
   if(!S.txs.length){
     return '<section class="card empty"><h2>Әзірге жазба жоқ</h2><div class="btns" style="justify-content:center"><button class="btn" data-act="add">Алғашқы шығынды қосу</button></div></section>';
@@ -903,7 +915,7 @@ function viewHome(){
   const catHtml=catRows.length?catRows.slice(0,4).map(([c,v])=>'<button class="row-btn" data-act="cat" data-cat="'+c+'" style="--cc:var(--c-'+c+')">'+dot(c)+'<div class="grow"><div class="t1">'+CATS[c].n+((S.settings.catLimits||{})[c]?' · лимиттің '+Math.round(v.sum/S.settings.catLimits[c]*100)+'%-ы':'')+'</div><div class="share"><i style="width:'+(v.sum/total*100).toFixed(1)+'%"></i></div></div><div style="text-align:right"><div class="amt num">'+money(v.sum)+'</div><div class="t2">'+Math.round(v.sum/total*100)+'% · '+v.n+' рет</div></div></button>').join(''):'<p class="note">Бұл айда шығын жоқ.</p>';
   let ins=insightsFor(out,total,y,m);
   const insHtml=(ins=alerts().concat(ins)).length?'<section class="card"><h2>Назар аударыңыз</h2><div class="ins">'+ins.slice(0,3).map(i=>'<div'+(i.bad?' class="warnb"':'')+'><b>'+esc(i.h)+'</b><span>'+esc(i.t)+'</span></div>').join('')+'</div></section>':'';
-  return monthBar()+'<div class="cards" id="cards">'+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>'+listenWarn()+updCard()+weekCard(false)+reviewCard()+sugCard()+onceCard()+normCard()+forecastHtml()+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
+  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+updCard()+weekCard(false)+reviewCard()+sugCard()+onceCard()+normCard()+forecastHtml()+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
    +(out.length?'<section class="card"><h2>Соңғы төлемдер</h2><div class="list">'+out.slice().sort((a,b)=>b.ts-a.ts).slice(0,4).map(rowHtml).join('')+'</div><div class="btns" style="margin-top:8px"><button class="btn ghost" data-act="tab" data-tab="history">Барлығы</button></div></section>':'')
    +'<section class="card"><h2>Санаттар</h2><div class="list">'+catHtml+'</div></section>'+subsCard()+insHtml+marketSection();
 }
