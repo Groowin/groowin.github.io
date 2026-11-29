@@ -107,6 +107,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .wcard.bk .nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;color:#fff}
 .wcard.bk .bal{font-size:26px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 .cards2{margin-top:0}
+.hsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--surface);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow)}.hsum div{display:flex;flex-direction:column;gap:2px;min-width:0}.hsum span{font-size:12px;color:var(--muted);font-weight:600}.hsum b{font-size:15px;overflow-wrap:anywhere}
 .qtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qtiles>.qt:only-child{grid-column:1/-1}
 .qt{all:unset;box-sizing:border-box;cursor:pointer;border-radius:24px;padding:16px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;overflow:hidden;animation:cardin .5s cubic-bezier(.2,.8,.2,1) both;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .qt:active{transform:scale(.97)}.qt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -538,7 +539,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
   <div class="scrim" data-act="close"></div>
   <div class="panel" role="dialog" aria-label="Жалпы қаражат">
     <div class="phead"><h2>Жалпы қаражат</h2><button class="icon-btn" data-act="close" aria-label="Жабу"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="card"><p class="note" id="capNote"></p><div class="chips" id="capList" style="flex-wrap:wrap;overflow:visible;margin:8px 0"></div><div class="addcard"><input class="field" id="capAmt" inputmode="numeric" placeholder="Қазір барлық шотта қанша, ₸" aria-label="Қазіргі жалпы қаражат, ₸"><button class="btn" data-act="capSave" type="button">Сақтау</button></div><p class="note">Банк қалдықтарын автоматты қосады. Ал барлық шот пен қолдағы ақшаның нақты қосындысын өзің білсең, төменге жазсаң, ол есепке негіз болады. Ескерту: тарихтағы кіріс пен шығыстың айырмасы қалдыққа тең емес, себебі қолданба тек жазылғанды көреді.</p><button class="btn ghost sm" data-act="capClear" type="button">Автоматты есепті өшіру</button></div>
+    <div class="card"><p class="note" id="capNote"></p><p class="note" id="capRec" style="margin:0 0 8px"></p><div class="chips" id="capList" style="flex-wrap:wrap;overflow:visible;margin:8px 0"></div><div class="addcard"><input class="field" id="capAmt" inputmode="numeric" placeholder="Қазір барлық шотта қанша, ₸" aria-label="Қазіргі жалпы қаражат, ₸"><button class="btn" data-act="capSave" type="button">Сақтау</button></div><p class="note">Банк қалдықтарын автоматты қосады. Ал барлық шот пен қолдағы ақшаның нақты қосындысын өзің білсең, төменге жазсаң, ол есепке негіз болады. Ескерту: тарихтағы кіріс пен шығыстың айырмасы қалдыққа тең емес, себебі қолданба тек жазылғанды көреді.</p><button class="btn ghost sm" data-act="capClear" type="button">Автоматты есепті өшіру</button></div>
   </div>
 </div>
 <div class="sheet" id="sheetPlan" hidden>
@@ -608,7 +609,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 66 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 67 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -912,12 +913,14 @@ function capitalData(){
     S.txs.forEach(t=>{if(t.ts<=cp.ts||OWN.has(t.id)||t.cat==='_x')return;n++;if(t.type==='in')inn+=t.amount;else out+=t.amount});
     Object.assign(D,{manual:true,base:cp.amount,bts:cp.ts,inn,out,n,total:cp.amount+inn-out,at:Date.now()});
   }
+  {let ri=0,ro=0;S.txs.forEach(t=>{if(OWN.has(t.id)||t.cat==='_x')return;if(t.type==='in')ri+=t.amount;else ro+=t.amount});D.recIn=ri;D.recOut=ro;D.open=D.total-(ri-ro)}
   return D;
 }
 function drawCapList(){
   const el=$('#capList');if(!el)return;const D=capitalData(),ex=S.settings.capEx||{};
   el.innerHTML=D.all.length?D.all.map(x=>'<button class="chip" data-act="capTog" data-k="'+esc(x.k)+'" aria-pressed="'+(!ex[x.k])+'" type="button">'+esc(x.name)+' · '+money(x.bal)+'</button>').join(''):'<p class="note">Банк хабарламасынан қалдық әлі келмеген.</p>';
   $('#capNote').textContent=D.manual?'Қолмен енгізілген: '+money(D.base)+' ('+dayLabel(D.bts).toLowerCase()+') + содан бергі кіріс '+money(D.inn)+' − шығыс '+money(D.out)+' = '+money(D.total)+'.':(D.arr.length?'Банк қалдықтарының қосындысы '+money(D.arr.reduce((a,x)=>a+x.bal,0))+(D.adj?' '+(D.adj>0?'+':'−')+' кейінгі қозғалыс '+money(Math.abs(D.adj))+' = '+money(D.total):'')+'. Бір шот екі рет есептелсе, оны төмендегі тізімнен өшір.':'Әзірге нақты жалпы сома белгісіз.');
+  const rc=$('#capRec');if(rc)rc.textContent=D.arr.length||D.manual?'Тарихпен сәйкестік: қолданбаға жазылған барлық кіріс '+money(D.recIn)+', шығыс '+money(D.recOut)+' (таза '+(D.recIn-D.recOut>=0?'+':'−')+money(Math.abs(D.recIn-D.recOut))+'). Жалпы қаражат осыдан өзгеше болса, айырмасы '+money(D.open)+' — қолданба жазуды бастамас бұрынғы қалдық. Яғни: '+money(D.open)+' + кіріс − шығыс = '+money(D.total)+'.':'';
 }
 function capitalTile(){
   const D=capitalData(),I=ic('M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2');
@@ -997,10 +1000,15 @@ function cardTiles(){
     const B=BANKS[c.bank]||BANKS.Other,sp=sumOf(out.filter(t=>cardFor(t)===c)),on=S.cardF===String(i);
     return '<button class="mcard" data-act="cardF" data-i="'+i+'" aria-pressed="'+on+'" type="button" style="--bk1:'+B.a+';--bk2:'+B.b+'"><span class="n">'+esc(c.name||B.n)+(c.last4?' ••'+esc(c.last4):'')+'</span><span class="v num">'+money(sp)+'</span><span class="s">'+(sp>0?'айда кетті':'бұл айда шығын жоқ')+'</span></button>'}).join('')+'</div>';
 }
+function histSum(){
+  const m=S.txs.filter(t=>inMonth(t.ts,S.y,S.m)&&!OWN.has(t.id)&&t.cat!=='_x');if(!m.length)return '';
+  const i=sumOf(m.filter(t=>t.type==='in')),o=sumOf(m.filter(t=>t.type==='out')),n=i-o;
+  return '<div class="hsum"><div><span>Кіріс</span><b class="num" style="color:var(--good)">+'+money(i)+'</b></div><div><span>Шығыс</span><b class="num">−'+money(o)+'</b></div><div><span>Таза</span><b class="num">'+(n>=0?'+':'−')+money(Math.abs(n))+'</b></div></div>';
+}
 function viewHistory(){
   const present=new Set(S.txs.filter(t=>inMonth(t.ts,S.y,S.m)).map(t=>t.cat));
   const chips='<button class="chip" data-act="filter" data-cat="all" aria-pressed="'+(S.filter==='all')+'">Барлығы</button>'+CAT_KEYS.filter(c=>present.has(c)||S.filter===c).map(c=>'<button class="chip" data-act="filter" data-cat="'+c+'" aria-pressed="'+(S.filter===c)+'">'+CATS[c].n+'</button>').join('');
-  return monthBar()+cardTiles()+'<input class="field" id="searchBox" type="search" placeholder="Іздеу: Magnum, такси…" value="'+esc(S.q)+'" aria-label="Іздеу"><div class="chips">'+chips+'</div><div id="hlist">'+historyList()+'</div>';
+  return monthBar()+cardTiles()+histSum()+'<input class="field" id="searchBox" type="search" placeholder="Іздеу: Magnum, такси…" value="'+esc(S.q)+'" aria-label="Іздеу"><div class="chips">'+chips+'</div><div id="hlist">'+historyList()+'</div>';
 }
 
 function forecast(){
@@ -1243,7 +1251,7 @@ function recurring(){
 function qaContext(){
   const T=new Date(),y=T.getFullYear(),m=T.getMonth();
   let s='Бүгін: '+dateVal(Date.now())+' ('+WD[T.getDay()]+'). Валюта: теңге.\nАйлар бойынша (шығыс / кіріс):\n';
-  for(let i=3;i>=0;i--){const d=new Date(y,m-i,1),yy=d.getFullYear(),mm=d.getMonth();s+=MONTHS[mm]+(i===0?' (өтіп жатыр, '+T.getDate()+' күн)':'')+': '+Math.round(sumOf(outIn(yy,mm)))+' / '+Math.round(sumOf(S.txs.filter(t=>t.type==='in'&&inMonth(t.ts,yy,mm))))+'\n'}
+  for(let i=3;i>=0;i--){const d=new Date(y,m-i,1),yy=d.getFullYear(),mm=d.getMonth();s+=MONTHS[mm]+(i===0?' (өтіп жатыр, '+T.getDate()+' күн)':'')+': '+Math.round(sumOf(outIn(yy,mm)))+' / '+Math.round(sumOf(S.txs.filter(t=>t.type==='in'&&!OWN.has(t.id)&&inMonth(t.ts,yy,mm))))+'\n'}
   s+='Санаттар бойынша, соңғы 3 ай (ескіден жаңаға):\n';
   new Set(S.txs.filter(t=>t.type==='out').map(t=>t.cat)).forEach(c=>{const row=[];for(let i=2;i>=0;i--){const d=new Date(y,m-i,1);row.push(Math.round(sumOf(outIn(d.getFullYear(),d.getMonth()).filter(t=>t.cat===c))))}if(row.some(v=>v))s+=CATS[c].n+': '+row.join(' / ')+'\n'});
   const since=startOfDay(Date.now())-90*DAY;
@@ -1273,6 +1281,7 @@ function qaContext(){
     const bc=groupBy(cm.filter(t=>t.bank),t=>t.bank+(t.card?' ••'+t.card:''));if(bc.size)s+='Осы айда карталар бойынша шығын: '+Array.from(bc.entries()).map(([k,v])=>k+' '+Math.round(v.sum)+' ₸').join('; ')+'.\n';
     const w=weekData(true);if(w)s+='Осы апта (дүйсенбіден): шығын '+Math.round(w.sa)+' ₸, өткен аптамен салыстырғанда '+(w.ch==null?'белгісіз':(w.ch>=0?'+':'')+w.ch+'%')+', күніне орта '+w.avg+' ₸'+(w.top?', ең көп '+CATS[w.top.k].n+' '+Math.round(w.top.v.sum)+' ₸':'')+'.\n';
     s+='Ескерту: «өз аударым» деп белгіленген жазбалар (картадан картаға) шығын мен кіріске есептелмейді.\n'}
+  {const C=capitalData();if(C.arr.length||C.manual)s+='Тарихпен сәйкестік: жазылған барлық кіріс '+Math.round(C.recIn)+' ₸, шығыс '+Math.round(C.recOut)+' ₸ (өз аударымсыз). Жалпы қаражат '+Math.round(C.total)+' ₸ = қолданба жазбас бұрынғы қалдық '+Math.round(C.open)+' ₸ + кіріс − шығыс. Жалпы қаражат туралы сұраса, осыны қолдан: кіріс пен шығыстың айырмасын жалпы қаражат деп атама.\n'}
   s+='Соңғы жазбалар (id | күні | орын | сома | санат | түрі):\n'+S.txs.slice().sort((a,b)=>b.ts-a.ts).slice(0,40).map(t=>t.id+' | '+dateVal(t.ts)+' | '+t.merchant+' | '+Math.round(t.amount)+' | '+CATS[t.cat].n+'('+t.cat+') | '+(t.type==='in'?'кіріс':'шығыс')+(OWN.has(t.id)?' | өз аударым':'')).join('\n');
   return s;
 }
