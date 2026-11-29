@@ -591,7 +591,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 64 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 65 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -881,7 +881,14 @@ function capitalData(){
   const cs=S.settings.cards||[],last=new Map();
   S.txs.forEach(t=>{if(t.bal==null||!isFinite(t.bal)||t.cat==='_x')return;const c=cardFor(t),k=c?'c:'+cs.indexOf(c):'b:'+(t.bank||'')+'|'+(t.card||'');const o=last.get(k);if(!o||t.ts>o.ts)last.set(k,{ts:t.ts,bal:t.bal,name:c?(c.name||(BANKS[c.bank]||BANKS.Other).n):(t.bank||'Банк картасы')+(t.card?' ••'+t.card:'')})});
   const arr=[...last.values()].sort((a,b)=>b.bal-a.bal);
-  const D={total:arr.reduce((a,x)=>a+x.bal,0),arr,at:arr.length?Math.max.apply(null,arr.map(x=>x.ts)):0,manual:false};
+  const D={total:arr.reduce((a,x)=>a+x.bal,0),arr,at:arr.length?Math.max.apply(null,arr.map(x=>x.ts)):0,manual:false,adj:0};
+  if(arr.length){
+    const kOf=t=>{const c=cardFor(t);return c?'c:'+cs.indexOf(c):((t.bank||t.card)?'b:'+(t.bank||'')+'|'+(t.card||''):null)};
+    let adj=0;
+    S.txs.forEach(t=>{if(t.bal!=null||OWN.has(t.id)||t.cat==='_x')return;const sg=t.type==='in'?1:-1,k=kOf(t);
+      if(k){const v=last.get(k);if(v&&t.ts>v.ts)adj+=sg*t.amount}else if(t.ts>D.at)adj+=sg*t.amount});
+    D.adj=adj;D.total+=adj;
+  }
   const cp=S.settings.cap;
   if(cp&&isFinite(cp.amount)&&cp.ts){
     let inn=0,out=0,n=0;
@@ -898,7 +905,7 @@ function capitalTile(){
     return '<article class="wcard" data-act="capEdit" role="button" tabindex="0">'+head+'<div class="big num">'+money(D.total)+'</div></div><div>'+row('Бастапқы · '+esc(dayLabel(D.bts).toLowerCase()),money(D.base))+row('Содан бері',(d>=0?'+':'−')+money(Math.abs(d)))+'</div><span class="wpill">Автоматты есеп · түзету</span></article>';
   }
   if(!D.arr.length)return '<article class="wcard" data-act="capEdit" role="button" tabindex="0">'+head+'<div class="big" style="font-size:26px">Қалдықты енгізіңіз</div></div><p class="sub2">Қазіргі жалпы соманы бір рет жазыңыз, әрі қарай ол кіріс пен шығысқа қарай өзі жаңарады.</p><span class="wpill">Енгізу</span></article>';
-  const lines=D.arr.slice(0,3).map(x=>'<div class="rrow" style="color:#fff"><span>'+esc(x.name)+'</span><b class="num">'+money(x.bal)+'</b></div>').join('');
+  const lines=D.arr.slice(0,2).map(x=>'<div class="rrow" style="color:#fff"><span>'+esc(x.name)+'</span><b class="num">'+money(x.bal)+'</b></div>').join('')+(D.adj?'<div class="rrow" style="color:#fff"><span>Кейінгі қозғалыс</span><b class="num">'+(D.adj>0?'+':'−')+money(Math.abs(D.adj))+'</b></div>':'');
   return '<article class="wcard" data-act="capEdit" role="button" tabindex="0">'+head+'<div class="big num">'+money(D.total)+'</div></div><div>'+lines+'</div><span class="wpill">Тек '+D.arr.length+' шот · басып түзет</span></article>';
 }
 function viewHome(){
@@ -942,9 +949,9 @@ function viewHome(){
   const catHtml=catRows.length?catRows.slice(0,4).map(([c,v])=>'<button class="row-btn" data-act="cat" data-cat="'+c+'" style="--cc:var(--c-'+c+')">'+dot(c)+'<div class="grow"><div class="t1">'+CATS[c].n+((S.settings.catLimits||{})[c]?' · лимиттің '+Math.round(v.sum/S.settings.catLimits[c]*100)+'%-ы':'')+'</div><div class="share"><i style="width:'+(v.sum/total*100).toFixed(1)+'%"></i></div></div><div style="text-align:right"><div class="amt num">'+money(v.sum)+'</div><div class="t2">'+Math.round(v.sum/total*100)+'% · '+v.n+' рет</div></div></button>').join(''):'<p class="note">Бұл айда шығын жоқ.</p>';
   let ins=insightsFor(out,total,y,m);
   const insHtml=(ins=alerts().concat(ins)).length?'<section class="card"><h2>Назар аударыңыз</h2><div class="ins">'+ins.slice(0,3).map(i=>'<div'+(i.bad?' class="warnb"':'')+'><b>'+esc(i.h)+'</b><span>'+esc(i.t)+'</span></div>').join('')+'</div></section>':'';
-  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+updCard()+reviewCard()+sugCard()+onceCard()+normCard()+forecastHtml()+weekCard(false)+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
+  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+askCard()+updCard()+reviewCard()+sugCard()+onceCard()+normCard()+forecastHtml()+weekCard(false)+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
    +(out.length?'<section class="card"><h2>Соңғы төлемдер</h2><div class="list">'+out.slice().sort((a,b)=>b.ts-a.ts).slice(0,4).map(rowHtml).join('')+'</div><div class="btns" style="margin-top:8px"><button class="btn ghost" data-act="tab" data-tab="history">Барлығы</button></div></section>':'')
-   +'<section class="card"><h2>Санаттар</h2><div class="list">'+catHtml+'</div></section>'+subsCard()+insHtml+marketSection();
+   +'<section class="card"><h2>Санаттар</h2><div class="list">'+catHtml+'</div></section>'+marketSection()+subsCard()+insHtml;
 }
 function rowHtml(t){
   return '<button class="row-btn" data-act="edit" data-id="'+esc(t.id)+'" style="--cc:var(--c-'+t.cat+')">'+dot(t.cat)+'<div class="grow"><div class="t1">'+esc(t.merchant)+'</div><div class="t2">'+CATS[t.cat].n+(t.bank?' · '+esc(t.bank)+(t.card?' ••'+esc(t.card):''):'')+(OWN.has(t.id)?' · Өз аударым':(t.pay==='nfc'?' · NFC':''))+'</div></div><div class="amt num '+(t.type==='in'?'in':'')+'">'+(t.type==='in'?'+':'−')+money(t.amount)+'</div></button>';
@@ -1236,7 +1243,7 @@ function qaContext(){
   {const a=todayAllow();if(a)s+='Бүгінгі күндік норма (лимиттен): '+Math.round(a.allow)+' ₸, бүгін жұмсалды '+Math.round(a.sp)+' ₸, қалды '+Math.round(a.left)+' ₸.\n'}
   {const pts=mkSeries(7);if(pts){const g=x=>x.kzt/x.xau/31.1035,b=x=>1/x.btc,f=pts[0],l=pts[pts.length-1];s+='Нарық (күндік дерек, 7 күн): алтын 1 г ≈ '+Math.round(g(l))+' ₸ ('+(g(l)>=g(f)?'+':'')+((g(l)/g(f)-1)*100).toFixed(1)+'%), Bitcoin ≈ $'+Math.round(b(l))+' ('+(b(l)>=b(f)?'+':'')+((b(l)/b(f)-1)*100).toFixed(1)+'%).\n'}}
   if(S.rates&&Date.now()-S.rates.t<7200e3)s+='Курс (теңге): 1 USD = '+fx(S.rates.USD)+'; 1 EUR = '+fx(S.rates.EUR)+'; 1 RUB = '+fx(S.rates.RUB)+'; 1 CNY = '+fx(S.rates.CNY)+'.\n';
-  {const C=capitalData();s+=C.manual?'Жалпы қаражат (басты бет): '+Math.round(C.total)+' ₸. Есеп: қолданушы '+dateVal(C.bts)+' күні '+Math.round(C.base)+' ₸ деп енгізді, содан бергі кіріс +'+Math.round(C.inn)+' ₸, шығыс −'+Math.round(C.out)+' ₸.\n':C.arr.length?'Нақты қалдық (банк хабарламасындағы «Қолжетімді» сомасы бойынша, басты беттегі «Жалпы қаражат» плиткасы): барлығы '+Math.round(C.total)+' ₸; шоттар: '+C.arr.map(x=>x.name+' '+Math.round(x.bal)+' ₸').join('; ')+'. Хабарлама келмеген шоттардың қалдығы белгісіз.\n':'Нақты қалдық белгісіз: банк хабарламасында қалдық (Қолжетімді) әлі келмеген.\n'}
+  {const C=capitalData();s+=C.manual?'Жалпы қаражат (басты бет): '+Math.round(C.total)+' ₸. Есеп: қолданушы '+dateVal(C.bts)+' күні '+Math.round(C.base)+' ₸ деп енгізді, содан бергі кіріс +'+Math.round(C.inn)+' ₸, шығыс −'+Math.round(C.out)+' ₸.\n':C.arr.length?'Нақты қалдық (банк хабарламасындағы «Қолжетімді» сомасы бойынша, басты беттегі «Жалпы қаражат» плиткасы): барлығы '+Math.round(C.total)+' ₸; шоттар: '+C.arr.map(x=>x.name+' '+Math.round(x.bal)+' ₸').join('; ')+(C.adj?' Банк қалдығынан кейінгі жазылған қозғалыс '+Math.round(C.adj)+' ₸ ескерілген, жалпы '+Math.round(C.total)+' ₸.':'')+' Хабарлама келмеген шоттардың қалдығы белгісіз.\n':'Нақты қалдық белгісіз: банк хабарламасында қалдық (Қолжетімді) әлі келмеген.\n'}
   s+='Соңғы жазбалар (id | күні | орын | сома | санат | түрі):\n'+S.txs.slice().sort((a,b)=>b.ts-a.ts).slice(0,40).map(t=>t.id+' | '+dateVal(t.ts)+' | '+t.merchant+' | '+Math.round(t.amount)+' | '+CATS[t.cat].n+'('+t.cat+') | '+(t.type==='in'?'кіріс':'шығыс')).join('\n');
   return s;
 }
@@ -1643,7 +1650,7 @@ async function weeklyEnsure(){
 const MK_KEYS=['kzt','eur','rub','cny','xau','btc','eth'];
 const MK_ITEMS=[
   {n:'USD',u:'₸',v:r=>r.kzt},{n:'EUR',u:'₸',v:r=>r.kzt/r.eur},
-  {n:'100 RUB',u:'₸',v:r=>r.kzt/r.rub*100},{n:'CNY',u:'₸',v:r=>r.kzt/r.cny},
+  {n:'RUB',u:'₸',v:r=>r.kzt/r.rub},{n:'CNY',u:'₸',v:r=>r.kzt/r.cny},
   {n:'Алтын, 1 г',u:'₸',v:r=>r.kzt/r.xau/31.1035},{n:'Bitcoin',u:'$',v:r=>1/r.btc,big:1}
 ];
 const MK={busy:false,ok:false};
@@ -1721,9 +1728,17 @@ async function updCheck(){
     lsSet('aq.v1.upd',{t:Date.now(),n,url,mine,dis:U.dis||0});UPD.n=n>mine?n:0;UPD.url=url;if(S.tab==='home')render();
   }catch(e){}
 }
+function askTx(){
+  const A=lsGet('aq.v1.ask',{}),lim=Date.now()-10*DAY;
+  return S.txs.filter(t=>t.type==='in'&&t.src!=='manual'&&!t.own&&!OWN.has(t.id)&&t.ts>lim&&!A[t.id]&&t.amount>=1000&&(OWN_GENERIC.test(String(t.merchant||'').trim())||/^кіріс$/i.test(String(t.merchant||'').trim()))).sort((a,b)=>b.ts-a.ts)[0];
+}
+function askCard(){
+  const t=askTx();if(!t)return '';
+  return '<section class="card" style="background:var(--accent-soft)"><h2>Бұл ақша не үшін түсті?</h2><p class="note" style="margin:4px 0 10px"><b>+'+money(t.amount)+'</b>'+(t.bank?' · '+esc(t.bank)+(t.card?' ••'+esc(t.card):''):'')+' · '+esc(dayLabel(t.ts).toLowerCase())+'. Өз шотыңнан аударған болсаң, ол табысқа қосылмайды.</p><div class="btns"><button class="btn" data-act="askOwn" data-id="'+esc(t.id)+'" type="button">Өз шотымнан</button><button class="btn ghost" data-act="askIn" data-id="'+esc(t.id)+'" type="button">Табыс</button></div></section>';
+}
 function updCard(){
   const U=lsGet('aq.v1.upd',null);if(!UPD.n||!U||(U.dis||0)>=UPD.n)return '';
-  return '<section class="card" style="background:var(--accent-soft)"><h2>Жаңа нұсқа бар</h2><p class="note" style="margin:4px 0 10px">Жаңартсаңыз, жаңа мүмкіндіктер келеді. Деректеріңіз сақталады: жүктеп, үстінен орната салыңыз.</p><div class="btns"><a class="btn" href="'+esc(UPD.url)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Жаңарту</a><button class="btn ghost" data-act="updHide" type="button">Кейін</button></div></section>';
+  return '<section class="card" style="background:var(--accent-soft)"><h2>Жаңа нұсқа бар</h2><p class="note" style="margin:4px 0 10px">Жаңартсаңыз, жаңа мүмкіндіктер келеді (орнатылған №'+esc(String(U.mine||'?'))+', жаңасы №'+esc(String(UPD.n))+'). Деректеріңіз сақталады: жүктеп, үстінен орната салыңыз.</p><div class="btns"><a class="btn" data-act="updGo" href="'+esc(UPD.url)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Жаңарту</a><button class="btn ghost" data-act="updHide" type="button">Кейін</button></div></section>';
 }
 
 /* ---------- Жаңалықтар ---------- */
@@ -1779,7 +1794,7 @@ async function newsLoad(force){
 const agoStr=ts=>{if(!ts)return '';const m=Math.round((Date.now()-ts)/6e4);return m<60?Math.max(1,m)+' мин бұрын':m<1440?Math.round(m/60)+' сағ бұрын':Math.round(m/1440)+' күн бұрын'};
 function newsStats(){
   const pts=mkSeries(7),L=lsGet('aq.v1.mkl',null);if(!pts)return '';
-  const pick=S.newsR==='kz'?['USD','EUR','100 RUB']:['Алтын, 1 г','Bitcoin','EUR'];
+  const pick=S.newsR==='kz'?['USD','EUR','RUB']:['Алтын, 1 г','Bitcoin','EUR'];
   return '<div class="nstats">'+pick.map(n=>{const it=MK_ITEMS.find(x=>x.n===n);if(!it)return '';const vs=pts.map(it.v).filter(x=>isFinite(x)&&x>0);if(vs.length<2)return '';
     const last=vs[vs.length-1],first=vs[0],ch=(last/first-1)*100,up=ch>=0;
     return '<div class="nstat"><div class="a">'+n+'</div><div class="b">'+(it.u==='$'?'$':'')+fx(last)+(it.u==='₸'?' ₸':'')+'</div><div class="c" style="color:'+(up?'var(--good)':'var(--bad)')+'">'+(up?'▲ ':'▼ ')+Math.abs(Math.round(ch*10)/10)+'% · 7 күн</div></div>'}).join('')+'</div>';
@@ -2146,6 +2161,9 @@ document.addEventListener('click',e=>{
     case 'loanPay':{const L=(S.settings.loans||[]).map(l=>l.id===b.dataset.id?Object.assign({},l,{left:Math.max(0,l.left-l.monthly),paid:ymOf(Date.now())}):l);S.settings=Object.assign({},S.settings,{loans:L});saveSettings();render();toast('Төлем белгіленді');break}
     case 'reviewShare':{const txt=window.__review||'';let ok=false;try{if(window.UnemNative&&window.UnemNative.share){window.UnemNative.share(txt);ok=true}}catch(e){}if(!ok&&navigator.share){navigator.share({text:txt}).catch(()=>{});ok=true}if(!ok){try{navigator.clipboard.writeText(txt);toast('Көшірілді')}catch(e){}}break}
     case 'weekAi':weekAi();break;
+    case 'askOwn':{const t=S.txs.find(x=>x.id===b.dataset.id);if(t){const A=lsGet('aq.v1.ask',{});A[t.id]=1;lsSet('aq.v1.ask',A);saveTx(Object.assign({},t,{own:true})).then(()=>{render();toast('Өз аударым деп белгіленді, табысқа қосылмайды')})}break}
+    case 'askIn':{const A=lsGet('aq.v1.ask',{});A[b.dataset.id]=1;lsSet('aq.v1.ask',A);render();break}
+    case 'updGo':{const U=lsGet('aq.v1.upd',{});U.dis=UPD.n;lsSet('aq.v1.upd',U);break}
     case 'updHide':{const U=lsGet('aq.v1.upd',{});U.dis=UPD.n;lsSet('aq.v1.upd',U);render();break}
     case 'newsR':S.newsR=b.dataset.v==='w'?'w':'kz';S.newsT='all';lsSet('aq.v1.nr',S.newsR);render();break
     case 'newsT':S.newsT=b.dataset.v;render();break
