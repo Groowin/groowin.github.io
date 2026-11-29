@@ -535,6 +535,14 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     <div id="infoBody"></div>
   </div>
 </div>
+<div class="sheet" id="sheetStmt" hidden>
+  <div class="scrim" data-act="close"></div>
+  <div class="panel" role="dialog" aria-label="Банк үзінді-көшірмесі">
+    <div class="phead"><h2>Банк үзінді-көшірмесі</h2><button class="icon-btn" data-act="close" aria-label="Жабу"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="card"><p class="note" style="margin:0 0 10px">Банктің PDF немесе CSV үзінді-көшірмесін таңдаңыз. Файл телефоннан шықпайды, қолданба өзі оқиды, қайталанатын жазбаларды өткізіп жібереді де, қосар алдында көрсетеді.</p><input type="file" id="stFile" class="field" accept=".pdf,.csv,.txt,application/pdf,text/csv,text/plain"><p class="note" id="stStat" style="margin:10px 0 0"></p><div id="stList"></div><div class="btns" style="margin-top:10px"><button class="btn" id="stGo" data-act="stImport" type="button" hidden>Қосу</button></div></div>
+    <div class="card" style="margin-top:12px"><p class="note" style="margin:0 0 8px"><b>Ай сайын еске салу</b>: айдың қай күні үзінді-көшірмені жүктеу керегін еске салады (0 — өшірулі).</p><div class="addcard"><input class="field" id="stDay" inputmode="numeric" placeholder="Күні, 1–28" aria-label="Еске салу күні"><button class="btn" data-act="stDay" type="button">Сақтау</button></div></div>
+  </div>
+</div>
 <div class="sheet" id="sheetCap" hidden>
   <div class="scrim" data-act="close"></div>
   <div class="panel" role="dialog" aria-label="Жалпы қаражат">
@@ -609,7 +617,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 68 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 69 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -964,7 +972,7 @@ function viewHome(){
   const catHtml=catRows.length?catRows.slice(0,4).map(([c,v])=>'<button class="row-btn" data-act="cat" data-cat="'+c+'" style="--cc:var(--c-'+c+')">'+dot(c)+'<div class="grow"><div class="t1">'+CATS[c].n+((S.settings.catLimits||{})[c]?' · лимиттің '+Math.round(v.sum/S.settings.catLimits[c]*100)+'%-ы':'')+'</div><div class="share"><i style="width:'+(v.sum/total*100).toFixed(1)+'%"></i></div></div><div style="text-align:right"><div class="amt num">'+money(v.sum)+'</div><div class="t2">'+Math.round(v.sum/total*100)+'% · '+v.n+' рет</div></div></button>').join(''):'<p class="note">Бұл айда шығын жоқ.</p>';
   let ins=insightsFor(out,total,y,m);
   const insHtml=(ins=alerts().concat(ins)).length?'<section class="card"><h2>Назар аударыңыз</h2><div class="ins">'+ins.slice(0,3).map(i=>'<div'+(i.bad?' class="warnb"':'')+'><b>'+esc(i.h)+'</b><span>'+esc(i.t)+'</span></div>').join('')+'</div></section>':'';
-  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+askCard()+updCard()+reviewCard()+sugCard()+onceCard()+normCard()+homeTiles()+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
+  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+askCard()+stRemind()+updCard()+reviewCard()+sugCard()+onceCard()+normCard()+homeTiles()+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
    +(out.length?'<section class="card"><h2>Соңғы төлемдер</h2><div class="list">'+out.slice().sort((a,b)=>b.ts-a.ts).slice(0,4).map(rowHtml).join('')+'</div><div class="btns" style="margin-top:8px"><button class="btn ghost" data-act="tab" data-tab="history">Барлығы</button></div></section>':'')
    +'<section class="card"><h2>Санаттар</h2><div class="list">'+catHtml+'</div></section>'+marketSection()+subsCard();
 }
@@ -990,6 +998,79 @@ function cardTiles(){
     const B=BANKS[c.bank]||BANKS.Other,sp=sumOf(out.filter(t=>cardFor(t)===c)),on=S.cardF===String(i);
     return '<button class="mcard" data-act="cardF" data-i="'+i+'" aria-pressed="'+on+'" type="button" style="--bk1:'+B.a+';--bk2:'+B.b+'"><span class="n">'+esc(c.name||B.n)+(c.last4?' ••'+esc(c.last4):'')+'</span><span class="v num">'+money(sp)+'</span><span class="s">'+(sp>0?'айда кетті':'бұл айда шығын жоқ')+'</span></button>'}).join('')+'</div>';
 }
+/* ---- Банк үзінді-көшірмесі ---- */
+const ST={rows:[]};
+function loadScript(u){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.appendChild(e)})}
+async function pdfText(file){
+  const V='3.11.174',B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+V+'/';
+  if(!window.pdfjsLib){await loadScript(B+'pdf.min.js');const w=await (await fetch(B+'pdf.worker.min.js')).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}))}
+  const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];
+  for(let p=1;p<=doc.numPages;p++){
+    const tc=await (await doc.getPage(p)).getTextContent(),rows=new Map();
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=Math.round(it.transform[5]/4);const a=rows.get(y)||[];a.push({x:it.transform[4],s:it.str});rows.set(y,a)});
+    Array.from(rows.keys()).sort((a,b)=>b-a).forEach(y=>out.push(rows.get(y).sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim()));
+  }
+  return out;
+}
+async function stFileText(file){
+  if(/\.pdf$/i.test(file.name)||file.type==='application/pdf')return pdfText(file);
+  const buf=await file.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);
+  if((t.match(/�/g)||[]).length>5)t=new TextDecoder('windows-1251').decode(buf);
+  return t.split(/\r?\n/).map(l=>l.replace(/[;\t]+/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+}
+const ST_DATE=/(?:^|\D)(\d{2})[.\/](\d{2})[.\/](\d{4}|\d{2})(?!\d)|(?:^|\D)(\d{4})-(\d{2})-(\d{2})(?!\d)/;
+const ST_AMT=/([+\-−–])?\s*(\d{1,3}(?:[  ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(₸|тг|тенге|kzt)?/gi;
+function stParse(lines){
+  const rows=[];
+  lines.forEach(line=>{
+    const dm=line.match(ST_DATE);if(!dm)return;
+    let y,m,d;if(dm[1]){d=+dm[1];m=+dm[2];y=+dm[3];if(y<100)y+=2000}else{y=+dm[4];m=+dm[5];d=+dm[6]}
+    if(!(m>=1&&m<=12&&d>=1&&d<=31&&y>=2000&&y<=2100))return;
+    const rest=line.replace(dm[0].replace(/^\D/,''),' ').replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g,' ');
+    if(/(остаток|баланс|итого|всего|қалдық|барлығы|доступно)/i.test(rest)&&!/(покупка|перевод|пополнение|оплата)/i.test(rest))return;
+    let best=null,m2;ST_AMT.lastIndex=0;
+    while((m2=ST_AMT.exec(rest))){const v=parseFloat(m2[2].replace(/[  ]/g,'').replace(',','.'));if(!(v>0))continue;const score=(m2[3]?2:0)+(m2[1]?2:0)+(/[.,]\d{2}$/.test(m2[2])?1:0);if(!best||score>best.score)best={v,sign:m2[1]||'',score,text:m2[0]}}
+    if(!best||best.score<1)return;
+    const det=rest.replace(best.text,' ').replace(/\s+/g,' ').trim();
+    const low=rest.toLowerCase();let type;
+    if(/[\-−–]/.test(best.sign))type='out';else if(best.sign==='+')type='in';
+    else type=isIncome(rest,low)?'in':'out';
+    const ts=new Date(y,m-1,d,12,0,0).getTime();
+    const p=parseLine(det+' '+Math.round(best.v)+' ₸',S.settings.rules||{},ts)||{};
+    rows.push({ts,amount:best.v,type,merchant:(p.merchant||det||'Үзінді-көшірме').slice(0,48),cat:type==='in'?'income':(p.cat||'other'),bank:p.bank||'',card:p.card||'',src:'stmt'});
+  });
+  // қайталануды белгілеу: құрамында бірдей күн+сома+түр бар жазбалар
+  const have=new Map();S.txs.forEach(t=>{const k=startOfDay(t.ts)+'|'+Math.round(t.amount)+'|'+t.type;have.set(k,(have.get(k)||0)+1)});
+  rows.forEach(r=>{const k=startOfDay(r.ts)+'|'+Math.round(r.amount)+'|'+r.type,c=have.get(k)||0;if(c>0){r.dup=true;have.set(k,c-1)}});
+  return rows;
+}
+function stDraw(){
+  const R=ST.rows,nw=R.filter(r=>!r.dup),i=sumOf(nw.filter(r=>r.type==='in')),o=sumOf(nw.filter(r=>r.type==='out'));
+  $('#stStat').textContent=R.length?'Табылды: '+R.length+' жазба. Жаңасы: '+nw.length+' (кіріс +'+money(i)+', шығыс −'+money(o)+'), қайталанғаны: '+(R.length-nw.length)+', ол өткізіледі.':'';
+  $('#stList').innerHTML=nw.slice(0,6).map(r=>'<div class="rrow" style="gap:10px;justify-content:space-between"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(dayLabel(r.ts))+' · '+esc(r.merchant)+'</span><b class="num">'+(r.type==='in'?'+':'−')+money(r.amount)+'</b></div>').join('')+(nw.length>6?'<p class="note" style="margin:6px 0 0">…тағы '+(nw.length-6)+' жазба</p>':'');
+  $('#stGo').hidden=!nw.length;$('#stGo').textContent=nw.length+' жазбаны қосу';
+}
+async function stLoad(file){
+  const st=$('#stStat');ST.rows=[];$('#stList').innerHTML='';$('#stGo').hidden=true;st.textContent='Оқып жатырмын…';
+  try{
+    const lines=await stFileText(file);
+    if(!lines.length){st.textContent='Файлдан мәтін табылмады. Скан сурет болса, оқи алмаймын, банктен PDF немесе CSV алыңыз.';return}
+    ST.rows=stParse(lines);
+    if(!ST.rows.length){st.textContent='Жазбалар танылмады. Файлда күні мен сомасы бар жолдар болуы керек. Банк атын айтып, файлдың бір бөлігін жіберсең, қолдауды қосамын.';return}
+    stDraw();
+  }catch(e){st.textContent='Файлды оқу мүмкін болмады'+(/script|fetch|Network/i.test(String(e&&e.message))?' (PDF оқитын құрал жүктелмеді, интернетті тексеріңіз)':'')+'.'}
+}
+async function stImport(){
+  const nw=ST.rows.filter(r=>!r.dup);if(!nw.length)return;$('#stGo').disabled=true;let n=0;
+  for(const p of nw){const t={id:uid(),ts:p.ts,amount:p.amount,type:p.type,cat:p.cat,merchant:p.merchant,src:'stmt'};if(p.bank)t.bank=p.bank;if(p.card)t.card=p.card;if(await saveTx(t))n++}
+  const T=new Date();lsSet('aq.v1.stlast',T.getFullYear()+'-'+T.getMonth());ST.rows=[];$('#stGo').disabled=false;closeSheets();toast(n+' жазба қосылды');
+}
+function stRemind(){
+  const d=+S.settings.stDay||0;if(!d)return '';const T=new Date(),ym=T.getFullYear()+'-'+T.getMonth();
+  if(T.getDate()<d||lsGet('aq.v1.stlast','')===ym||lsGet('aq.v1.stlater','')===T.toDateString())return '';
+  return '<section class="card" style="background:var(--accent-soft)"><h2>Үзінді-көшірмені жүктеу уақыты</h2><p class="note" style="margin:4px 0 10px">Банктен осы айдың үзінді-көшірмесін алып жүктесең, барлық шығын мен кіріс дәл болады.</p><div class="btns"><button class="btn" data-act="stmt" type="button">Жүктеу</button><button class="btn ghost" data-act="stLater" type="button">Кейін</button></div></section>';
+}
+function stBtn(){return '<button class="btn ghost sm" data-act="stmt" type="button" style="align-self:flex-start">'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+' Банк үзінді-көшірмесін жүктеу</button>'}
 function histSum(){
   const m=S.txs.filter(t=>inMonth(t.ts,S.y,S.m)&&!OWN.has(t.id)&&t.cat!=='_x');if(!m.length)return '';
   const i=sumOf(m.filter(t=>t.type==='in')),o=sumOf(m.filter(t=>t.type==='out')),n=i-o;
@@ -998,7 +1079,7 @@ function histSum(){
 function viewHistory(){
   const present=new Set(S.txs.filter(t=>inMonth(t.ts,S.y,S.m)).map(t=>t.cat));
   const chips='<button class="chip" data-act="filter" data-cat="all" aria-pressed="'+(S.filter==='all')+'">Барлығы</button>'+CAT_KEYS.filter(c=>present.has(c)||S.filter===c).map(c=>'<button class="chip" data-act="filter" data-cat="'+c+'" aria-pressed="'+(S.filter===c)+'">'+CATS[c].n+'</button>').join('');
-  return monthBar()+cardTiles()+histSum()+'<input class="field" id="searchBox" type="search" placeholder="Іздеу: Magnum, такси…" value="'+esc(S.q)+'" aria-label="Іздеу"><div class="chips">'+chips+'</div><div id="hlist">'+historyList()+'</div>';
+  return monthBar()+cardTiles()+histSum()+stBtn()+'<input class="field" id="searchBox" type="search" placeholder="Іздеу: Magnum, такси…" value="'+esc(S.q)+'" aria-label="Іздеу"><div class="chips">'+chips+'</div><div id="hlist">'+historyList()+'</div>';
 }
 
 function forecast(){
@@ -1856,6 +1937,7 @@ function viewNews(){
   let h='<div class="nhead"><h2>Жаңалықтар</h2>'+ref+'</div><div class="seg"><button data-act="newsR" data-v="kz" aria-pressed="'+(R==='kz')+'" type="button">Қазақстан</button><button data-act="newsR" data-v="w" aria-pressed="'+(R==='w')+'" type="button">Әлем</button></div>';
   h+=newsStats();
   h+='<div class="nchips"><button class="chip" data-act="newsT" data-v="all" aria-pressed="'+(S.newsT==='all')+'" type="button">Барлығы</button>'+ks.map(x=>'<button class="chip" data-act="newsT" data-v="'+x.k+'" aria-pressed="'+(S.newsT===x.k)+'" type="button">'+x.n+'</button>').join('')+'</div>';
+  if(items.length&&aiAvail()&&!wtxt&&!NWS.why[R]&&!(NWS.wt&&NWS.wt[R]&&Date.now()-NWS.wt[R]<90e3)){NWS.wt=NWS.wt||{};NWS.wt[R]=Date.now();setTimeout(newsWhy,0)}
   if(items.length&&aiAvail())h+=wtxt?'<div class="nwhy"><b>ЖИ қысқаша</b>'+esc(wtxt)+'</div>':'<div class="btns" style="margin:0 0 10px"><button class="btn ghost" data-act="newsWhy" type="button">'+(NWS.why[R]?'Ойланып жатыр…':'ЖИ: не болып жатыр, қысқаша түсіндір')+'</button></div>';
   if(items.length)h+=items.map(a=>'<a class="nitem" href="'+esc(a.u)+'" target="_blank" rel="noopener noreferrer"><span class="tg">'+esc(a.tg)+'</span><div class="tt">'+esc(a.t)+'</div><div class="mt">'+esc(a.s)+(a.s&&a.ts?' · ':'')+agoStr(a.ts)+'</div></a>').join('');
   else if(NWS.busy)h+='<div class="nskel"></div><div class="nskel"></div><div class="nskel"></div>';
@@ -1869,9 +1951,10 @@ async function newsWhy(){
   ks.forEach(x=>(C.d[x.k]||[]).slice(0,3).forEach(a=>heads.push('['+x.n+'] '+a.t)));if(heads.length<3)return;
   NWS.why[R]=1;render();
   try{
-    const p='Төмендегі жаңалық тақырыптарына қарап, қарапайым адамға (ақшасын санайтын мұғалімге) қазақша 3 қысқа сөйлеммен түсіндір: не болып жатыр және оның қалтаға әсері қандай болуы мүмкін. Тек тақырыптардағы деректі қолдан, цифр ойдан қоспа, кеңесті мұқият айт. Тізім, белгі жоқ, қарапайым мәтін. Әр сөйлемді толық аяқта.\n\n'+heads.join('\n');
-    const t=await groqChat(k,m=>({model:m,temperature:0.2,max_tokens:600,messages:[{role:'user',content:p}]}));
-    const wk=R+new Date().toISOString().slice(0,10);const nw={};nw[wk]=String(t).replace(/[*#_`]/g,'').trim().slice(0,1600);lsSet('aq.v1.nwhy2',nw);
+    const p='Төмендегі жаңалық тақырыптарына қарап, ақшасын санайтын қарапайым адамға (мұғалімге) таза қазақ тілінде түсіндір. ДӘЛ 3 қысқа сөйлем, жалпы 380 таңбадан аспасын: 1) не болып жатыр, 2) бұл қалтаға қалай әсер етуі мүмкін, 3) қандай мұқият қадам жасауға болады. Тақырыптар орысша болуы мүмкін, бірақ жауабыңда орыс сөзін қолданба (мысалы «базалық ставка» емес, «базалық мөлшерлеме»). Бір ойды екі рет қайталама, «қалтаңызға әсері» деген сөзді тек бір рет қолдан. Тек тақырыптардағы деректі қолдан, цифр ойдан қоспа. Тізім, белгі, тақырып жоқ, жай мәтін. Соңғы сөйлемді міндетті түрде нүктемен аяқта.\n\n'+heads.join('\n');
+    const t=await groqChat(k,m=>({model:m,temperature:0.2,max_tokens:900,messages:[{role:'user',content:p}]}));
+    let tx=String(t).replace(/[*#_`]/g,'').replace(/\s+/g,' ').trim();if(!/[.!?…]$/.test(tx)){const q=Math.max(tx.lastIndexOf('. '),tx.lastIndexOf('! '),tx.lastIndexOf('? '));if(q>60)tx=tx.slice(0,q+1)}
+    const wk=R+new Date().toISOString().slice(0,10);const nw={};nw[wk]=tx.slice(0,900);lsSet('aq.v1.nwhy2',nw);
   }catch(e){toast('ЖИ жауап бермеді, кейінірек қайталаңыз')}
   NWS.why[R]=0;if(S.tab==='news')render();
 }
@@ -2122,6 +2205,7 @@ function applyLook(){
   }
 }
 if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.look.mode==='auto')applyLook()})}catch(e){}}
+document.addEventListener('change',e=>{const f=e.target;if(f&&f.id==='stFile'&&f.files&&f.files[0])stLoad(f.files[0])});
 document.addEventListener('click',e=>{
   const sv=e.target.closest&&e.target.closest('svg.lc[data-c]');if(!sv)return;
   const c=sv.dataset.c.split(',').map(Number),p=sv.dataset.p?sv.dataset.p.split(',').map(Number):[],dim=+sv.dataset.dim,r=sv.getBoundingClientRect();
@@ -2172,6 +2256,10 @@ document.addEventListener('click',e=>{
     case 'eown':if(S.edit){S.edit.own=!S.edit.own;setOwnBtn()}break;
     case 'delEdit':{const id=S.edit&&S.edit.id;if(id){removeTx(id).then(ok=>{if(ok){closeSheets();toast('Жазба өшірілді')}})}break}
     case 'capEdit':{const D=capitalData();$('#capAmt').value=Math.round(D.total)||'';drawCapList();openSheet('#sheetCap');break}
+    case 'stmt':{ST.rows=[];$('#stStat').textContent='';$('#stList').innerHTML='';$('#stGo').hidden=true;$('#stFile').value='';$('#stDay').value=S.settings.stDay||'';openSheet('#sheetStmt');break}
+    case 'stImport':stImport();break
+    case 'stLater':lsSet('aq.v1.stlater',new Date().toDateString());render();break
+    case 'stDay':{const v=parseInt($('#stDay').value,10)||0;S.settings=Object.assign({},S.settings,{stDay:Math.max(0,Math.min(28,v))});saveSettings().then(()=>{render();toast(v>0?'Ай сайын '+v+'-күні еске салады':'Еске салу өшірілді')});break}
     case 'info':{INFO.k=b.dataset.k;fillInfo();openSheet('#sheetInfo');break}
     case 'capBank':{const D=capitalData();S.settings=Object.assign({},S.settings,{cap:{amount:Math.round(D.bank),ts:Date.now()}});saveSettings().then(()=>{closeSheets();render();toast('Банк қалдығына теңестірілді')});break}
     case 'capSave':{const v=parseFloat(String($('#capAmt').value).replace(/\s/g,'').replace(',','.'));if(!isFinite(v)||v<0){toast('Соманы жазыңыз');break}S.settings=Object.assign({},S.settings,{cap:{amount:Math.round(v),ts:Date.now()}});saveSettings().then(()=>{closeSheets();render();toast('Сақталды, сома өзі жаңарады')});break}
