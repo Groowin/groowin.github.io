@@ -617,7 +617,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 69 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 70 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1046,7 +1046,7 @@ function stParse(lines){
 }
 function stDraw(){
   const R=ST.rows,nw=R.filter(r=>!r.dup),i=sumOf(nw.filter(r=>r.type==='in')),o=sumOf(nw.filter(r=>r.type==='out'));
-  $('#stStat').textContent=R.length?'Табылды: '+R.length+' жазба. Жаңасы: '+nw.length+' (кіріс +'+money(i)+', шығыс −'+money(o)+'), қайталанғаны: '+(R.length-nw.length)+', ол өткізіледі.':'';
+  $('#stStat').textContent=R.length?'Табылды: '+R.length+' жазба. Жаңасы: '+nw.length+' (кіріс +'+money(i)+', шығыс −'+money(o)+'), қайталанғаны: '+(R.length-nw.length)+', ол өткізіледі.'+(ST.sm&&(ST.sm.n1+ST.sm.n2)?' Тарихтағы әдет бойынша '+ST.sm.n1+', ЖИ '+ST.sm.n2+' жазбаны санаттады.':''):'';
   $('#stList').innerHTML=nw.slice(0,6).map(r=>'<div class="rrow" style="gap:10px;justify-content:space-between"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(dayLabel(r.ts))+' · '+esc(r.merchant)+'</span><b class="num">'+(r.type==='in'?'+':'−')+money(r.amount)+'</b></div>').join('')+(nw.length>6?'<p class="note" style="margin:6px 0 0">…тағы '+(nw.length-6)+' жазба</p>':'');
   $('#stGo').hidden=!nw.length;$('#stGo').textContent=nw.length+' жазбаны қосу';
 }
@@ -1056,6 +1056,7 @@ async function stLoad(file){
     const lines=await stFileText(file);
     if(!lines.length){st.textContent='Файлдан мәтін табылмады. Скан сурет болса, оқи алмаймын, банктен PDF немесе CSV алыңыз.';return}
     ST.rows=stParse(lines);
+    if(ST.rows.length){st.textContent='ЖИ санаттап жатыр…';ST.sm=await stSmart(ST.rows)}
     if(!ST.rows.length){st.textContent='Жазбалар танылмады. Файлда күні мен сомасы бар жолдар болуы керек. Банк атын айтып, файлдың бір бөлігін жіберсең, қолдауды қосамын.';return}
     stDraw();
   }catch(e){st.textContent='Файлды оқу мүмкін болмады'+(/script|fetch|Network/i.test(String(e&&e.message))?' (PDF оқитын құрал жүктелмеді, интернетті тексеріңіз)':'')+'.'}
@@ -1070,7 +1071,22 @@ function stRemind(){
   if(T.getDate()<d||lsGet('aq.v1.stlast','')===ym||lsGet('aq.v1.stlater','')===T.toDateString())return '';
   return '<section class="card" style="background:var(--accent-soft)"><h2>Үзінді-көшірмені жүктеу уақыты</h2><p class="note" style="margin:4px 0 10px">Банктен осы айдың үзінді-көшірмесін алып жүктесең, барлық шығын мен кіріс дәл болады.</p><div class="btns"><button class="btn" data-act="stmt" type="button">Жүктеу</button><button class="btn ghost" data-act="stLater" type="button">Кейін</button></div></section>';
 }
-function stBtn(){return '<button class="btn ghost sm" data-act="stmt" type="button" style="align-self:flex-start">'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+' Банк үзінді-көшірмесін жүктеу</button>'}
+function stBtn(){return '<div class="qtiles"><button class="qt a" data-act="stmt" type="button" style="min-height:104px"><div class="qh"><span>Банк үзінді-көшірмесі</span>'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+'</div><div><div class="qb" style="font-size:18px">Жүктеп, тарихты толтыр</div><div class="qs">PDF не CSV · ЖИ санаттайды, қайталанғанын өткізеді</div></div></button></div>'}
+async function stSmart(rows){
+  // 1) тарихтағы әдетпен: сол орын бұрын қай санатқа жазылған
+  const hist=new Map();S.txs.forEach(t=>{if(t.type!=='out'||!t.cat||t.cat==='other'||t.cat==='transfer')return;const k=mkey(t.merchant);if(!k)return;const m=hist.get(k)||{};m[t.cat]=(m[t.cat]||0)+1;hist.set(k,m)});
+  let n1=0;rows.forEach(r=>{if(r.type!=='out'||r.cat!=='other')return;const m=hist.get(mkey(r.merchant));if(!m)return;const c=Object.keys(m).sort((a,b)=>m[b]-m[a])[0];if(c){r.cat=c;n1++}});
+  // 2) қалғанын ЖИ санаттайды
+  let n2=0;const k=aiKey();const unk=[...new Set(rows.filter(r=>r.type==='out'&&r.cat==='other').map(r=>r.merchant))].slice(0,40);
+  if(k&&aiAvail()&&unk.length){
+    try{
+      const cats=CAT_KEYS.filter(c=>c!=='income'&&c!=='transfer'&&c!=='other').map(c=>c+'='+CATS[c].n).join(', ');
+      const j=await aiJson('Банк үзінді-көшірмесіндегі дүкен/қызмет атауларын санатқа бөл. Санаттар (кілт=атауы): '+cats+'. Нақты білмесең «other» қой. Жауапты тек JSON нысанында бер: {"атау":"кілт"}. Атаулар:\n'+unk.join('\n'),k);
+      rows.forEach(r=>{if(r.type!=='out'||r.cat!=='other')return;const c=j&&j[r.merchant];if(c&&c!=='other'&&CATS[c]){r.cat=c;n2++}});
+    }catch(e){}
+  }
+  return {n1,n2};
+}
 function histSum(){
   const m=S.txs.filter(t=>inMonth(t.ts,S.y,S.m)&&!OWN.has(t.id)&&t.cat!=='_x');if(!m.length)return '';
   const i=sumOf(m.filter(t=>t.type==='in')),o=sumOf(m.filter(t=>t.type==='out')),n=i-o;
@@ -1828,7 +1844,7 @@ async function updCheck(){
   const N=window.UnemNative;if(!N||typeof N.versionCode!=='function')return;
   let mine=0;try{mine=Number(N.versionCode())||0}catch(e){}if(!mine)return;
   const U=lsGet('aq.v1.upd',{t:0});
-  if(Date.now()-(U.t||0)<6*3600e3){UPD.n=U.n>mine?U.n:0;UPD.url=U.url||'';return}
+  if(Date.now()-(U.t||0)<20*60e3){UPD.n=U.n>mine?U.n:0;UPD.url=U.url||'';return}
   try{
     const r=await fetch('https://api.github.com/repos/Groowin/unem-android/releases/tags/latest',{headers:{Accept:'application/vnd.github+json'}});
     if(!r.ok)return;const j=await r.json(),m=/build\s+(\d+)/.exec(j.body||'');if(!m)return;
@@ -1836,6 +1852,7 @@ async function updCheck(){
     lsSet('aq.v1.upd',{t:Date.now(),n,url,mine,dis:U.dis||0});UPD.n=n>mine?n:0;UPD.url=url;if(S.tab==='home')render();
   }catch(e){}
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
 const INFO={k:''};
 function homeTiles(){
   if(!isCurrent(S.y,S.m))return '';
