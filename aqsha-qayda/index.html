@@ -591,7 +591,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 62 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 63 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -899,7 +899,7 @@ function capitalTile(){
   }
   if(!D.arr.length)return '<article class="wcard" data-act="capEdit" role="button" tabindex="0">'+head+'<div class="big" style="font-size:26px">Қалдықты енгізіңіз</div></div><p class="sub2">Қазіргі жалпы соманы бір рет жазыңыз, әрі қарай ол кіріс пен шығысқа қарай өзі жаңарады.</p><span class="wpill">Енгізу</span></article>';
   const lines=D.arr.slice(0,3).map(x=>'<div class="rrow" style="color:#fff"><span>'+esc(x.name)+'</span><b class="num">'+money(x.bal)+'</b></div>').join('');
-  return '<article class="wcard" data-act="capEdit" role="button" tabindex="0">'+head+'<div class="big num">'+money(D.total)+'</div></div><div>'+lines+'</div><span class="wpill">Тек '+D.arr.length+' шот · дәл есептеу үшін басыңыз</span></article>';
+  return '<article class="wcard" data-act="capEdit" role="button" tabindex="0">'+head+'<div class="big num">'+money(D.total)+'</div></div><div>'+lines+'</div><span class="wpill">Тек '+D.arr.length+' шот · басып түзет</span></article>';
 }
 function viewHome(){
   if(!S.txs.length){
@@ -942,7 +942,7 @@ function viewHome(){
   const catHtml=catRows.length?catRows.slice(0,4).map(([c,v])=>'<button class="row-btn" data-act="cat" data-cat="'+c+'" style="--cc:var(--c-'+c+')">'+dot(c)+'<div class="grow"><div class="t1">'+CATS[c].n+((S.settings.catLimits||{})[c]?' · лимиттің '+Math.round(v.sum/S.settings.catLimits[c]*100)+'%-ы':'')+'</div><div class="share"><i style="width:'+(v.sum/total*100).toFixed(1)+'%"></i></div></div><div style="text-align:right"><div class="amt num">'+money(v.sum)+'</div><div class="t2">'+Math.round(v.sum/total*100)+'% · '+v.n+' рет</div></div></button>').join(''):'<p class="note">Бұл айда шығын жоқ.</p>';
   let ins=insightsFor(out,total,y,m);
   const insHtml=(ins=alerts().concat(ins)).length?'<section class="card"><h2>Назар аударыңыз</h2><div class="ins">'+ins.slice(0,3).map(i=>'<div'+(i.bad?' class="warnb"':'')+'><b>'+esc(i.h)+'</b><span>'+esc(i.t)+'</span></div>').join('')+'</div></section>':'';
-  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+updCard()+weekCard(false)+reviewCard()+sugCard()+onceCard()+normCard()+forecastHtml()+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
+  return monthBar()+'<div class="cards" id="cards">'+capitalTile()+c1+c2+c3+c4+'</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>'+listenWarn()+updCard()+reviewCard()+sugCard()+onceCard()+normCard()+forecastHtml()+weekCard(false)+loansCard()+methodCard()+wishCard()+homeExtra()+planCard()+incomeCard()+wrapCard(out,y,m)
    +(out.length?'<section class="card"><h2>Соңғы төлемдер</h2><div class="list">'+out.slice().sort((a,b)=>b.ts-a.ts).slice(0,4).map(rowHtml).join('')+'</div><div class="btns" style="margin-top:8px"><button class="btn ghost" data-act="tab" data-tab="history">Барлығы</button></div></section>':'')
    +'<section class="card"><h2>Санаттар</h2><div class="list">'+catHtml+'</div></section>'+subsCard()+insHtml+marketSection();
 }
@@ -1896,7 +1896,7 @@ function weekCard(force){
   const w=weekData(force);if(!w)return '';
   const L=weekText(w),ai=lsGet('aq.v1.wkai',null),mine=ai&&ai.k===w.st?ai.t:'';
   const ch=w.ch,good=ch!=null&&ch<=0;
-  let h='<section class="card"><h2>Апта қорытындысы</h2><p class="note" style="margin:2px 0 8px">'+esc(L[0].replace('Апта: ',''))+(ch!=null?' · <b style="color:'+(good?'var(--good)':'var(--bad)')+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch)+'% өткен аптадан</b>':'')+'</p><div class="list">'+L.slice(1).map(x=>'<div class="rrow"><span>'+esc(x.replace(/ \(.*аптадан\)$/,''))+'</span></div>').join('')+'</div>';
+  let h='<section class="card"><h2>Апта қорытындысы</h2><p class="note" style="margin:2px 0 8px">'+esc(L[0].replace('Апта: ',''))+(ch!=null?' · <b style="color:'+(good?'var(--good)':'var(--bad)')+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch)+'% өткен аптадан</b>':'')+'</p><div class="list">'+L.slice(1).map(x=>{const t=x.replace(/ \(.*аптадан\)$/,''),i=t.indexOf(': ');return i>0?'<div class="rrow"><span>'+esc(t.slice(0,i))+'</span><b class="num">'+esc(t.slice(i+2))+'</b></div>':'<div class="rrow"><span>'+esc(t)+'</span></div>'}).join('')+'</div>';
   if(mine)h+='<div class="nwhy" style="margin:10px 0 0"><b>ЖИ кеңесі</b>'+esc(mine)+'</div>';
   else if(!force&&aiAvail())h+='<div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="weekAi" type="button">'+(WK.busy?'Ойланып жатыр…':'ЖИ: кеңес бер')+'</button></div>';
   return h+'</section>';
