@@ -626,7 +626,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 72 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 73 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -916,6 +916,7 @@ function ringSvg(p){
 const BANKS={Kaspi:{n:'Kaspi',a:'#d4262c',b:'#8a1218'},Freedom:{n:'Freedom',a:'#187a41',b:'#0b4a27'},BCC:{n:'BCC',a:'#1d5fd1',b:'#0e2f73'},Halyk:{n:'Halyk',a:'#0b7a45',b:'#06452a'},Other:{n:'Басқа',a:'#4a5160',b:'#262a33'}};
 function bankOfName(x){const l=String(x||'').toLowerCase();if(/kaspi|каспи/.test(l))return 'Kaspi';if(/freedom|фридом|ffin/.test(l))return 'Freedom';if(/bcc|бцк|центркредит|center ?credit/.test(l))return 'BCC';if(/halyk|халык|халық/.test(l))return 'Halyk';return ''}
 let OWN=new Set();
+function notSpend(t){return OWN.has(t.id)}/* өз шоттар арасындағы аударым ғана шығыс емес; адамға аударым, банкомат шығыс болып есептеледі */
 function reconcile(){
   OWN=new Set();const cs=S.settings.cards||[];const banks=new Set(cs.map(c=>c.bank));
   const outs=S.txs.filter(t=>t.type==='out'&&t.cat==='transfer'),ins=S.txs.filter(t=>t.type==='in');
@@ -1036,7 +1037,7 @@ function historyList(){
 function cardTiles(){
   const cs=S.settings.cards||[];
   if(!cs.length)return '<div class="mcards"><button class="mcard add" data-act="settings" type="button">+ Карта қосу</button></div>';
-  const out=outIn(S.y,S.m).filter(t=>t.cat!=='transfer');
+  const out=outIn(S.y,S.m).filter(t=>!notSpend(t));
   return '<div class="mcards'+(S.cardF!=='all'?' f':'')+'">'+cs.map((c,i)=>{
     const B=BANKS[c.bank]||BANKS.Other,sp=sumOf(out.filter(t=>cardFor(t)===c)),on=S.cardF===String(i);
     return '<button class="mcard" data-act="cardF" data-i="'+i+'" aria-pressed="'+on+'" type="button" style="--bk1:'+B.a+';--bk2:'+B.b+'"><span class="n">'+esc(c.name||B.n)+(c.last4?' ••'+esc(c.last4):'')+'</span><span class="v num">'+money(sp)+'</span><span class="s">'+(sp>0?'айда кетті':'бұл айда шығын жоқ')+'</span></button>'}).join('')+'</div>';
@@ -1937,7 +1938,7 @@ function loansCard(){
 function normCard(){
   const B=S.settings.budget||0;if(!(B>0))return '';
   const T=new Date(),y=T.getFullYear(),m=T.getMonth(),dim=new Date(y,m+1,0).getDate(),left=dim-T.getDate()+1;
-  const out=outIn(y,m).filter(t=>t.cat!=='transfer'),spent=sumOf(out),today=sumOf(out.filter(t=>startOfDay(t.ts)===startOfDay(Date.now())));
+  const out=outIn(y,m).filter(t=>!notSpend(t)),spent=sumOf(out),today=sumOf(out.filter(t=>startOfDay(t.ts)===startOfDay(Date.now())));
   const due=loansList().reduce((a,l)=>{const n=loanNext(l);return a+((!n.paidNow&&new Date(n.ts).getMonth()===m)?l.monthly:0)},0);
   const free=B-spent-due,norm=Math.floor(free/left),rest=norm-0;
   const bad=free<=0;
@@ -2092,7 +2093,7 @@ function drawMethod(){const el=$('#mtChips');if(!el)return;const c=curMethod();e
 function drawWish(){const el=$('#wsList');if(!el)return;const L=S.settings.wish||[];el.innerHTML=L.length?L.map(w=>'<div class="hrow"><span class="ht" style="padding:10px 12px">'+esc(w.name)+' · '+money(w.price)+'</span><button class="ibtn" data-act="wishDel" data-id="'+esc(w.id)+'" aria-label="Өшіру" type="button">✕</button></div>').join(''):''}
 function noSpendLine(){
   const T=new Date(),y=T.getFullYear(),m=T.getMonth(),t0=startOfDay(Date.now());
-  const has=new Set(S.txs.filter(t=>t.type==='out'&&t.cat!=='transfer').map(t=>startOfDay(t.ts)));
+  const has=new Set(S.txs.filter(t=>t.type==='out'&&!notSpend(t)).map(t=>startOfDay(t.ts)));
   const first=S.txs.length?Math.min.apply(null,S.txs.map(t=>startOfDay(t.ts))):t0;
   let cnt=0;for(let d=1;d<T.getDate();d++){const ts=startOfDay(new Date(y,m,d).getTime());if(ts>=first&&!has.has(ts))cnt++}
   let streak=0;for(let i=1;i<60;i++){const ts=t0-i*DAY;if(ts<first||has.has(ts))break;streak++}
@@ -2103,7 +2104,7 @@ function methodCard(){
   if(!S.txs.length)return '';
   const T=new Date(),y=T.getFullYear(),m=T.getMonth(),dim=new Date(y,m+1,0).getDate(),left=dim-T.getDate()+1,mk=curMethod(),ym=ymOf(Date.now());
   const inc=sumOf(S.txs.filter(t=>t.type==='in'&&!OWN.has(t.id)&&inMonth(t.ts,y,m)));
-  const out=outIn(y,m).filter(t=>t.cat!=='transfer'&&!OWN.has(t.id)),spent=sumOf(out);
+  const out=outIn(y,m).filter(t=>!notSpend(t)&&!OWN.has(t.id)),spent=sumOf(out);
   const row=(n,p,txt,bad)=>'<div class="lrow" style="margin-top:8px"><div class="lt" style="display:flex;justify-content:space-between;gap:8px"><span>'+n+'</span><span class="note">'+txt+'</span></div><div class="track"><i class="'+(bad?'bad':'')+'" style="width:'+Math.max(2,Math.min(100,p))+'%"></i></div></div>';
   const noInc='<p class="note" style="margin:8px 0 0">Бұл әдіс үшін осы айдағы кіріс керек. Түсімді жазсаңыз, есептеймін.</p>';
   let body='';
@@ -2142,7 +2143,7 @@ function weekData(force){
   let st=t0-dow*DAY;
   if(!force){if(dow>=5){}else if(dow<=1)st-=7*DAY;else return null}
   const en=st+7*DAY;
-  const cut=t=>t.type==='out'&&t.cat!=='transfer'&&!OWN.has(t.id);
+  const cut=t=>t.type==='out'&&!notSpend(t)&&!OWN.has(t.id);
   const A=S.txs.filter(t=>cut(t)&&t.ts>=st&&t.ts<en),B=S.txs.filter(t=>cut(t)&&t.ts>=st-7*DAY&&t.ts<st);
   if(A.length<3)return null;
   const sa=sumOf(A),sb=sumOf(B),inc=sumOf(S.txs.filter(t=>t.type==='in'&&!OWN.has(t.id)&&t.ts>=st&&t.ts<en));
@@ -2185,7 +2186,7 @@ async function weekAi(){
 function reviewCard(){
   const T=new Date();if(T.getDate()>7)return '';
   const pd=new Date(T.getFullYear(),T.getMonth()-1,1),py=pd.getFullYear(),pm=pd.getMonth(),qd=new Date(T.getFullYear(),T.getMonth()-2,1);
-  const A=outIn(py,pm).filter(t=>t.cat!=='transfer'),B=outIn(qd.getFullYear(),qd.getMonth()).filter(t=>t.cat!=='transfer');
+  const A=outIn(py,pm).filter(t=>!notSpend(t)),B=outIn(qd.getFullYear(),qd.getMonth()).filter(t=>!notSpend(t));
   if(A.length<3)return '';
   const sa=sumOf(A),sb=sumOf(B),inc=sumOf(S.txs.filter(t=>t.type==='in'&&!OWN.has(t.id)&&inMonth(t.ts,py,pm)));
   const ca=groupBy(A,t=>t.cat),cb=groupBy(B,t=>t.cat);let top=null,grow=null;
@@ -2198,7 +2199,7 @@ function reviewCard(){
 
 function onceCard(){
   const md=medianOut(),lim=Math.max(40000,md*4),since=Date.now()-5*DAY;
-  const t=S.txs.filter(x=>x.type==='out'&&!OWN.has(x.id)&&x.cat!=='transfer'&&x.once==null&&x.amount>=lim&&x.ts>=since).sort((a,b)=>b.amount-a.amount)[0];
+  const t=S.txs.filter(x=>x.type==='out'&&!OWN.has(x.id)&&!notSpend(x)&&x.once==null&&x.amount>=lim&&x.ts>=since).sort((a,b)=>b.amount-a.amount)[0];
   if(!t)return '';
   return '<section class="card sug"><h2>Ірі шығын</h2><p style="margin:6px 0 12px">'+esc(t.merchant)+': <b class="num">'+money(t.amount)+'</b>. Бұл бір реттік шығын ба (той, ремонт, тұрмыстық техника)? Болса, ай соңы болжамы мен ескертулерді бұзбайтындай етіп белгілейміз.</p><div class="btns"><button class="btn" data-act="onceYes" data-id="'+esc(t.id)+'" type="button">Иә, бір реттік</button><button class="btn ghost" data-act="onceNo" data-id="'+esc(t.id)+'" type="button">Жоқ, әдеттегі</button></div></section>';
 }
@@ -2445,8 +2446,8 @@ document.addEventListener('click',e=>{
     case 'wishNo':{const w=(S.settings.wish||[]).find(x=>x.id===b.dataset.id);if(!w)break;S.settings=Object.assign({},S.settings,{wish:S.settings.wish.filter(x=>x.id!==w.id),wishSaved:(Number(S.settings.wishSaved)||0)+w.price});saveSettings();render();toast(money(w.price)+' үнемделді 👏');break}
     case 'wishYes':{S.settings=Object.assign({},S.settings,{wish:(S.settings.wish||[]).filter(x=>x.id!==b.dataset.id)});saveSettings();render();break}
     case 'selfPay':{const T=new Date(),inc=sumOf(S.txs.filter(t=>t.type==='in'&&!OWN.has(t.id)&&inMonth(t.ts,T.getFullYear(),T.getMonth()))),pc=S.settings.savePct==null?10:S.settings.savePct,am=Math.round(inc*pc/100);S.settings=Object.assign({},S.settings,{saved:(Number(S.settings.saved)||0)+am,selfMonth:ymOf(Date.now())});saveSettings();render();toast(money(am)+' жинаққа бөлінді');break}
-    case 'autoEnv':{const T=new Date(),pd=new Date(T.getFullYear(),T.getMonth()-1,1),A=outIn(pd.getFullYear(),pd.getMonth()).filter(t=>t.cat!=='transfer'&&CATS[t.cat]&&t.cat!=='income'),by=groupBy(A,t=>t.cat),arr=[];by.forEach((v,k)=>arr.push([k,v.sum]));
-      const cur=sumOf(outIn(T.getFullYear(),T.getMonth()).filter(t=>t.cat!=='transfer')),src=arr.length?arr:(()=>{const b2=groupBy(outIn(T.getFullYear(),T.getMonth()).filter(t=>t.cat!=='transfer'&&CATS[t.cat]),t=>t.cat),r=[];b2.forEach((v,k)=>r.push([k,v.sum]));return r})();
+    case 'autoEnv':{const T=new Date(),pd=new Date(T.getFullYear(),T.getMonth()-1,1),A=outIn(pd.getFullYear(),pd.getMonth()).filter(t=>!notSpend(t)&&CATS[t.cat]&&t.cat!=='income'),by=groupBy(A,t=>t.cat),arr=[];by.forEach((v,k)=>arr.push([k,v.sum]));
+      const cur=sumOf(outIn(T.getFullYear(),T.getMonth()).filter(t=>!notSpend(t))),src=arr.length?arr:(()=>{const b2=groupBy(outIn(T.getFullYear(),T.getMonth()).filter(t=>!notSpend(t)&&CATS[t.cat]),t=>t.cat),r=[];b2.forEach((v,k)=>r.push([k,v.sum]));return r})();
       if(!src.length){toast('Алдымен шығындарды жазыңыз');break}
       const L=Object.assign({},S.settings.catLimits||{});src.sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([k,v])=>{L[k]=Math.max(1000,Math.ceil(v*0.95/1000)*1000)});S.settings=Object.assign({},S.settings,{catLimits:L,method:'envelope'});saveSettings();render();toast('Конверттер толтырылды');break}
     case 'clearRules':S.settings=Object.assign({},S.settings,{rules:{}});saveSettings().then(()=>{openSettings();toast('Тазаланды')});break;
@@ -2711,36 +2712,39 @@ function provUi(){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function retryMs(e){const m=/try again in ([\d.]+)\s*(ms|s|m)\b/i.exec((e&&e.text)||'');if(!m)return 20000;const v=parseFloat(m[1]),u=m[2].toLowerCase();return Math.min(90000,Math.ceil(u==='ms'?v:u==='m'?v*60000:v*1000)+700)}
 /* бірнеше ЖИ провайдері: біреуінің лимиті бітсе, келесісіне өтеді; бәрі бітсе, аз күтіп қайталайды */
+/* тізбек teacher-agent-ке ұқсас: Groq мен Gemini кезектесіп, соңында OpenRouter */
+const GEM_M=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.8-flash'];
+const OR_M=['openai/gpt-oss-120b:free','meta-llama/llama-3.3-70b-instruct:free','google/gemma-3-27b-it:free','deepseek/deepseek-chat-v3.1:free'];
+function chainOf(pref){
+  const g=pref.concat(['openai/gpt-oss-120b','openai/gpt-oss-20b','llama-3.3-70b-versatile']).filter((x,i,a)=>a.indexOf(x)===i);
+  const gm=GEM_M,o=[];
+  const add=(pid,m)=>{if(m&&!o.some(x=>x[0]===pid&&x[1]===m))o.push([pid,m])};
+  const n=Math.max(g.length,gm.length);
+  for(let i=0;i<n;i++){if(g[i])add('groq',g[i]);if(gm[i]&&(i>0||g.length>pref.length+0))add('gemini',gm[i])}
+  gm.forEach(m=>add('gemini',m));
+  OR_M.forEach(m=>add('or',m));
+  return o;
+}
 async function groqChat(k,mk,pref){
   pref=pref||[];
   for(let round=0;round<2;round++){
-    let last,minWait=0,tried=0;
-    for(const p of PROV){
-      const key=p.key();if(!key)continue;
-      let cand;
-      if(p.id==='groq'){
-        let list;try{list=await groqModels(key)}catch(e){last=e;continue}
-        const base=QMODEL?[QMODEL].concat(list.filter(x=>x!==QMODEL)):list;
-        cand=pref.concat(base.filter(x=>pref.indexOf(x)<0)).slice(0,6);
-      }else cand=p.models;
-      for(const m of cand){
-        const ck=p.id+'|'+m;if(BADM.has(ck))continue;
-        const w=(COOL[ck]||0)-Date.now();if(w>0){minWait=minWait?Math.min(minWait,w):w;continue}
-        tried++;
-        try{
-          const t=await nfetch('POST',p.url,'Bearer '+key,JSON.stringify(mk(m)));
-          const c=JSON.parse(t).choices[0].message.content;
-          if(p.id==='groq'&&!pref.length)QMODEL=m;
-          S.lastModel=m;S.lastProv=p.id;pstSet(p.id,{ok:Date.now(),model:m,err:0});
-          if(c==null||String(c).trim()==='')continue;
-          return c;
-        }catch(e){
-          last=e;const c=e&&e.code;pstSet(p.id,{err:c==null?-1:c,t:Date.now(),em:m});
-          if(c===429){const ms=retryMs(e);COOL[ck]=Date.now()+ms;minWait=minWait?Math.min(minWait,ms):ms;continue}
-          if(c===404||c===400||c===413||c===422){BADM.add(ck);continue}
-          if(c===401||c===403)break;
-          continue;
-        }
+    let last,minWait=0;
+    if(groqKey()){try{await groqModels(groqKey())}catch(e){last=e}}
+    for(const [pid,m] of chainOf(pref)){
+      const p=PROV.find(x=>x.id===pid),key=p&&p.key();if(!key)continue;
+      const ck=pid+'|'+m;if(BADM.has(ck))continue;
+      const w=(COOL[ck]||0)-Date.now();if(w>0){minWait=minWait?Math.min(minWait,w):w;continue}
+      try{
+        const t=await nfetch('POST',p.url,'Bearer '+key,JSON.stringify(mk(m)));
+        const c=JSON.parse(t).choices[0].message.content;
+        S.lastModel=m;S.lastProv=pid;pstSet(pid,{ok:Date.now(),model:m,err:0});
+        if(c==null||String(c).trim()==='')continue;
+        return c;
+      }catch(e){
+        last=e;const c=e&&e.code;pstSet(pid,{err:c==null?-1:c,t:Date.now(),em:m});
+        if(c===429){const ms=retryMs(e);COOL[ck]=Date.now()+ms;minWait=minWait?Math.min(minWait,ms):ms;continue}
+        if(c===404||c===400||c===413||c===422){BADM.add(ck);continue}
+        continue;
       }
     }
     if(minWait>0&&round===0&&minWait<=25000){await sleep(minWait);continue}
