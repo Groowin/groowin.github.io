@@ -178,6 +178,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 #splash .w{display:flex;justify-content:center;font-family:'Manrope','Inter',system-ui,sans-serif;font-weight:800;font-size:68px;letter-spacing:-.03em;line-height:1;transition:transform .75s cubic-bezier(.65,0,.9,.35)}
 #splash .w span{display:inline-block;opacity:0;transform:translateY(20px);animation:un-in .6s cubic-bezier(.2,.8,.2,1) forwards}
 #splash .w span:nth-child(2){animation-delay:.08s}#splash .w span:nth-child(3){animation-delay:.16s}#splash .w span:nth-child(4){animation-delay:.24s}
+#app .bub small.via{display:block;margin-top:6px;font-size:10.5px;opacity:.55}
 #splash small{display:block;margin-top:14px;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.78);opacity:0;animation:un-in .6s ease .5s forwards}
 #splash.go{opacity:0;pointer-events:none}
 #splash.go .w,#splash.go img{transform:scale(1.12)}
@@ -608,7 +609,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     <div class="card" id="notifCard" hidden><div class="srow"><div class="grow"><div class="t1">«Үнем» хабарламасы</div><div class="t2" id="notifNote">Төлем болғанда санат таңдау батырмалары</div></div><button class="btn ghost sm" id="notifBtn" data-act="notifToggle" type="button">Өшіру</button></div></div>
     <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="logList" hidden></div></div>
     <div class="card" id="devCard" hidden><h2>Құрылғылар</h2><div id="devList"></div></div>
-    <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">Бір кілттің лимиті бітсе, ЖИ келесі кілтке өзі ауысады. Бәрін толтырудың қажеті жоқ.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyO" type="password" autocomplete="off" placeholder="OpenRouter кілті" aria-label="OpenRouter API кілті"><button class="btn" data-act="saveAiKeyO" type="button">Сақтау</button></div><div id="memBox"></div></div>
+    <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">Бір кілттің лимиті бітсе, ЖИ келесі кілтке өзі ауысады. Бәрін толтырудың қажеті жоқ.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyO" type="password" autocomplete="off" placeholder="OpenRouter кілті" aria-label="OpenRouter API кілті"><button class="btn" data-act="saveAiKeyO" type="button">Сақтау</button></div><div id="provBox" style="margin-top:6px"></div><div id="memBox"></div></div>
     <div class="card"><h2>Карталар</h2><div id="cardList"></div>
       <div class="addcard"><select class="field" id="cBank" aria-label="Банк"><option value="Kaspi">Kaspi</option><option value="Freedom">Freedom</option><option value="BCC">BCC</option><option value="Halyk">Halyk</option><option value="Other">Басқа</option></select><input class="field" id="cLast" inputmode="numeric" maxlength="4" placeholder="Соңғы 4 цифр" aria-label="Соңғы 4 цифр"><button class="btn" data-act="addCard" type="button">Қосу</button></div></div>
     <div class="card" id="pinCard"><h2>PIN-код</h2><p class="note" id="pinNote" style="margin:0 0 10px"></p><div class="addcard" style="margin-top:0"><input class="field" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 сан" aria-label="PIN" style="flex:1 1 110px"><button class="btn" data-act="pinSet" type="button">Орнату</button><button class="btn ghost" data-act="pinOff" type="button">Өшіру</button></div><div class="btns" style="margin-top:10px"><button class="btn ghost" id="bioBtn" data-act="bioToggle" type="button" hidden></button></div></div>
@@ -625,7 +626,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 71 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 72 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1200,7 +1201,7 @@ function countUp(){
 function msgHtml(m){
   if(m.r!=='a')return '<div class="bub u"><p>'+esc(m.t)+'</p></div>';
   const wide=/\[\[(forecast|cats|months|days|recurring|rates|rule|plan|income|loans|norm|sim:|goalplan:)/.test(m.t);
-  return '<div class="bub a'+(wide?' wide':'')+'"'+(S.chat.rv&&S.chat.rv===m.ts?' data-rv="1"':'')+'>'+richHtml(m.t)+(m.acts||[]).map((x,i)=>actHtml(m,x,i)).join('')+(m.web?'<small>Интернеттен</small>':'')+'</div>';
+  return '<div class="bub a'+(wide?' wide':'')+'"'+(S.chat.rv&&S.chat.rv===m.ts?' data-rv="1"':'')+'>'+richHtml(m.t)+(m.acts||[]).map((x,i)=>actHtml(m,x,i)).join('')+(m.web?'<small>Интернеттен</small>':'')+(m.via?'<small class="via">'+esc(m.via)+'</small>':'')+'</div>';
 }
 const GREET={r:'a',t:'Сәлем! 👋 Мен Үнемнің ЖИ көмекшісімін. Шығындарыңды талдап, график көрсетемін, жазба қосып, өзгертіп, өшіре аламын, валюта курсын айтамын. Не істейік?'};
 function chatsGet(){return lsGet('aq.v1.chats',[])}
@@ -1421,7 +1422,7 @@ const RATEQ=/курс|доллар|евро|рубл|юань|валют|usd|eur
 const CHIPS=[{t:'Бүгінгі норма',local:'[[norm]]'},{t:'Қарыздарым',local:'[[loans]]'},{t:'Бұл затты алсам ба?'},{t:'Ай соңына болжам',local:'[[forecast]]'},{t:'Санаттар',local:'[[cats]]'},{t:'Доллар курсы',local:'[[rates]]',rates:1},{t:'Ай жоспары',local:'[[plan]]'},{t:'50/30/20',local:'[[rule]]'},{t:'Айдың Wrapped',wrap:1},{t:'Қай шығынды азайтам?'},{t:'Соңғы жазбаны өшір'}];
 S.chat={msgs:lsGet('aq.v1.chat',[]),busy:false,err:'',q:'',autoNext:0};
 function drawChips(){const el=$('#qchips');if(el&&!el.dataset.d){el.innerHTML=CHIPS.map((c,i)=>'<button class="chip" data-act="sug" data-i="'+i+'" type="button">'+esc(c.t)+'</button>').join('');el.dataset.d='1'}}
-function chatPush(r,t,web,acts){const C=S.chat;if(r==='a'&&Math.random()<.65&&String(t).length<900)C.rv=Date.now()+C.msgs.length;C.msgs.push({r,t,web:!!web,acts:acts&&acts.length?acts:undefined,ts:Date.now()+C.msgs.length});C.msgs=C.msgs.slice(-30);lsSet('aq.v1.chat',C.msgs)}
+function chatPush(r,t,web,acts,via){const C=S.chat;if(r==='a'&&Math.random()<.65&&String(t).length<900)C.rv=Date.now()+C.msgs.length;C.msgs.push({r,t,web:!!web,acts:acts&&acts.length?acts:undefined,via:via||undefined,ts:Date.now()+C.msgs.length});C.msgs=C.msgs.slice(-30);lsSet('aq.v1.chat',C.msgs)}
 function revealWords(){
   const el=$('.bub[data-rv]');if(!el)return;
   const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){S.chat.rv=null;return}
@@ -1632,13 +1633,13 @@ async function chatReply(q,auto){
       if(r&&r.length>tt.length*0.5&&r.length<tt.length*1.5&&keep.every((k,i)=>r.indexOf('⟦'+i+'⟧')>=0)){r=r.replace(/⟦(\d+)⟧/g,(m,i)=>keep[Number(i)]||'');t=r}}catch(e){}
   }
   t=t.replace(QMARK,'$1');
-  return{t:t||(ta.acts.length?'Мынаны жасайын ба?':'Түсінбедім, басқаша жазып көрші.'),web:viaWeb,acts:ta.acts};
+  return{t:t||(ta.acts.length?'Мынаны жасайын ба?':'Түсінбедім, басқаша жазып көрші.'),web:viaWeb,acts:ta.acts,via:(PROV.find(x=>x.id===S.lastProv)||{name:''}).name+' · '+(S.lastModel||'')};
 }
 const YES_RE=/^(иа|ия|иә|да|ок|окей|ok|жарайды|жақсы|растаймын|растау|қос|қоса бер|істе|істей бер|орында|болады)[.!\s]*$/i,NO_RE=/^(жоқ|болмайды|болдырма|керек емес|қажет емес|нет)[.!\s]*$/i;
 async function answerQ(q){
   const C=S.chat;
   C.busy=true;C.err='';chatRender();
-  try{const a=await chatReply(q);chatPush('a',a.t,a.web,a.acts);memSoon()}
+  try{const a=await chatReply(q);chatPush('a',a.t,a.web,a.acts,a.via);memSoon()}
   catch(e){C.err=llmErr(e);if(e&&e.code===429){setTimeout(()=>{const l=C.msgs[C.msgs.length-1];if(!C.busy&&C.err&&l&&l.r==='u'&&l.t===q)answerQ(q)},Math.max(6000,((e.wait||30)+2)*1000))}}
   C.busy=false;if(S.tab==='advice')chatRender();
 }
@@ -2699,6 +2700,14 @@ async function groqModels(k){
   QLIST=l.length?l:pref;return QLIST;
 }
 const BADM=new Set(),COOL={};
+const PST=lsGet('aq.v1.pst',{});
+function pstSet(id,o){PST[id]=Object.assign(PST[id]||{},o);lsSet('aq.v1.pst',PST);try{provUi()}catch(e){}}
+function pstWhy(c){return c===401||c===403?'кілт қате немесе рұқсат жоқ':c===429?'лимит таусылды':c===404||c===400||c===422?'модель қабылдамады':c===-1||c===0?'желі жоқ немесе бұғатталған':'сервер қатесі ('+c+')'}
+function provUi(){
+  const el=$('#provBox');if(!el)return;
+  el.innerHTML=PROV.filter(p=>p.key()).map(p=>{const o=PST[p.id]||{};const bad=o.err&&(!o.ok||o.t>o.ok);
+    return '<div class="srow" style="padding:6px 0"><div class="grow"><div class="t1">'+p.name+'</div><div class="t2" style="white-space:normal">'+(bad?'⚠ '+pstWhy(o.err)+(o.em?' · '+esc(o.em):''):o.ok?'✓ '+esc(o.model||'')+' · '+dayLabel(o.ok).toLowerCase()+' '+new Date(o.ok).toTimeString().slice(0,5):'әлі қолданылмады')+'</div></div></div>'}).join('');
+}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function retryMs(e){const m=/try again in ([\d.]+)\s*(ms|s|m)\b/i.exec((e&&e.text)||'');if(!m)return 20000;const v=parseFloat(m[1]),u=m[2].toLowerCase();return Math.min(90000,Math.ceil(u==='ms'?v:u==='m'?v*60000:v*1000)+700)}
 /* бірнеше ЖИ провайдері: біреуінің лимиті бітсе, келесісіне өтеді; бәрі бітсе, аз күтіп қайталайды */
@@ -2722,11 +2731,11 @@ async function groqChat(k,mk,pref){
           const t=await nfetch('POST',p.url,'Bearer '+key,JSON.stringify(mk(m)));
           const c=JSON.parse(t).choices[0].message.content;
           if(p.id==='groq'&&!pref.length)QMODEL=m;
-          S.lastModel=m;S.lastProv=p.id;
+          S.lastModel=m;S.lastProv=p.id;pstSet(p.id,{ok:Date.now(),model:m,err:0});
           if(c==null||String(c).trim()==='')continue;
           return c;
         }catch(e){
-          last=e;const c=e&&e.code;
+          last=e;const c=e&&e.code;pstSet(p.id,{err:c==null?-1:c,t:Date.now(),em:m});
           if(c===429){const ms=retryMs(e);COOL[ck]=Date.now()+ms;minWait=minWait?Math.min(minWait,ms):ms;continue}
           if(c===404||c===400||c===413||c===422){BADM.add(ck);continue}
           if(c===401||c===403)break;
@@ -2778,7 +2787,7 @@ async function aiRun(){
 }
 /* бірыңғай ЖИ арнасы: Claude (artifact) немесе Groq (қосымша) */
 function aiAvail(){return !!(S.sample||aiKey())}
-function llmErr(e){const c=e&&e.code;if(c===401||c===403)return 'Кілт жұмыс істемейді. Баптаудан жаңасын енгізіңіз.';if(c===429||c==='rate_limited')return 'Лимит таусылды'+(e&&e.wait?' — ~'+e.wait+' секундтан кейін өзі қайталайды.':'. Сәл кейін қайталаңыз.');if(c==='not_granted')return 'ЖИ-ға рұқсат берілмеді.';return 'ЖИ жауап бермеді. Қайталап көріңіз.'}
+function llmErr(e){const c=e&&e.code;const bad=PROV.filter(p=>p.key()&&PST[p.id]&&PST[p.id].err&&(!PST[p.id].ok||PST[p.id].t>PST[p.id].ok)).map(p=>p.name+': '+pstWhy(PST[p.id].err));if(bad.length&&c!==401&&c!==403&&c!==429)return '⚠ ЖИ жауап бермеді. '+bad.join('; ');if(c===401||c===403)return 'Кілт жұмыс істемейді. Баптаудан жаңасын енгізіңіз.';if(c===429||c==='rate_limited')return 'Лимит таусылды'+(e&&e.wait?' — ~'+e.wait+' секундтан кейін өзі қайталайды.':'. Сәл кейін қайталаңыз.');if(c==='not_granted')return 'ЖИ-ға рұқсат берілмеді.';return 'ЖИ жауап бермеді. Қайталап көріңіз.'}
 async function llmText(sys,user){
   if(S.sample){const r=await S.sample(sys+'\n\n'+user,{cache:false});return String(r.text||'').trim()}
   const k=aiKey();
@@ -2790,7 +2799,7 @@ async function llmJson(prompt){
 }
 function aiUi(){
   const c=$('#aiCard');if(!c)return;c.hidden=!fbEnabled();
-  $('#aiKey').placeholder=groqKey()?'Groq: сақталған':'Groq кілті';$('#aiKeyG').placeholder=lsk(LS_GEM)?'Gemini: сақталған':'Gemini кілті';$('#aiKeyO').placeholder=lsk(LS_OR)?'OpenRouter: сақталған':'OpenRouter кілті';memUi();
+  $('#aiKey').placeholder=groqKey()?'Groq: сақталған':'Groq кілті';$('#aiKeyG').placeholder=lsk(LS_GEM)?'Gemini: сақталған':'Gemini кілті';$('#aiKeyO').placeholder=lsk(LS_OR)?'OpenRouter: сақталған':'OpenRouter кілті';memUi();provUi();
 }
 function pkgBank(p){p=p||'';return /kaspi/i.test(p)?'Kaspi':/ffin|freedom/i.test(p)?'Freedom':/halyk|homebank/i.test(p)?'Halyk':/bcc|centercredit/i.test(p)?'BCC':''}
 function pushRules(){const N=window.UnemNative;if(!N||!N.setRules||!S.settings)return;try{const j=JSON.stringify(S.settings.rules||{});if(j!==pushRules.l){pushRules.l=j;N.setRules(j)}}catch(e){}}
