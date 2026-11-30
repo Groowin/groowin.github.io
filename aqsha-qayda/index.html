@@ -26,6 +26,8 @@
   --scrim:rgba(14,18,32,.45);
   --c-food:#e0702f; --c-transport:#2f8fd8; --c-subs:#8b5cf6; --c-telecom:#139e9e; --c-shop:#d6477d;
   --c-health:#3a9b4a; --c-edu:#5b6bd6; --c-home:#8a6a4f; --c-fun:#bb4ccb; --c-transfer:#66779a; --c-other:#8f98ab; --c-income:#0f7a55;
+  --c-cafe:#d19a2a; --c-beauty:#e86a8a; --c-sport:#2fb36b; --c-kids:#4aa3e8; --c-pets:#a0733f; --c-gifts:#e5536b;
+  --c-travel:#1a9fbf; --c-loan:#c0463f; --c-regular:#6b72e0; --c-tax:#7a7f8c; --c-charity:#e0457a;
   --font-ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --font-num:'Manrope','Inter',system-ui,sans-serif;
 }
@@ -37,6 +39,8 @@
     --shadow:0 1px 2px rgba(0,0,0,.4); --scrim:rgba(0,0,0,.6);
     --c-food:#f2935d; --c-transport:#6cb4f0; --c-subs:#b296fa; --c-telecom:#4fd0d0; --c-shop:#f07fa8;
     --c-health:#6fcb7d; --c-edu:#8e9bf0; --c-home:#c4a48a; --c-fun:#da86e6; --c-transfer:#92a2c4; --c-other:#a7b0c4; --c-income:#4cc79a;
+  --c-cafe:#e8b650; --c-beauty:#f58ca7; --c-sport:#5bd08c; --c-kids:#7cbff2; --c-pets:#c79a66; --c-gifts:#f27f93;
+  --c-travel:#4fc3dd; --c-loan:#e07770; --c-regular:#9298f0; --c-tax:#a0a5b3; --c-charity:#f27aa3;
     color-scheme:dark;
   }
 }
@@ -47,6 +51,8 @@
   --shadow:0 1px 2px rgba(0,0,0,.4); --scrim:rgba(0,0,0,.6);
   --c-food:#f2935d; --c-transport:#6cb4f0; --c-subs:#b296fa; --c-telecom:#4fd0d0; --c-shop:#f07fa8;
   --c-health:#6fcb7d; --c-edu:#8e9bf0; --c-home:#c4a48a; --c-fun:#da86e6; --c-transfer:#92a2c4; --c-other:#a7b0c4; --c-income:#4cc79a;
+  --c-cafe:#e8b650; --c-beauty:#f58ca7; --c-sport:#5bd08c; --c-kids:#7cbff2; --c-pets:#c79a66; --c-gifts:#f27f93;
+  --c-travel:#4fc3dd; --c-loan:#e07770; --c-regular:#9298f0; --c-tax:#a0a5b3; --c-charity:#f27aa3;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -150,7 +156,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 #gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);padding:24px max(24px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}
 #gate[hidden]{display:none}
 .gate-in{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.gate-mark{width:84px;height:84px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(150deg,#2c59e6,#1b2d8a);color:#fff;font-family:'Manrope','Inter',system-ui,sans-serif;font-weight:800;font-size:44px;box-shadow:var(--shadow);margin-bottom:8px}
+.gate-mark{width:84px;height:84px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(150deg,#12809f,#063f57);color:#fff;font-family:'Manrope','Inter',system-ui,sans-serif;font-weight:800;font-size:44px;box-shadow:var(--shadow);margin-bottom:8px}
 .gate-in h1{margin:0;font-size:32px;letter-spacing:-.02em}
 .gate-in p{margin:0 0 26px;color:var(--muted);font-size:15px}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:999px;background:#fff;color:#1f1f1f;border:1px solid #d6d9de;font-weight:600;font-size:16px}
@@ -166,13 +172,15 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .addcard{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .addcard .field{flex:1;min-width:110px}
 .card>h2+.addcard{margin-top:0}
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,#2c59e6,#1b2d8a);color:#fff;text-align:center;transition:opacity .5s ease .12s}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 38%,#12809f 0%,#0a5a78 55%,#063f57 100%);color:#fff;text-align:center;transition:opacity .5s ease .12s}
+#splash img{display:block;width:96px;height:96px;margin:0 auto 22px;border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;transform:scale(.8);animation:un-pop .7s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes un-pop{to{opacity:1;transform:none}}
 #splash .w{display:flex;justify-content:center;font-family:'Manrope','Inter',system-ui,sans-serif;font-weight:800;font-size:68px;letter-spacing:-.03em;line-height:1;transition:transform .75s cubic-bezier(.65,0,.9,.35)}
 #splash .w span{display:inline-block;opacity:0;transform:translateY(20px);animation:un-in .6s cubic-bezier(.2,.8,.2,1) forwards}
 #splash .w span:nth-child(2){animation-delay:.08s}#splash .w span:nth-child(3){animation-delay:.16s}#splash .w span:nth-child(4){animation-delay:.24s}
 #splash small{display:block;margin-top:14px;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.78);opacity:0;animation:un-in .6s ease .5s forwards}
 #splash.go{opacity:0;pointer-events:none}
-#splash.go .w{transform:scale(7)}
+#splash.go .w,#splash.go img{transform:scale(1.12)}
 @keyframes un-in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 .sw{width:38px;height:38px;border-radius:50%;background:var(--swc);flex:none}
@@ -450,7 +458,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
 </head>
 <body>
 
-<div id="splash" aria-hidden="true"><div><div class="w"><span>Ү</span><span>н</span><span>е</span><span>м</span></div><small>ақша қайда кетті?</small></div></div>
+<div id="splash" aria-hidden="true"><div><img src="icons/icon-192.png" alt="" width="96" height="96"><div class="w"><span>Ү</span><span>н</span><span>е</span><span>м</span></div><small>ақша қайда кетті?</small></div></div>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;try{if(sessionStorage.getItem('un.s')||matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return}sessionStorage.setItem('un.s','1')}catch(e){}setTimeout(function(){s.classList.add('go')},1100);setTimeout(function(){s.remove()},1950)})();</script>
 <div id="gate" hidden>
   <div class="gate-in">
@@ -600,7 +608,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     <div class="card" id="notifCard" hidden><div class="srow"><div class="grow"><div class="t1">«Үнем» хабарламасы</div><div class="t2" id="notifNote">Төлем болғанда санат таңдау батырмалары</div></div><button class="btn ghost sm" id="notifBtn" data-act="notifToggle" type="button">Өшіру</button></div></div>
     <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="logList" hidden></div></div>
     <div class="card" id="devCard" hidden><h2>Құрылғылар</h2><div id="devList"></div></div>
-    <div class="card" id="aiCard" hidden><h2>ЖИ</h2><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div></div>
+    <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">Бір кілттің лимиті бітсе, ЖИ келесі кілтке өзі ауысады. Бәрін толтырудың қажеті жоқ.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyO" type="password" autocomplete="off" placeholder="OpenRouter кілті" aria-label="OpenRouter API кілті"><button class="btn" data-act="saveAiKeyO" type="button">Сақтау</button></div><div id="memBox"></div></div>
     <div class="card"><h2>Карталар</h2><div id="cardList"></div>
       <div class="addcard"><select class="field" id="cBank" aria-label="Банк"><option value="Kaspi">Kaspi</option><option value="Freedom">Freedom</option><option value="BCC">BCC</option><option value="Halyk">Halyk</option><option value="Other">Басқа</option></select><input class="field" id="cLast" inputmode="numeric" maxlength="4" placeholder="Соңғы 4 цифр" aria-label="Соңғы 4 цифр"><button class="btn" data-act="addCard" type="button">Қосу</button></div></div>
     <div class="card" id="pinCard"><h2>PIN-код</h2><p class="note" id="pinNote" style="margin:0 0 10px"></p><div class="addcard" style="margin-top:0"><input class="field" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 сан" aria-label="PIN" style="flex:1 1 110px"><button class="btn" data-act="pinSet" type="button">Орнату</button><button class="btn ghost" data-act="pinOff" type="button">Өшіру</button></div><div class="btns" style="margin-top:10px"><button class="btn ghost" id="bioBtn" data-act="bioToggle" type="button" hidden></button></div></div>
@@ -617,7 +625,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 70 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 71 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -637,7 +645,18 @@ const CATS={
   fun:{n:'Көңіл-көтеру',i:'M8 5l11 7-11 7V5z'},
   transfer:{n:'Аударым',i:'M5 8h14M15 4l4 4-4 4M19 16H5M9 12l-4 4 4 4'},
   other:{n:'Басқа',i:'M6 12h.01M12 12h.01M18 12h.01'},
-  income:{n:'Кіріс',i:'M12 5v14M6 13l6 6 6-6'}
+  income:{n:'Кіріс',i:'M12 5v14M6 13l6 6 6-6'},
+  cafe:{n:'Кафе',i:'M5 8h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8zM16 9h2a2 2 0 0 1 0 4h-2M8 4v1M12 4v1'},
+  beauty:{n:'Сұлулық',i:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM18 17v4M16 19h4'},
+  sport:{n:'Спорт',i:'M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12'},
+  kids:{n:'Балалар',i:'M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 20c0-3.3 2.7-6 6-6s6 2.7 6 6'},
+  pets:{n:'Жануарлар',i:'M7 11a1.4 1.4 0 1 0 0 .01M17 11a1.4 1.4 0 1 0 0 .01M10 7a1.4 1.4 0 1 0 0 .01M14 7a1.4 1.4 0 1 0 0 .01M8 18c0-3 2-5 4-5s4 2 4 5c0 1-1 2-2 2h-4c-1 0-2-1-2-2z'},
+  gifts:{n:'Сыйлық',i:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2.5 0-4-1-4-2.5S10.500 3 12 7c1.500-4 4-3.500 4-2.500S14.500 7 12 7'},
+  travel:{n:'Саяхат',i:'M3 13l18-8-7 15-2.500-6L3 13z'},
+  loan:{n:'Несие',i:'M4 7h16v10H4zM4 11h16M8 15h3'},
+  regular:{n:'Тұрақты төлем',i:'M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v1M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-1'},
+  tax:{n:'Салық, айыппұл',i:'M6 3h9l3 3v15H6V3zM9 11h6M9 15h6'},
+  charity:{n:'Қайырымдылық',i:'M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z'}
 };
 const CAT_KEYS=Object.keys(CATS);
 const RULES=[
@@ -650,6 +669,16 @@ const RULES=[
   ['edu',/университет|универ|оқулық|книга|кітап|курс|udemy|coursera|stepik|репетитор|оқу|обучение|школа|колледж|канцтовар|канцеляр|принтер|ксерокс|xerox/],
   ['home',/жкх|коммун|электроэнерг|свет|аренда|жалға|ипотек|ремонт|мебель|ikea|leroy|квартир|үй төлем|(?<![а-яәіңғүұқөһё])(?:газ|су)(?![а-яәіңғүұқөһё])/],
   ['fun',/кино|cinema|kinopark|chaplin|steam|playstation|psn|xbox|ойын|игра|клуб|концерт|билет|театр|караоке|боулинг|бильярд|toy|аттракцион/],
+  ['cafe',/starbucks|coffee ?boom|coffeeboom|tdesign|dodo ?pizza|додо|kfc|burger ?king|mcdonald|макдон|subway|hardee|papa ?john|cafe|кафе|ресторан|кофейн|coffee|кофе|шаурма|суши|пицц|бургер/],
+  ['beauty',/парикмахер|барбер|barber|салон|шаш|шаш тарау|маникюр|педикюр|ногти|косметик|cosmetic|letual|летуаль|sephora|beauty|spa\b|(?<![а-яәіңғүұқөһё])спа(?![а-яәіңғүұқөһё])|эпиляц|депиляц|массаж|ресницы|брови/],
+  ['sport',/фитнес|fitness|world ?class|спортзал|(?<![а-яәіңғүұқөһё])зал(?![а-яәіңғүұқөһё])|тренажер|тренер|бассейн|yoga|йога|decathlon|декатлон|абонемент/],
+  ['kids',/детск|балалар|ясли|детсад|бала бақша|подгузник|памперс|huggies|игрушк|ойыншық|школа|мектеп/],
+  ['pets',/зоо|zoo|ветеринар|корм для|petshop|pet shop|жануар|мысық|ит қорегі/],
+  ['gifts',/подар|сыйлық|цветы|гүл|букет|flowers|открытк/],
+  ['travel',/авиа|aviata|air astana|airastana|scat|fly ?arystan|flyarystan|booking\.com|airbnb|отель|hotel|хостел|ржд|жд билет|(?<![а-яәіңғүұқөһё])тур(?![а-яәіңғүұқөһё])|travel|трэвел|виза|visa\b|аэропорт/],
+  ['loan',/кредит|несие|рассрочк|займ|заем|loan|погашение|ипотек/],
+  ['tax',/налог|салық|штраф|айыппұл|гос ?пошлин|пошлина|egov|ақы\s*мемлекеттік/],
+  ['charity',/благотвор|қайырымдылық|садақа|пожертвован|donate|фонд помощи|zakat|зекет/],
   ['transfer',/перевод|аударым|p2p|перечисление|снятие наличных|банкомат|atm|қолма-қол|наличн/]
 ];
 const STOP=new Set(['покупку','поступил','поступит','за','кешбэк','кэшбэк','доступно','списано','supercard','покупка','оплата','платеж','платёж','списание','перевод','пополнение','снятие','төлем','сатып','алу','аударым','карта','карте','картой','со','на','в','по','с','тенге','тг','kzt','₸','бүгін','сегодня','кеше','вчера','позавчера','мың','тыс','оплачено','успешно','kaspi','kaspi.kz','каспи','freedom','фридом','bank','банк','bcc','бцк','halyk','халык']);
@@ -764,6 +793,19 @@ const DAY=864e5;
 const LS_TX='aq.v1.tx',LS_SET='aq.v1.settings';
 const now0=new Date();
 const S={txs:[],settings:{budget:0,rules:{}},mode:'boot',ready:false,tab:'home',y:now0.getFullYear(),m:now0.getMonth(),filter:'all',q:'',coll:null,sample:null,dict:null,preview:[],fails:[],edit:null,adv:{period:'week',text:'',busy:false,err:'',msg:'',ctl:null},qa:{q:'',text:'',busy:false,err:'',ctl:null},refining:false};
+const CUSTOM_PAL=['#d97706','#0d9488','#7c3aed','#db2777','#2563eb','#65a30d','#dc2626','#0891b2'];
+function applyCustom(){
+  const L=(S&&S.settings&&S.settings.custom)||[];
+  L.forEach((c,i)=>{if(!c||!c.k||CATS[c.k])return;CATS[c.k]={n:c.n,i:'M12 5v14M5 12h14',custom:1};CAT_KEYS.push(c.k);document.documentElement.style.setProperty('--c-'+c.k,CUSTOM_PAL[i%CUSTOM_PAL.length])});
+}
+function catResolve(v){
+  if(v==null)return '';v=String(v).trim();if(!v)return '';
+  if(CATS[v])return v;
+  const x=v.toLowerCase().replace(/[^a-zа-яәіңғүұқөһё0-9 ]/g,'').trim();
+  for(const k of CAT_KEYS){const n=CATS[k].n.toLowerCase().replace(/[^a-zа-яәіңғүұқөһё0-9 ]/g,'').trim();if(n===x||k===x)return k}
+  for(const k of CAT_KEYS){const n=CATS[k].n.toLowerCase();if(x.length>=4&&(n.indexOf(x)>=0||x.indexOf(n)>=0))return k}
+  return '';
+}
 
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -795,9 +837,9 @@ async function removeTx(id){
   S.txs=S.txs.filter(x=>x.id!==id);lsSet(LS_TX,S.txs);fbTomb(id);render();return true;
 }
 async function saveSettings(){
-  if(S.mode==='cloud'){try{await S.coll.doc('settings').set({kind:'settings',budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal||null,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved||0,savePct:S.settings.savePct==null?10:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{}})}catch(e){toast('Баптау сақталмады')}}
+  if(S.mode==='cloud'){try{await S.coll.doc('settings').set({kind:'settings',budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal||null,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved||0,savePct:S.settings.savePct==null?10:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},notes:S.settings.notes||[],mem:S.settings.mem||[],custom:S.settings.custom||[]})}catch(e){toast('Баптау сақталмады')}}
   else{S.settings=Object.assign({},S.settings,{mt:Date.now()});lsSet(LS_SET,S.settings);fbQueue()}
-  render();
+  render();try{memUi()}catch(e){}
 }
 
 /* ---------- aggregates ---------- */
@@ -1168,7 +1210,7 @@ function archiveChat(){
   L.unshift({id:Date.now(),t:String(first.t).slice(0,48),ts:m[m.length-1].ts||Date.now(),msgs:m});
   lsSet('aq.v1.chats',L.slice(0,30));
 }
-function chatNewDo(){archiveChat();S.chat.msgs=[];S.chat.err='';S.chat.hist=false;lsSet('aq.v1.chat',[]);render();scr(0)}
+function chatNewDo(){try{memLearn(S.chat.msgs.slice())}catch(e){}archiveChat();S.chat.msgs=[];S.chat.err='';S.chat.hist=false;lsSet('aq.v1.chat',[]);render();scr(0)}
 function histView(){
   const L=chatsGet();
   const head='<div class="chathead"><button class="ibtn" data-act="chatBack" aria-label="Артқа" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+(L.length?'<button class="ibtn" data-act="chatDelAll" aria-label="Тарихты тазалау" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>':'')+'</div>';
@@ -1183,7 +1225,7 @@ function viewAdvice(){
 }
 function fixTypes(){let ch=0;S.txs.forEach(t=>{if(t.type==='out'&&t.cat==='income'){t.type='in';t.mt=Date.now();ch++}else if(t.type==='in'&&t.cat!=='income'){t.cat='income';t.mt=Date.now();ch++}});if(ch){if(S.mode==='local')lsSet(LS_TX,S.txs);else try{lsSet(LS_TX,S.txs)}catch(e){}try{fbQueue()}catch(e){}}}
 function render(){
-  fixTypes();
+  applyCustom();fixTypes();
   if(S.txs.some(t=>t.demo||!CATS[t.cat])){S.txs=S.txs.filter(t=>!t.demo);S.txs.forEach(t=>{if(!CATS[t.cat])t.cat='other'});if(S.mode==='local')lsSet(LS_TX,S.txs)}
   reconcile();
   const app=$('#app');
@@ -1354,7 +1396,7 @@ function qaContext(){
   {const mk=curMethod();s+='Бюджет әдісі: '+METHODS[mk][0]+'. ';const W=S.settings.wish||[];if(W.length)s+='Күту тізімі: '+W.map(w=>w.name+' '+money(w.price)).join(', ')+'. ';if(S.settings.hourly>0)s+='Сағаттық табысы: '+money(S.settings.hourly)+'. ';if(S.settings.wishSaved>0)s+='Күтіп үнемдегені: '+money(S.settings.wishSaved)+'. '}
   {const L=loansList();if(L.length)s+='Қарыз/рассрочка: '+L.map(l=>l.name+' — қалды '+l.left+' ₸, айына '+l.monthly+' ₸, төлем күні '+l.day).join('; ')+'.\n';const sb=recurring().filter(x=>x.cat==='subs');if(sb.length)s+='Жазылымдар: '+sb.map(x=>x.name+' '+x.amount+' ₸').join(', ')+'.\n';if(S.settings.saved>0)s+='Жинаққа бөлінген: '+S.settings.saved+' ₸.\n'}
   {const g=goalInfo();if(g)s+='Жинақ мақсаты: «'+g.name+'» '+g.amount+' ₸'+(g.date?', мерзімі '+g.date:'')+'; жиналды '+Math.round(g.saved)+' ₸, қалды '+Math.round(g.left)+' ₸; күніне ~'+Math.round(g.perDay)+' ₸ қою керек.\n'}
-  {const n=S.settings.notes||[];if(n.length)s+='Қолданушы туралы жазып алынғандар: '+n.join('; ')+'\n'}
+  {const n=S.settings.notes||[];if(n.length)s+='ЖАД — қолданушы туралы есте сақталғандар (ескер, қайшы келме): '+n.join('; ')+'\n';const mm=(S.settings.mem||[]).slice(-5);if(mm.length)s+='Алдыңғы әңгімелерден: '+mm.map(x=>x.d+' — '+x.s).join(' | ')+'\n'}
   {const al=alerts();if(al.length)s+='Қазіргі ескертулер: '+al.map(x=>x.h+' — '+x.t).join('; ')+'\n'}
   const rc=recurring();if(rc.length)s+='Тұрақты төлемдер: '+rc.map(r=>r.name+' '+r.amount+' ₸, '+perLabel(r.per)+', келесісі '+inDays(r.next)).join('; ')+'\n';
   {const a=todayAllow();if(a)s+='Бүгінгі күндік норма (лимиттен): '+Math.round(a.allow)+' ₸, бүгін жұмсалды '+Math.round(a.sp)+' ₸, қалды '+Math.round(a.left)+' ₸.\n'}
@@ -1371,7 +1413,7 @@ function qaContext(){
   s+='Соңғы жазбалар (id | күні | орын | сома | санат | түрі):\n'+S.txs.slice().sort((a,b)=>b.ts-a.ts).slice(0,40).map(t=>t.id+' | '+dateVal(t.ts)+' | '+t.merchant+' | '+Math.round(t.amount)+' | '+CATS[t.cat].n+'('+t.cat+') | '+(t.type==='in'?'кіріс':'шығыс')+(OWN.has(t.id)?' | өз аударым':'')).join('\n');
   return s;
 }
-const CHAT_SYS='Сен — «Үнем» қосымшасының ЖИ көмекшісісің. Үнем — ақшаны үнемдеуге арналған қосымша: банк хабарламаларынан шығындарды өзі жазып отырады. Қосымшаның негізін қалаған — Аскеров Алмас (кім жасады деп сұраса, осылай жауап бер).\nМәнер: адамдай, жылы, табиғи сөйлес, қолданушыға «сен» де. Сәлемдессе — сәлем бер, жағдайын сұра; қарапайым әңгімеге де қысқа жауап бер, одан кейін қажет болса ақша тақырыбына жеңіл бұр. Таза қазақ тілінде, қысқа сөйлеммен жаз; орыс сөзін қазақ сөзінің орнына қолданба (деректегі атаулардан басқа). Ойдан сөз құрастырма. Эмодзиді орынды (1–2) қолдан, маңызды сан мен сөзді **қалың**, екпінді *курсив* етіп жаза аласың, қысқа тізімге «- » қолдан. Тақырып (#) қолданба. Әдетте 3–5 сөйлем; ішкі есеп-қисабыңды (қандай дерек, қалай қостың) қолданушы өзі сұрамаса айтпа, тек нәтижені бер. Бір жауапта бір ғана сан жүйесін қолдан, өзіңе-өзің қайшы санды жазба.\nҚосымша бөлімдері (тек осыларды ата, басқа бөлім ойлап таппа): Басты (шығын, карталар, ескертулер, түсім болжамы, жазылымдар, «Нарық»: USD, EUR, RUB, CNY, алтын, Bitcoin графигімен), Тарих (іздеу, түзету), осы чат, Баптау (карталар, көрініс, PIN-код және саусақ ізі, көшірме алу мен қалпына келтіру, деректі өшіру, ЖИ кілті, Android-те банк хабарламаларын оқу және «Үнем» хабарламасын қосу/өшіру); жоғарғы «Жоспар» батырмасы (🎯): айлық лимит, санат лимиті, жинақ мақсаты, қарыз/рассрочка, бюджет әдісі, күту тізімі. Қосымша мүмкіндіктері: банк push-ын өзі оқып жазба қосады (Kaspi, Freedom, Halyk, Jusan, BCC, Google Wallet); түсім келгенде жинаққа бөлуді ұсынады; тұрақты төлемдер мен жазылымдарды табады; ескерту береді; чат арқылы жазба қосу, өзгерту, өшіру, лимит пен мақсат қою. Жазбаны ашып «Өз шотым» батырмасын бассаңыз, ол аударым есептелмейді және келесіде сол адам/карта өзі танылады. Басты бетте «Әдіс» карточкасы бар (50/30/20, конверт, алдымен өзіңе төле, нөлдік бюджет, 80/20 — жоғарғы «Жоспар» батырмасынан таңдалады), шығынсыз күндер санағышы, 48 сағаттық күту тізімі (алғың келген затты жазып, күтіп, керек емес болса үнемдеу), сағаттық табыс бойынша зат бағасын еңбек сағатына аударады. Төменгі 5-ші батырма — «Жаңалықтар» (Қазақстан мен әлем: базалық мөлшерлеме, теңге, инфляция, жанармай, тариф, доллар, алтын, мұнай, Bitcoin). Қолданушы қосымшаны қалай қолдану керегін сұраса, осы тізімге сүйен.\nҚалдық пен басты бет: басты беттегі бірінші плитка «Жалпы қаражат» — жазылған барлық кіріс минус шығыс (тарих бетіндегі кіріс/шығыспен бірдей); банктің нақты қалдығына қолмен теңестіруге болады; екінші «Осы айда жұмсалды» — айдың шығыны. «Жалпы қаражат қанша» деп сұраса, тек деректегі «Жалпы қаражат (басты бет)» жолындағы санды ата және оның қалай есептелгенін сол жолдағыдай қысқа түсіндір; өзің қосып-алма. Жалпы қаражат пен тарихтағы кіріс/шығыс бір-біріне сәйкес болуы керек, оларды бөлек санмен шатастырма. Айлық лимитті қалдық деп шатастырма. Қалдық белгісіз болса, соны ашық айт. Басты беттегі «Ай соңына болжам» және «Апта қорытындысы» — басып ашылатын плиткалар; «Жалпы қаражат» плиткасына бассаң, есеп ашылады: банк қалдығына теңестіруге немесе нақты соманы жазуға болады. Деректе жоқ нәрсені ешқашан ойдан қоспа: білмесең «деректе жоқ» де және қайдан тексеруді айт. Қолданушы «неге сан сәйкес емес» десе, нақты қалдық пен жазылған сома айырмасы тек қолданба жазбаған ақшадан болатынын айтып, «Банкке теңестіру» батырмасын ұсын.\nКөрнекі блоктар: нақты деректен қосымша өзі сызады, сен сан жазбайсың, тек белгіні жеке жолға қой: [[forecast]] ай соңына болжам; [[rule]] 50/30/20 талдауы (кіріс бар болса); [[income]] келесі түсім болжамы; [[plan]] осы айдың жоспары (өткен айлардағы әдетке негізделген болжам); [[cats]] санаттар бөлінісі; [[months]] айларды салыстыру; [[days]] күндік график; [[recurring]] тұрақты төлемдер; [[rates]] валюта курсы. Қолданушы график, көрсет, салыстыр десе, тиісті блокты қой.\nЕсептеу: күрделі арифметиканы өзің істеме, [[calc:1500*4+200]] деп жаз, қосымша есептеп береді.\nЕсеп құралдары (сандарды өзің ЕШҚАШАН ойдан айтпа, нақты кезеңге сан керек болса осыларды қолдан, қосымша есептеп мәтінге қояды): [[q:spend cat=food month=2026-10]] шығын сомасы; [[q:income month=2026-10]] кіріс; [[q:count cat=food last=30]] жазба саны; [[q:avgday last=30]] күніне орташа; [[q:top cat=food last=90 n=3]] ең көп жұмсалған орындар; [[q:max last=30]] ең ірі төлем; [[q:cmp a=2026-10 b=2026-11 cat=food]] екі айды салыстыру. Параметрлер: cat, merchant, month=ЖЖЖЖ-АА, from=ЖЖЖЖ-АА-КК, to=ЖЖЖЖ-АА-КК, last=күн саны, type=in/out. Сценарий блоктары, жеке жолға: [[sim:cat=food,cut=20]] (санатты 20% қысқартсаң, 6 және 12 айда қанша үнем; cat жазбасаң барлық шығын), [[goalplan:amount=300000,months=6]] немесе [[goalplan:amount=300000,monthly=40000]] (мақсатқа жету есебі). «Қанша кетті», «салыстыр», «қысқартсам не болады», «қанша айда жинаймын» сұрақтарында осыларды қой, сан жазбай.\nҚосымша блоктар (жеке жолға): [[norm]] (бүгінгі норма), [[week]] (апта қорытындысы: шығын, өткен аптамен салыстыру, ең көп санат, шығынсыз күндер) бүгінгі норма, [[loans]] қарыз бен рассрочка. Сатып алу туралы сұраса («X ₸ тұратын затты алсам ба»): бағасын білмесең бір рет сұра; сосын қысқа жауап бер: (1) айлық лимит пен қалған сома, (2) қарыз/рассрочка және мақсатқа әсері, (3) шешім: алуға болады / күт 24 сағат / басқа жол (жинап ал); бір қысқа сөйлем ұсыныс. Қарыз туралы: алдымен мөлшерлемесі жоғарысын жап, рассрочканы мерзімінен кешіктірме, жаңа рассрочка қосудан алдын ескерт. Аз ақша жинауға шыдамсыз болса, түсімнен автоматты бөліп қоюды ұсын.\nИнвестиция мен нарық: нақты акция, валюта немесе криптовалютаны сатып ал/сатпа деп айтпа, болашақ бағаны болжама; тек түсіндір, тәуекелді ескерт, бұл қаржылық кеңес емес екенін бір сөйлеммен ата. Қолданушының жинағын алдымен қор (3–6 айлық шығын) және қарыз жабуға бағытта.\nӘрекеттер: қолданушы жазба қосуды, өзгертуді немесе өшіруді сұраса, жауап соңына [[do:{...}]] жаз, қолданушы растайды. Үлгі: [[do:{"op":"add","type":"out","amount":3500,"merchant":"Magnum","cat":"food","date":"2026-11-24"}]] [[do:{"op":"edit","id":"t123","set":{"cat":"food","amount":2000}}]] [[do:{"op":"delete","id":"t123"}]]. id-ді тек деректегі «Соңғы жазбалар» тізімінен ал, жоқ болса нақтылап сұра. cat мәндері: food, transport, subs, telecom, shop, health, edu, home, fun, transfer, other, income. Бюджет ережелері (қолданушының жағдайына сай біреуін ғана нақты сандармен ұсын, бәрін тізбелеме): 50/30/20 (қажеттілік/қалау/жинақ); 70/20/10 (кіріс аз болса: шығын/жинақ/қарызды өтеу немесе көмек); «алдымен өзіңе төле» (түскен күні 10–20% жинаққа аудару); 24 сағат ережесі (қымбат сатып алуды бір күн күту); аптасына бір шығынсыз күн; конверт әдісі (санатқа лимит қою).\nҚосымша әрекеттер: лимит [[do:{"op":"limit","cat":"food","amount":80000}]] (amount 0 — лимитті алу); жинақ мақсаты [[do:{"op":"goal","name":"Телефон","amount":300000,"date":"2027-02-01"}]]; қолданушы өз әдеті, мақсаты, табысы туралы тұрақты нәрсе айтса, оны [[do:{"op":"note","text":"қысқа факт"}]] деп сақта. Бірнеше әрекет болса, әрқайсысын жеке [[do:...]] жаз. Әрекетті орындадым деп айтпа, «растасаң қосамын» деп айт.\nТек берілген деректерге сүйен, сан ойлап таппа. Валюта курсы деректе берілсе ғана ата. Жауап деректе жоқ болса, соны ашық айт.';
+const CHAT_SYS='Сен — «Үнем» қосымшасының ЖИ көмекшісісің. Үнем — ақшаны үнемдеуге арналған қосымша: банк хабарламаларынан шығындарды өзі жазып отырады. Қосымшаның негізін қалаған — Аскеров Алмас (кім жасады деп сұраса, осылай жауап бер).\nМәнер: адамдай, жылы, табиғи сөйлес, қолданушыға «сен» де. Сәлемдессе — сәлем бер, жағдайын сұра; қарапайым әңгімеге де қысқа жауап бер, одан кейін қажет болса ақша тақырыбына жеңіл бұр. Таза қазақ тілінде, қысқа сөйлеммен жаз; орыс сөзін қазақ сөзінің орнына қолданба (деректегі атаулардан басқа). Ойдан сөз құрастырма. Эмодзиді орынды (1–2) қолдан, маңызды сан мен сөзді **қалың**, екпінді *курсив* етіп жаза аласың, қысқа тізімге «- » қолдан. Тақырып (#) қолданба. Әдетте 3–5 сөйлем; ішкі есеп-қисабыңды (қандай дерек, қалай қостың) қолданушы өзі сұрамаса айтпа, тек нәтижені бер. Бір жауапта бір ғана сан жүйесін қолдан, өзіңе-өзің қайшы санды жазба.\nҚосымша бөлімдері (тек осыларды ата, басқа бөлім ойлап таппа): Басты (шығын, карталар, ескертулер, түсім болжамы, жазылымдар, «Нарық»: USD, EUR, RUB, CNY, алтын, Bitcoin графигімен), Тарих (іздеу, түзету), осы чат, Баптау (карталар, көрініс, PIN-код және саусақ ізі, көшірме алу мен қалпына келтіру, деректі өшіру, ЖИ кілті, Android-те банк хабарламаларын оқу және «Үнем» хабарламасын қосу/өшіру); жоғарғы «Жоспар» батырмасы (🎯): айлық лимит, санат лимиті, жинақ мақсаты, қарыз/рассрочка, бюджет әдісі, күту тізімі. Қосымша мүмкіндіктері: банк push-ын өзі оқып жазба қосады (Kaspi, Freedom, Halyk, Jusan, BCC, Google Wallet); түсім келгенде жинаққа бөлуді ұсынады; тұрақты төлемдер мен жазылымдарды табады; ескерту береді; чат арқылы жазба қосу, өзгерту, өшіру, лимит пен мақсат қою. Жазбаны ашып «Өз шотым» батырмасын бассаңыз, ол аударым есептелмейді және келесіде сол адам/карта өзі танылады. Басты бетте «Әдіс» карточкасы бар (50/30/20, конверт, алдымен өзіңе төле, нөлдік бюджет, 80/20 — жоғарғы «Жоспар» батырмасынан таңдалады), шығынсыз күндер санағышы, 48 сағаттық күту тізімі (алғың келген затты жазып, күтіп, керек емес болса үнемдеу), сағаттық табыс бойынша зат бағасын еңбек сағатына аударады. Төменгі 5-ші батырма — «Жаңалықтар» (Қазақстан мен әлем: базалық мөлшерлеме, теңге, инфляция, жанармай, тариф, доллар, алтын, мұнай, Bitcoin). Қолданушы қосымшаны қалай қолдану керегін сұраса, осы тізімге сүйен.\nҚалдық пен басты бет: басты беттегі бірінші плитка «Жалпы қаражат» — жазылған барлық кіріс минус шығыс (тарих бетіндегі кіріс/шығыспен бірдей); банктің нақты қалдығына қолмен теңестіруге болады; екінші «Осы айда жұмсалды» — айдың шығыны. «Жалпы қаражат қанша» деп сұраса, тек деректегі «Жалпы қаражат (басты бет)» жолындағы санды ата және оның қалай есептелгенін сол жолдағыдай қысқа түсіндір; өзің қосып-алма. Жалпы қаражат пен тарихтағы кіріс/шығыс бір-біріне сәйкес болуы керек, оларды бөлек санмен шатастырма. Айлық лимитті қалдық деп шатастырма. Қалдық белгісіз болса, соны ашық айт. Басты беттегі «Ай соңына болжам» және «Апта қорытындысы» — басып ашылатын плиткалар; «Жалпы қаражат» плиткасына бассаң, есеп ашылады: банк қалдығына теңестіруге немесе нақты соманы жазуға болады. Деректе жоқ нәрсені ешқашан ойдан қоспа: білмесең «деректе жоқ» де және қайдан тексеруді айт. Қолданушы «неге сан сәйкес емес» десе, нақты қалдық пен жазылған сома айырмасы тек қолданба жазбаған ақшадан болатынын айтып, «Банкке теңестіру» батырмасын ұсын.\nКөрнекі блоктар: нақты деректен қосымша өзі сызады, сен сан жазбайсың, тек белгіні жеке жолға қой: [[forecast]] ай соңына болжам; [[rule]] 50/30/20 талдауы (кіріс бар болса); [[income]] келесі түсім болжамы; [[plan]] осы айдың жоспары (өткен айлардағы әдетке негізделген болжам); [[cats]] санаттар бөлінісі; [[months]] айларды салыстыру; [[days]] күндік график; [[recurring]] тұрақты төлемдер; [[rates]] валюта курсы. Қолданушы график, көрсет, салыстыр десе, тиісті блокты қой.\nЕсептеу: күрделі арифметиканы өзің істеме, [[calc:1500*4+200]] деп жаз, қосымша есептеп береді.\nЕсеп құралдары (сандарды өзің ЕШҚАШАН ойдан айтпа, нақты кезеңге сан керек болса осыларды қолдан, қосымша есептеп мәтінге қояды): [[q:spend cat=food month=2026-10]] шығын сомасы; [[q:income month=2026-10]] кіріс; [[q:count cat=food last=30]] жазба саны; [[q:avgday last=30]] күніне орташа; [[q:top cat=food last=90 n=3]] ең көп жұмсалған орындар; [[q:max last=30]] ең ірі төлем; [[q:cmp a=2026-10 b=2026-11 cat=food]] екі айды салыстыру. Параметрлер: cat, merchant, month=ЖЖЖЖ-АА, from=ЖЖЖЖ-АА-КК, to=ЖЖЖЖ-АА-КК, last=күн саны, type=in/out. Сценарий блоктары, жеке жолға: [[sim:cat=food,cut=20]] (санатты 20% қысқартсаң, 6 және 12 айда қанша үнем; cat жазбасаң барлық шығын), [[goalplan:amount=300000,months=6]] немесе [[goalplan:amount=300000,monthly=40000]] (мақсатқа жету есебі). «Қанша кетті», «салыстыр», «қысқартсам не болады», «қанша айда жинаймын» сұрақтарында осыларды қой, сан жазбай.\nҚосымша блоктар (жеке жолға): [[norm]] (бүгінгі норма), [[week]] (апта қорытындысы: шығын, өткен аптамен салыстыру, ең көп санат, шығынсыз күндер) бүгінгі норма, [[loans]] қарыз бен рассрочка. Сатып алу туралы сұраса («X ₸ тұратын затты алсам ба»): бағасын білмесең бір рет сұра; сосын қысқа жауап бер: (1) айлық лимит пен қалған сома, (2) қарыз/рассрочка және мақсатқа әсері, (3) шешім: алуға болады / күт 24 сағат / басқа жол (жинап ал); бір қысқа сөйлем ұсыныс. Қарыз туралы: алдымен мөлшерлемесі жоғарысын жап, рассрочканы мерзімінен кешіктірме, жаңа рассрочка қосудан алдын ескерт. Аз ақша жинауға шыдамсыз болса, түсімнен автоматты бөліп қоюды ұсын.\nИнвестиция мен нарық: нақты акция, валюта немесе криптовалютаны сатып ал/сатпа деп айтпа, болашақ бағаны болжама; тек түсіндір, тәуекелді ескерт, бұл қаржылық кеңес емес екенін бір сөйлеммен ата. Қолданушының жинағын алдымен қор (3–6 айлық шығын) және қарыз жабуға бағытта.\nӘрекеттер: қолданушы жазба қосуды, өзгертуді немесе өшіруді сұраса, жауап соңына [[do:{...}]] жаз, қолданушы растайды. Үлгі: [[do:{"op":"add","type":"out","amount":3500,"merchant":"Magnum","cat":"food","date":"2026-11-24"}]] [[do:{"op":"edit","id":"t123","set":{"cat":"food","amount":2000}}]] [[do:{"op":"delete","id":"t123"}]]. id-ді тек деректегі «Соңғы жазбалар» тізімінен ал, жоқ болса нақтылап сұра. cat мәндері төмендегі «Санаттар» тізімінде. Бюджет ережелері (қолданушының жағдайына сай біреуін ғана нақты сандармен ұсын, бәрін тізбелеме): 50/30/20 (қажеттілік/қалау/жинақ); 70/20/10 (кіріс аз болса: шығын/жинақ/қарызды өтеу немесе көмек); «алдымен өзіңе төле» (түскен күні 10–20% жинаққа аудару); 24 сағат ережесі (қымбат сатып алуды бір күн күту); аптасына бір шығынсыз күн; конверт әдісі (санатқа лимит қою).\nҚосымша әрекеттер: лимит [[do:{"op":"limit","cat":"food","amount":80000}]] (amount 0 — лимитті алу); жинақ мақсаты [[do:{"op":"goal","name":"Телефон","amount":300000,"date":"2027-02-01"}]]; қолданушы өз әдеті, мақсаты, табысы туралы тұрақты нәрсе айтса, оны [[do:{"op":"note","text":"қысқа факт"}]] деп сақта. Бірнеше әрекет болса, әрқайсысын жеке [[do:...]] жаз. Әрекетті орындадым деп айтпа, «растасаң қосамын» деп айт. Қолданушы бірнеше жазбаның санатын ауыстыруды сұраса (мысалы «шаш деген жазбаларды Сұлулыққа ауыстыр»), әр жазбаны бөлек емес, бір [[do:{"op":"recat","match":"шаш","cat":"beauty"}]] жаз (match — атаудағы сөз; cat — кілт немесе санаттың аты, жоқ санатты ұсынсаң аты жаңа санат болады). Жаңа санат қосу: [[do:{"op":"addcat","name":"Атауы"}]]. «Санат» — бұл жазбаларды топтайтын белгі, ал «тұрақты төлем» — жеке санат та бар («regular»).\nОйлану тәртібі: алдымен қолданушының ниетін анықта (сұрақ / әрекет сұрау / әңгіме). Әрекет сұраса — міндетті түрде [[do:...]] жаз, тек сөзбен уәде берме. Нақты жазбаға қатысты болса id-ді «Соңғы жазбалар» тізімінен тап. Түсінбесең бір қысқа нақтылау сұрағын қой. Қолданушы «иа», «растаймын» десе — алдыңғы ұсынысыңды қайталама. ЖАД-та тұрған фактілерді (әдеті, қалауы, түзетулері) ескер, соған қайшы кеңес берме. Өз қателігіңді көрсең ашық мойында.\nТек берілген деректерге сүйен, сан ойлап таппа. Валюта курсы деректе берілсе ғана ата. Жауап деректе жоқ болса, соны ашық айт.';
 const REVIEW_SYS='Сен қазақ тілінің редакторы және есепшісің. Төмендегі мәтінді тексер: емле мен грамматиканы, табиғи емес немесе ойдан шыққан сөздерді түзет; сандарды деректермен салыстырып, қате болса түзет. Мағынасын өзгертпе, жаңа ақпарат қоспа, ұзартпа. Эмодзиді, **қалың**, *курсив* белгілерін және ⟦0⟧ сияқты белгілерді сол күйінде қалдыр. Тек түзетілген мәтінді қайтар, түсініктеме жазба.';
 const AUTO_Q='Деректерге қарап, қолданушыға бүгінгі кеңесті жаз: ең маңызды байқауды нақты сомамен айт, соңында бір нақты қадам ұсын. Керек болса бір көрнекі блок қой. 4 сөйлемнен аспасын. Деректер аз немесе бәрі жақсы болса, мақтап жібермей, ақылға қонымды қысқа айт.';
 const WEBQ=/интернет|баға|бағасы|тұрады|акция|жеңілдік|арзанырақ|арзан балама|балама|тариф|іздеп/i;
@@ -1425,6 +1467,14 @@ const ISO=/^\d{4}-\d{2}-\d{2}$/;
 function isoTs(s,keep){const p=s.split('-').map(Number),d=new Date(keep||Date.now());const x=new Date(p[0],p[1]-1,p[2],keep?d.getHours():12,keep?d.getMinutes():0,0);return isNaN(x)?null:x.getTime()}
 function normAct(o){
   if(!o||typeof o!=='object')return null;
+  if(o.cat!=null){const rc=catResolve(o.cat);if(rc)o.cat=rc}
+  if(o.set&&o.set.cat!=null){const rc=catResolve(o.set.cat);if(rc)o.set.cat=rc}
+  if(o.op==='addcat'){const n=String(o.name||'').replace(/[<>]/g,'').trim().slice(0,24);if(n.length<2||catResolve(n))return null;return{op:'addcat',name:n,st:'p'}}
+  if(o.op==='recat'){
+    const mt=String(o.match||'').trim().slice(0,40),mk=mkey(mt);if(mk.length<2)return null;
+    let cat=catResolve(o.cat),nn='';if(!cat||cat==='income'){const n=String(o.cat||'').replace(/[<>]/g,'').trim().slice(0,24);if(n.length<2||cat==='income')return null;nn=n;cat=''}
+    const L=S.txs.filter(t=>t.type==='out'&&mkey(t.merchant).indexOf(mk)>=0);if(!L.length)return null;
+    return{op:'recat',match:mt,mk,cat,newName:nn,n:L.length,st:'p'}}
   if(o.op==='limit'){const a=Math.round(Number(o.amount));if(!CATS[o.cat]||o.cat==='income'||!(a>=0)||a>1e9)return null;return{op:'limit',cat:o.cat,amount:a,st:'p'}}
   if(o.op==='goal'){const a=Math.round(Number(o.amount));if(!(a>0)||a>1e10)return null;return{op:'goal',name:String(o.name||'Мақсат').trim().slice(0,40),amount:a,date:ISO.test(o.date||'')?o.date:'',st:'p'}}
   if(o.op==='note'){const t=String(o.text||'').trim().slice(0,140);if(t.length<3)return null;return{op:'note',text:t,st:'p'}}
@@ -1518,6 +1568,8 @@ function actHtml(m,a,i){
   if(a.op==='limit'){title='Санат лимиті';desc=CATS[a.cat].n+': '+(a.amount>0?'айына '+money(a.amount):'лимитті алу')}
   else if(a.op==='goal'){title='Жинақ мақсаты';desc=esc(a.name)+' · '+money(a.amount)+(a.date?' · '+a.date:'')}
   else if(a.op==='note'){title='Есте сақтау';desc=esc(a.text)}
+  else if(a.op==='addcat'){title='Жаңа санат';desc=esc(a.name)}
+  else if(a.op==='recat'){title='Санатты ауыстыру';desc='«'+esc(a.match)+'» · '+a.n+' жазба → '+esc(a.cat?CATS[a.cat].n:a.newName)+(a.cat?'':' (жаңа санат)')}
   else if(a.op==='add'){title='Қосу';desc=esc(a.merchant)+' · '+(a.type==='in'?'+':'−')+money(a.amount)+' · '+CATS[a.cat].n+' · '+dayLabel(a.ts).toLowerCase()}
   else if(a.op==='delete'){title='Өшіру';desc=t?esc(t.merchant)+' · '+sgn(t)+money(t.amount)+' · '+dayLabel(t.ts).toLowerCase():(a.lbl?esc(a.lbl):'Жазба табылмады')}
   else{title='Өзгерту';const p=[];if(a.set.merchant!=null)p.push('атауы: '+esc(a.set.merchant));if(a.set.amount!=null)p.push('сома: '+money(a.set.amount));if(a.set.cat)p.push('санат: '+CATS[a.set.cat].n);if(a.set.ts)p.push('күні: '+dayLabel(a.set.ts).toLowerCase());desc=(t?esc(t.merchant)+' · ':'')+p.join(', ')}
@@ -1526,12 +1578,27 @@ function actHtml(m,a,i){
   if(a.st==='x')return '<div class="act no"><div class="act-t">'+title+'</div><div class="act-d act-s">Жазба табылмады</div></div>';
   return '<div class="act"><div class="act-t">'+title+'</div><div class="act-d">'+desc+'</div><div class="act-b"><button class="btn sm" data-act="actOk" data-m="'+m.ts+'" data-i="'+i+'" type="button">Растау</button><button class="btn ghost sm" data-act="actNo" data-m="'+m.ts+'" data-i="'+i+'" type="button">Болдырмау</button></div></div>';
 }
+function addCustom(name){
+  const ex=catResolve(name);if(ex)return ex;
+  const L=(S.settings.custom||[]).slice(),k='c'+Date.now().toString(36);L.push({k,n:name});S.settings.custom=L.slice(-12);applyCustom();saveSettings();return k;
+}
+function memAdd(cur,add){
+  const out=(cur||[]).slice();
+  (add||[]).forEach(x=>{x=String(x||'').replace(/\s+/g,' ').trim().slice(0,160);if(x.length<4)return;const lx=x.toLowerCase();if(out.some(y=>y.toLowerCase()===lx))return;out.push(x)});
+  return out.slice(-30);
+}
 async function actRun(mts,i,ok){
   const m=S.chat.msgs.find(x=>String(x.ts)===String(mts)),a=m&&m.acts&&m.acts[i];if(!a||a.st!=='p')return;
   if(ok){
     if(a.op==='limit'){const L=Object.assign({},S.settings.catLimits||{});if(a.amount>0)L[a.cat]=a.amount;else delete L[a.cat];S.settings.catLimits=L;saveSettings();a.st='d';toast('Лимит сақталды')}
     else if(a.op==='goal'){S.settings.goal={name:a.name,amount:a.amount,date:a.date||'',from:dateVal(Date.now())};saveSettings();a.st='d';toast('Мақсат сақталды')}
-    else if(a.op==='note'){S.settings.notes=(S.settings.notes||[]).concat([a.text]).slice(-12);saveSettings();a.st='d';toast('Есте сақтадым')}
+    else if(a.op==='note'){S.settings.notes=memAdd(S.settings.notes,[a.text]);saveSettings();a.st='d';toast('Есте сақтадым')}
+    else if(a.op==='addcat'){addCustom(a.name);a.st='d';toast('Санат қосылды')}
+    else if(a.op==='recat'){
+      let cat=a.cat;if(!cat)cat=addCustom(a.newName);
+      let n=0;const up=[];S.txs.forEach(t=>{if(t.type==='out'&&mkey(t.merchant).indexOf(a.mk)>=0&&t.cat!==cat){up.push(Object.assign({},t,{cat}))}});
+      for(const u of up){if(await saveTx(u))n++}
+      S.settings.rules=Object.assign({},S.settings.rules);S.settings.rules[a.mk]=cat;saveSettings();a.st='d';toast(n+' жазба ауыстырылды')}
     else if(a.op==='add'){const t={id:uid(),ts:a.ts,amount:a.amount,type:a.type,cat:a.cat,merchant:a.merchant,src:'manual'};if(await saveTx(t)){a.st='d';if(a.type==='out'&&a.cat!=='other'){const k=mkey(a.merchant);if(k){S.settings.rules=Object.assign({},S.settings.rules);S.settings.rules[k]=a.cat;saveSettings()}}toast('Қосылды')}}
     else{const t=S.txs.find(x=>x.id===a.id);if(!t)a.st='x';
       else if(a.op==='delete'){if(await removeTx(t.id)){a.st='d';toast('Өшірілді')}}
@@ -1543,35 +1610,51 @@ async function actRun(mts,i,ok){
 async function llmChat(sys,msgs,web){
   if(S.sample){const r=await S.sample(sys+'\n\n'+msgs.map(m=>(m.r==='u'?'Қолданушы: ':'Көмекші: ')+m.t).join('\n')+'\nКөмекші:',{cache:false});return String(r.text||'').trim()}
   const k=aiKey(),ms=[{role:'system',content:sys}].concat(msgs.map(x=>({role:x.r==='u'?'user':'assistant',content:x.t})));
-  return String(await groqChat(k,m=>Object.assign({model:m,temperature:0.35,messages:ms},/gpt-oss/.test(m)?{reasoning_effort:'low'}:{}),web?['groq/compound-mini','openai/gpt-oss-120b']:['openai/gpt-oss-120b'])||'').trim();
+  return String(await groqChat(k,m=>Object.assign({model:m,temperature:0.3,messages:ms},/gpt-oss/.test(m)?{reasoning_effort:'medium'}:{}),web?['groq/compound-mini','openai/gpt-oss-120b']:['openai/gpt-oss-120b'])||'').trim();
 }
 const cleanTxt=t=>String(t).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/`/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
 async function chatReply(q,auto){
   if(RATEQ.test(q))await getRates();
   const ctx=qaContext(),web=!auto&&WEBQ.test(q)&&!RATEQ.test(q);
   const hist=auto?S.chat.msgs.slice(-6):S.chat.msgs.slice(-9,-1);
-  const sys=CHAT_SYS+(web?' Бұл сұрақта интернеттен іздеп, көзін қысқаша ата.':'')+'\n\nДеректер:\n'+ctx;
+  const sys=CHAT_SYS+'\n\nСанаттар (кілт=атау): '+CAT_KEYS.filter(c=>c!=='income').map(c=>c+'='+CATS[c].n).join(', ')+'.'+(web?' Бұл сұрақта интернеттен іздеп, көзін қысқаша ата.':'')+'\n\nДеректер:\n'+ctx;
   S.lastModel='';
-  const raw=cleanTxt(await llmChat(sys,hist.concat([{r:'u',t:q}]),web));
+  let raw=cleanTxt(await llmChat(sys,hist.concat([{r:'u',t:q}]),web));
   const viaWeb=/compound/.test(S.lastModel||'');
-  const ta=takeActs(raw);let t=takeQ(takeCalc(ta.text));
+  let ta=takeActs(raw);let t=takeQ(takeCalc(ta.text));
+  if(!t.trim()&&!ta.acts.length&&!/\[\[do:/.test(raw)){
+    try{raw=cleanTxt(await llmChat(sys+'\nЕСКЕРТУ: алдыңғы жауабың бос шықты. Қолданушыға қысқа мәтінмен жауап бер.',hist.concat([{r:'u',t:q}]),false));ta=takeActs(raw);t=takeQ(takeCalc(ta.text))}catch(e){}
+  }
+  if(!t.trim()&&!ta.acts.length&&/\[\[do:/.test(raw))t='Әрекетті дайындай алмадым: қай жазбаны немесе санатты айтып отырғаныңды нақтырақ жазшы (мысалы жазба атауы мен сомасы).';
   if(t.length>170&&!viaWeb){
     const keep=[];const tt=t.replace(BLKRE,m=>{keep.push(m);return '⟦'+(keep.length-1)+'⟧'}).replace(QMARK,m=>{keep.push(m);return '⟦'+(keep.length-1)+'⟧'});
     try{let r=cleanTxt(await llmText(REVIEW_SYS,'Деректер:\n'+ctx+'\n\nМәтін:\n'+tt));
       if(r&&r.length>tt.length*0.5&&r.length<tt.length*1.5&&keep.every((k,i)=>r.indexOf('⟦'+i+'⟧')>=0)){r=r.replace(/⟦(\d+)⟧/g,(m,i)=>keep[Number(i)]||'');t=r}}catch(e){}
   }
   t=t.replace(QMARK,'$1');
-  return{t:t||(ta.acts.length?'Мынаны жасайын ба?':'Жауап шықпады, қайталап көріңіз.'),web:viaWeb,acts:ta.acts};
+  return{t:t||(ta.acts.length?'Мынаны жасайын ба?':'Түсінбедім, басқаша жазып көрші.'),web:viaWeb,acts:ta.acts};
+}
+const YES_RE=/^(иа|ия|иә|да|ок|окей|ok|жарайды|жақсы|растаймын|растау|қос|қоса бер|істе|істей бер|орында|болады)[.!\s]*$/i,NO_RE=/^(жоқ|болмайды|болдырма|керек емес|қажет емес|нет)[.!\s]*$/i;
+async function answerQ(q){
+  const C=S.chat;
+  C.busy=true;C.err='';chatRender();
+  try{const a=await chatReply(q);chatPush('a',a.t,a.web,a.acts);memSoon()}
+  catch(e){C.err=llmErr(e);if(e&&e.code===429){setTimeout(()=>{const l=C.msgs[C.msgs.length-1];if(!C.busy&&C.err&&l&&l.r==='u'&&l.t===q)answerQ(q)},Math.max(6000,((e.wait||30)+2)*1000))}}
+  C.busy=false;if(S.tab==='advice')chatRender();
 }
 async function runAsk(text){
   const C=S.chat;if(!aiAvail()||C.busy)return;
   const el=$('#qaIn'),q=String(text!=null?text:(el?el.value:C.q)).trim();
   if(!q)return;
   if(el&&text==null)el.value='';
-  chatPush('u',q);C.q='';C.err='';
-  C.busy=true;chatRender();
-  try{const a=await chatReply(q);chatPush('a',a.t,a.web,a.acts)}catch(e){C.err=llmErr(e)}
-  C.busy=false;if(S.tab==='advice')chatRender();
+  const last=C.msgs[C.msgs.length-1];
+  if(last&&last.r==='a'&&last.acts&&last.acts.some(x=>x.st==='p')&&(YES_RE.test(q)||NO_RE.test(q))){
+    const ok=YES_RE.test(q);chatPush('u',q);C.q='';C.err='';
+    for(let i=0;i<last.acts.length;i++){if(last.acts[i].st==='p')await actRun(last.ts,i,ok)}
+    chatPush('a',ok?'Дайын ✓':'Жарайды, болдырмадым.');chatRender();return;
+  }
+  chatPush('u',q);C.q='';
+  await answerQ(q);
 }
 async function runChip(i){
   const c=CHIPS[i];if(!c||S.chat.busy)return;
@@ -1579,13 +1662,38 @@ async function runChip(i){
   if(!c.local){runAsk(c.t);return}
   chatPush('u',c.t);if(c.rates)await getRates();chatPush('a',c.local);chatRender();
 }
-setTimeout(()=>{try{if(aiKey())groqModels(aiKey()).catch(()=>{})}catch(e){}},1200);
+setTimeout(()=>{try{if(groqKey())groqModels(groqKey()).catch(()=>{})}catch(e){}},1200);
 async function chatAuto(){
   const C=S.chat;if(!S.ready||C.busy||C.auto||!aiAvail()||S.txs.length<8)return;
   const day=dateVal(Date.now());if(lsGet('aq.v1.chatday','')===day||Date.now()<(C.autoNext||0))return;
   C.auto=true;lsSet('aq.v1.chatday',day);render();
   try{const a=await chatReply(AUTO_Q,true);chatPush('a',a.t,a.web,a.acts)}catch(e){lsSet('aq.v1.chatday','');C.autoNext=Date.now()+600000}
   C.auto=false;if(S.tab==='advice')chatRender();
+}
+let MEMBUSY=false;
+function memSoon(){const us=S.chat.msgs.filter(m=>m.r==='u').length;if(us>0&&us%2===0)memLearn(S.chat.msgs.slice())}
+async function memLearn(msgs){
+  if(MEMBUSY||!aiAvail()||!msgs||!msgs.some(m=>m.r==='u'))return;
+  MEMBUSY=true;
+  try{
+    const notes=S.settings.notes||[];
+    const dlg=msgs.slice(-10).map(m=>(m.r==='u'?'Қолданушы: ':'Көмекші: ')+String(m.t).replace(/\[\[[^\]]*\]\]/g,'').slice(0,320)).join('\n');
+    const pr='Сен «Үнем» ЖИ көмекшісінің жадын жүргізесің. Төменде қолданушы мен көмекшінің әңгімесі және қолданушы туралы бұрын сақталған фактілер (нөмірленген).\nМіндет: қолданушы туралы ұзақ мерзімге пайдалы ЖАҢА фактілерді тап: мақсаты, әдеті, жұмысы мен табыс ырғағы, отбасы, қалауы (жауап стилі, тереңдігі), түзетулері («X-ті Y деп есепте»), қайталанатын қызығушылығы. Әр факт — бір қысқа қазақша жол, қолданушының өз сөзіне сүйен, өзіңнен ойлап қоспа. Уақытша нәрсені (бүгінгі сома, бір реттік сұрақ), карта/құпиясөз/құжат нөмірін, денсаулық пен жеке өмірдің сезімтал деректерін САҚТАМА. Бұрынғы факт қазір қайшы келсе немесе ескірсе, индексін drop-қа қой.\nТек JSON: {"add":["факт"],"drop":[0],"sum":"бұл әңгіменің бір сөйлемдік мазмұны"}. Жаңа ештеңе жоқ болса add бос тізім.\n\nБар фактілер:\n'+(notes.length?notes.map((n,i)=>i+'. '+n).join('\n'):'(жоқ)')+'\n\nӘңгіме:\n'+dlg;
+    const r=await llmJson(pr);
+    if(!r||typeof r!=='object')return;
+    let nn=notes.slice();
+    if(Array.isArray(r.drop)){const d=new Set(r.drop.map(Number));nn=nn.filter((x,i)=>!d.has(i))}
+    nn=memAdd(nn,Array.isArray(r.add)?r.add.filter(x=>typeof x==='string').slice(0,5):[]);
+    const mem=(S.settings.mem||[]).slice(),id=msgs[0].ts,sum=String(r.sum||'').trim().slice(0,200);
+    if(sum){const k=mem.findIndex(x=>x.id===id),e={id,d:dateVal(Date.now()),s:sum};if(k>=0)mem[k]=e;else mem.push(e)}
+    const same=JSON.stringify(nn)===JSON.stringify(notes)&&JSON.stringify(mem)===JSON.stringify(S.settings.mem||[]);
+    if(!same){S.settings.notes=nn;S.settings.mem=mem.slice(-8);await saveSettings()}
+  }catch(e){}finally{MEMBUSY=false}
+}
+function memUi(){
+  const el=$('#memBox');if(!el)return;
+  const n=S.settings.notes||[];
+  el.innerHTML=n.length?'<div class="t1" style="margin:14px 0 6px">ЖИ жады · '+n.length+'</div><div class="note" style="margin:0 0 8px">Көмекші сөйлесуден осыларды есте сақтап үйренді. Қатесін өшіруге болады.</div>'+n.map((x,i)=>'<div class="srow" style="padding:6px 0;border-top:1px solid var(--line)"><div class="grow t2" style="white-space:normal">'+esc(x)+'</div><button class="ibtn sm" data-act="memDel" data-i="'+i+'" aria-label="Өшіру" type="button">✕</button></div>').join('')+'<button class="btn ghost sm" style="margin-top:10px" data-act="memClear" type="button">Жадты тазалау</button>':'<p class="note" style="margin:12px 0 0">ЖИ жады әзірге бос: сөйлескен сайын өзі үйренеді.</p>';
 }
 function todayAllow(){
   const B=S.settings.budget||0;if(B<=0)return null;
@@ -1595,7 +1703,7 @@ function todayAllow(){
   return{allow,sp,left:allow-sp};
 }
 function todayLine(){if(!isCurrent(S.y,S.m))return '';const a=todayAllow();if(!a)return '';return a.left>=0?' · бүгін ~'+money(a.left)+' қалды':' · бүгінгі норма асты'}
-const NEEDS=['home','telecom','health','transport','edu','food'];
+const NEEDS=['home','telecom','health','transport','edu','food','loan','tax','kids','regular'];
 function ruleData(y,m){
   const inc=sumOf(S.txs.filter(t=>t.type==='in'&&!OWN.has(t.id)&&inMonth(t.ts,y,m)));if(!(inc>0))return null;
   const out=outIn(y,m).filter(t=>!OWN.has(t.id));let need=0,want=0;out.forEach(t=>{if(NEEDS.includes(t.cat))need+=t.amount;else want+=t.amount});
@@ -2246,7 +2354,9 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act;
   switch(a){
-    case 'tab':S.tab=b.dataset.tab;render();setHash(S.tab);scr(0);break;
+    case 'tab':{const was=S.tab;S.tab=b.dataset.tab;
+      if(S.tab==='advice'&&was!=='advice'){const ms=S.chat.msgs,l=ms[ms.length-1];if(ms.some(x=>x.r==='u')&&l&&Date.now()-(l.ts||0)>10*60000){try{memLearn(ms.slice())}catch(e){}archiveChat();S.chat.msgs=[];S.chat.err='';S.chat.hist=false;lsSet('aq.v1.chat',[])}else S.chat.hist=false}
+      render();setHash(S.tab);scr(0);break}
     case 'mo':{let m=S.m+Number(b.dataset.d),y=S.y;if(m<0){m=11;y--}if(m>11){m=0;y++}S.m=m;S.y=y;render();break}
     case 'add':{S.addType='out';setAddType('out');openSheet('#sheetAdd');S.preview=[];S.fails=[];drawPreview();setTimeout(()=>{$('#addText').focus()},50);break}
     case 'close':closeSheets();break;
@@ -2263,6 +2373,9 @@ document.addEventListener('click',e=>{
     case 'devDel':{const id=b.dataset.id;if(FB.user&&id&&id!==DEVID){FB.db.ref('unem/'+FB.user.uid+'/devices/'+id).remove().then(()=>{delete FB.devices[id];drawDevs()}).catch(()=>toast('Алып тастау болмады'))}break}
     case 'saveAiKey':{const v=$('#aiKey').value.trim();try{if(v)localStorage.setItem(LS_AIK,v);else if(!$('#aiKey').value)localStorage.removeItem(LS_AIK)}catch(e){}$('#aiKey').value='';QMODEL='';QLIST=null;AINEXT=0;
       if(v){toast('Тексеріп жатырмын…');aiJson('Тек JSON: {"ok":true}',v).then(()=>{toast('ЖИ қосылды');aiUi()}).catch(e=>{const c=e&&e.code;if(c===401||c===403){try{localStorage.removeItem(LS_AIK)}catch(x){}toast('Кілт қате')}else {let m='';try{m=(JSON.parse(e.text).error.message||'').slice(0,60)}catch(x){}toast('Тексеру болмады'+(c?' ('+c+')':' — желі')+(m?': '+m:''))};aiUi()})}else{toast('ЖИ өшірілді');aiUi()}break}
+    case 'saveAiKeyG':case 'saveAiKeyO':{const g=b.dataset.act==='saveAiKeyG',el=$(g?'#aiKeyG':'#aiKeyO'),v=el.value.trim(),ls=g?LS_GEM:LS_OR;try{if(v)localStorage.setItem(ls,v);else localStorage.removeItem(ls)}catch(e){}el.value='';AINEXT=0;toast(v?(g?'Gemini':'OpenRouter')+' кілті сақталды':'Кілт өшірілді');aiUi();render();break}
+    case 'memDel':{const i=Number(b.dataset.i);S.settings.notes=(S.settings.notes||[]).filter((x,k)=>k!==i);saveSettings();break}
+    case 'memClear':S.settings.notes=[];S.settings.mem=[];saveSettings();toast('ЖИ жады тазаланды');break
     case 'atype':{S.addType=b.dataset.v;setAddType(S.addType);parseAdd();break}
     case 'ptype':{const p=S.preview[Number(b.dataset.i)];if(p){p.type=p.type==='in'?'out':'in';p.cat=p.type==='in'?'income':detectCat(p.raw,S.settings.rules);drawPreview()}break}
     case 'epick':S.edit.cat=b.dataset.cat;drawEditCats();break;
@@ -2418,7 +2531,7 @@ function subscribeCloud(){
   S.coll.onSnapshot(snap=>{
     const txs=[];let st=null;
     snap.docs.forEach(d=>{const x=d.data();if(!x)return;if(d.id==='settings')st=x;else if(x.kind==='tx')txs.push(Object.assign({},x,{id:d.id}))});
-    S.txs=txs;if(st)S.settings={budget:Number(st.budget)||0,rules:st.rules||{},cards:st.cards||[],goal:st.goal||undefined,loans:st.loans||[],method:st.method||'',wish:st.wish||[],wishSaved:st.wishSaved||0,hourly:st.hourly||0,selfMonth:st.selfMonth||'',own:st.own||{},cap:st.cap||undefined,saved:st.saved||0,savePct:st.savePct,sugDone:st.sugDone||[],catLimits:st.catLimits||{}};
+    S.txs=txs;if(st)S.settings={budget:Number(st.budget)||0,rules:st.rules||{},cards:st.cards||[],goal:st.goal||undefined,loans:st.loans||[],method:st.method||'',wish:st.wish||[],wishSaved:st.wishSaved||0,hourly:st.hourly||0,selfMonth:st.selfMonth||'',own:st.own||{},cap:st.cap||undefined,saved:st.saved||0,savePct:st.savePct,sugDone:st.sugDone||[],catLimits:st.catLimits||{},notes:st.notes||[],mem:st.mem||[],custom:st.custom||[]};
     S.ready=true;first=false;render();
   },err=>{if(first||!S.ready){startLocal()}else{toast('Байланыс үзілді. Жазбалар жаңармай тұр.')}});
 }
@@ -2514,11 +2627,11 @@ async function fbSync(manual){
     if(cs){
       const cards=(ls.cards||[]).slice();(cs.cards||[]).forEach(c=>{if(c&&!cards.some(x=>x.id===c.id))cards.push(c)});
       const lNew=(ls.mt||0)>=(cs.mt||0);
-      const win=lNew?ls:cs,merged={budget:win.budget||0,rules:Object.assign({},cs.rules||{},ls.rules||{}),cards,goal:win.goal,loans:win.loans||[],method:win.method||'',wish:win.wish||[],wishSaved:win.wishSaved||0,hourly:win.hourly||0,selfMonth:win.selfMonth||'',own:win.own||{},cap:win.cap||undefined,saved:win.saved,savePct:win.savePct,sugDone:win.sugDone||[],catLimits:win.catLimits||{},mt:Math.max(ls.mt||0,cs.mt||0)};
-      const before=JSON.stringify({budget:ls.budget||0,rules:ls.rules||{},cards:ls.cards||[],goal:ls.goal,loans:ls.loans||[],method:ls.method||'',wish:ls.wish||[],wishSaved:ls.wishSaved||0,hourly:ls.hourly||0,selfMonth:ls.selfMonth||'',own:ls.own||{},cap:ls.cap||null,saved:ls.saved,savePct:ls.savePct,sugDone:ls.sugDone||[],catLimits:ls.catLimits||{},mt:ls.mt||0});
+      const win=lNew?ls:cs,merged={budget:win.budget||0,rules:Object.assign({},cs.rules||{},ls.rules||{}),cards,goal:win.goal,loans:win.loans||[],method:win.method||'',wish:win.wish||[],wishSaved:win.wishSaved||0,hourly:win.hourly||0,selfMonth:win.selfMonth||'',own:win.own||{},cap:win.cap||undefined,saved:win.saved,savePct:win.savePct,sugDone:win.sugDone||[],catLimits:win.catLimits||{},notes:win.notes||[],mem:win.mem||[],custom:win.custom||[],mt:Math.max(ls.mt||0,cs.mt||0)};
+      const before=JSON.stringify({budget:ls.budget||0,rules:ls.rules||{},cards:ls.cards||[],goal:ls.goal,loans:ls.loans||[],method:ls.method||'',wish:ls.wish||[],wishSaved:ls.wishSaved||0,hourly:ls.hourly||0,selfMonth:ls.selfMonth||'',own:ls.own||{},cap:ls.cap||null,saved:ls.saved,savePct:ls.savePct,sugDone:ls.sugDone||[],catLimits:ls.catLimits||{},notes:ls.notes||[],mem:ls.mem||[],custom:ls.custom||[],mt:ls.mt||0});
       if(JSON.stringify(merged)!==before){S.settings=Object.assign({},ls,merged);changed=true}
     }
-    const sStr=JSON.stringify({budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved,savePct:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},mt:S.settings.mt||0});
+    const sStr=JSON.stringify({budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved,savePct:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},notes:S.settings.notes||[],mem:S.settings.mem||[],custom:S.settings.custom||[],mt:S.settings.mt||0});
     if(sStr!==val.settings)up['settings']=sStr;
     const me=FB.devices[DEVID];if(!me||Date.now()-(me.t||0)>10*60000||me.n!==devName()){up['devices/'+DEVID]={n:devName(),t:Date.now()};FB.devices[DEVID]=up['devices/'+DEVID]}
     const real=Object.keys(up).some(k=>!k.startsWith('devices/'));
@@ -2549,7 +2662,7 @@ async function fbOut(){try{await FB.auth.signOut()}catch(e){}lsSet(LS_FB,{on:fal
 /* ---------- Android bridge (қосымша ішінде ғана) ---------- */
 /* ---------- ЖИ: танылмаған хабарламаларды Groq оқиды ---------- */
 const LS_AIK='aq.v1.gk';
-function aiKey(){try{return localStorage.getItem(LS_AIK)||''}catch(e){return ''}}
+function aiKey(){return lsk(LS_AIK)||lsk(LS_GEM)||lsk(LS_OR)}
 let QMODEL='',AIBUSY=false,AINEXT=0;const AIING=new Set(),aiQ=[],NF={};
 window.__nf=(id,code,text)=>{const f=NF[id];if(f){delete NF[id];f(code,text)}};
 /* Groq браузерден CORS-ты қабылдамайды: қосымшада сұрауды Android өзі жібереді */
@@ -2560,11 +2673,22 @@ function nfetch(method,url,auth,body){
       const id=Math.random().toString(36).slice(2);
       NF[id]=(code,text)=>code>=200&&code<300?res(text):rej(Object.assign(new Error('http '+code),{code,text}));
       try{N.http(id,method,url,auth||'',body||'')}catch(e){rej(e)}
-    });
+    }).catch(e=>{if(e&&e.text==='blocked'&&e.code===-1)return nfetchWeb(method,url,auth,body);throw e});
   }
+  return nfetchWeb(method,url,auth,body);
+}
+function nfetchWeb(method,url,auth,body){
   return fetch(url,{method,headers:Object.assign({'Content-Type':'application/json'},auth?{Authorization:auth}:{}),body:method==='POST'?body:undefined}).then(async r=>{const t=await r.text();if(!r.ok)throw Object.assign(new Error('http '+r.status),{code:r.status,text:t});return t});
 }
 let QLIST=null;
+const LS_GEM='aq.v1.gmk',LS_OR='aq.v1.ork';
+function lsk(n){try{return localStorage.getItem(n)||''}catch(e){return ''}}
+function groqKey(){return lsk(LS_AIK)}
+const PROV=[
+  {id:'groq',name:'Groq',url:'https://api.groq.com/openai/v1/chat/completions',key:groqKey},
+  {id:'gemini',name:'Gemini',url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',key:()=>lsk(LS_GEM),models:['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash']},
+  {id:'or',name:'OpenRouter',url:'https://openrouter.ai/api/v1/chat/completions',key:()=>lsk(LS_OR),models:['openai/gpt-oss-120b:free','meta-llama/llama-3.3-70b-instruct:free','google/gemma-3-27b-it:free','deepseek/deepseek-chat-v3.1:free']}
+];
 async function groqModels(k){
   if(QLIST)return QLIST;
   let ids=[];
@@ -2574,16 +2698,46 @@ async function groqModels(k){
   const l=[];pref.forEach(p=>{if(!ok.length||ok.includes(p))l.push(p)});ok.forEach(i=>{if(!l.includes(i))l.push(i)});
   QLIST=l.length?l:pref;return QLIST;
 }
-const BADM=new Set();
+const BADM=new Set(),COOL={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function retryMs(e){const m=/try again in ([\d.]+)\s*(ms|s|m)\b/i.exec((e&&e.text)||'');if(!m)return 20000;const v=parseFloat(m[1]),u=m[2].toLowerCase();return Math.min(90000,Math.ceil(u==='ms'?v:u==='m'?v*60000:v*1000)+700)}
+/* бірнеше ЖИ провайдері: біреуінің лимиті бітсе, келесісіне өтеді; бәрі бітсе, аз күтіп қайталайды */
 async function groqChat(k,mk,pref){
-  const list=await groqModels(k);let last;pref=pref||[];
-  const base=QMODEL?[QMODEL].concat(list.filter(x=>x!==QMODEL)):list;
-  const cand=pref.concat(base.filter(x=>pref.indexOf(x)<0)).filter(m=>!BADM.has(m)).slice(0,6);
-  for(const m of cand){
-    try{const t=await nfetch('POST','https://api.groq.com/openai/v1/chat/completions','Bearer '+k,JSON.stringify(mk(m)));if(!pref.length)QMODEL=m;S.lastModel=m;return JSON.parse(t).choices[0].message.content}
-    catch(e){last=e;const c=e&&e.code;if(c===404||c===400||c===413){BADM.add(m);continue}throw e}
+  pref=pref||[];
+  for(let round=0;round<2;round++){
+    let last,minWait=0,tried=0;
+    for(const p of PROV){
+      const key=p.key();if(!key)continue;
+      let cand;
+      if(p.id==='groq'){
+        let list;try{list=await groqModels(key)}catch(e){last=e;continue}
+        const base=QMODEL?[QMODEL].concat(list.filter(x=>x!==QMODEL)):list;
+        cand=pref.concat(base.filter(x=>pref.indexOf(x)<0)).slice(0,6);
+      }else cand=p.models;
+      for(const m of cand){
+        const ck=p.id+'|'+m;if(BADM.has(ck))continue;
+        const w=(COOL[ck]||0)-Date.now();if(w>0){minWait=minWait?Math.min(minWait,w):w;continue}
+        tried++;
+        try{
+          const t=await nfetch('POST',p.url,'Bearer '+key,JSON.stringify(mk(m)));
+          const c=JSON.parse(t).choices[0].message.content;
+          if(p.id==='groq'&&!pref.length)QMODEL=m;
+          S.lastModel=m;S.lastProv=p.id;
+          if(c==null||String(c).trim()==='')continue;
+          return c;
+        }catch(e){
+          last=e;const c=e&&e.code;
+          if(c===429){const ms=retryMs(e);COOL[ck]=Date.now()+ms;minWait=minWait?Math.min(minWait,ms):ms;continue}
+          if(c===404||c===400||c===413||c===422){BADM.add(ck);continue}
+          if(c===401||c===403)break;
+          continue;
+        }
+      }
+    }
+    if(minWait>0&&round===0&&minWait<=25000){await sleep(minWait);continue}
+    if(minWait>0)throw Object.assign(new Error('rate'),{code:429,wait:Math.ceil(minWait/1000)});
+    throw last||Object.assign(new Error('ai'),{code:0});
   }
-  throw last;
 }
 async function aiJson(prompt,k){
   return JSON.parse(await groqChat(k,m=>({model:m,temperature:0,response_format:{type:'json_object'},messages:[{role:'user',content:prompt}]})));
@@ -2624,7 +2778,7 @@ async function aiRun(){
 }
 /* бірыңғай ЖИ арнасы: Claude (artifact) немесе Groq (қосымша) */
 function aiAvail(){return !!(S.sample||aiKey())}
-function llmErr(e){const c=e&&e.code;if(c===401||c===403)return 'Кілт жұмыс істемейді. Баптаудан жаңасын енгізіңіз.';if(c===429||c==='rate_limited')return 'Лимит таусылды. Сәл кейін қайталаңыз.';if(c==='not_granted')return 'ЖИ-ға рұқсат берілмеді.';return 'ЖИ жауап бермеді. Қайталап көріңіз.'}
+function llmErr(e){const c=e&&e.code;if(c===401||c===403)return 'Кілт жұмыс істемейді. Баптаудан жаңасын енгізіңіз.';if(c===429||c==='rate_limited')return 'Лимит таусылды'+(e&&e.wait?' — ~'+e.wait+' секундтан кейін өзі қайталайды.':'. Сәл кейін қайталаңыз.');if(c==='not_granted')return 'ЖИ-ға рұқсат берілмеді.';return 'ЖИ жауап бермеді. Қайталап көріңіз.'}
 async function llmText(sys,user){
   if(S.sample){const r=await S.sample(sys+'\n\n'+user,{cache:false});return String(r.text||'').trim()}
   const k=aiKey();
@@ -2636,7 +2790,7 @@ async function llmJson(prompt){
 }
 function aiUi(){
   const c=$('#aiCard');if(!c)return;c.hidden=!fbEnabled();
-  $('#aiKey').placeholder=aiKey()?'Кілт сақталған':'Groq кілті';
+  $('#aiKey').placeholder=groqKey()?'Groq: сақталған':'Groq кілті';$('#aiKeyG').placeholder=lsk(LS_GEM)?'Gemini: сақталған':'Gemini кілті';$('#aiKeyO').placeholder=lsk(LS_OR)?'OpenRouter: сақталған':'OpenRouter кілті';memUi();
 }
 function pkgBank(p){p=p||'';return /kaspi/i.test(p)?'Kaspi':/ffin|freedom/i.test(p)?'Freedom':/halyk|homebank/i.test(p)?'Halyk':/bcc|centercredit/i.test(p)?'BCC':''}
 function pushRules(){const N=window.UnemNative;if(!N||!N.setRules||!S.settings)return;try{const j=JSON.stringify(S.settings.rules||{});if(j!==pushRules.l){pushRules.l=j;N.setRules(j)}}catch(e){}}
