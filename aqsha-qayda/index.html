@@ -607,7 +607,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     </div>
     <div class="card" id="nativeCard" hidden><div class="srow"><div class="grow"><div class="t1">Автоматты оқу</div><div class="t2" id="nativeNote"></div></div><button class="btn ghost sm" id="nativeBtn" type="button">Рұқсат</button></div><div class="srow" style="margin-top:12px"><div class="grow"><div class="t1">Фонда жұмыс</div></div><button class="btn ghost sm" id="batBtn" type="button">Баптау</button></div></div>
     <div class="card" id="notifCard" hidden><div class="srow"><div class="grow"><div class="t1">«Үнем» хабарламасы</div><div class="t2" id="notifNote">Төлем болғанда санат таңдау батырмалары</div></div><button class="btn ghost sm" id="notifBtn" data-act="notifToggle" type="button">Өшіру</button></div></div>
-    <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="logList" hidden></div></div>
+    <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="xiaomiBox" hidden><p class="note" style="margin:12px 0 6px">Төлемнен кейін хабарлама кеш келсе, Xiaomi Үнемді фонда тоқтатып тастаған. Автостартты қосып, батареяны «Шектеусіз» етіңіз.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="autostart" type="button">Автостарт</button><button class="btn ghost sm" data-act="appSet" type="button">Қолданба баптауы</button></div></div><div id="logList" hidden></div></div>
     <div class="card" id="devCard" hidden><h2>Құрылғылар</h2><div id="devList"></div></div>
     <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">Бір кілттің лимиті бітсе, ЖИ келесі кілтке өзі ауысады. Бәрін толтырудың қажеті жоқ.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyO" type="password" autocomplete="off" placeholder="OpenRouter кілті" aria-label="OpenRouter API кілті"><button class="btn" data-act="saveAiKeyO" type="button">Сақтау</button></div><div id="provBox" style="margin-top:6px"></div><div id="memBox"></div></div>
     <div class="card"><h2>Карталар</h2><div id="cardList"></div>
@@ -626,7 +626,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 74 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 75 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -2381,6 +2381,8 @@ document.addEventListener('click',e=>{
     case 'devDel':{const id=b.dataset.id;if(FB.user&&id&&id!==DEVID){FB.db.ref('unem/'+FB.user.uid+'/devices/'+id).remove().then(()=>{delete FB.devices[id];drawDevs()}).catch(()=>toast('Алып тастау болмады'))}break}
     case 'saveAiKey':{const v=$('#aiKey').value.trim();try{if(v)localStorage.setItem(LS_AIK,v);else if(!$('#aiKey').value)localStorage.removeItem(LS_AIK)}catch(e){}$('#aiKey').value='';QMODEL='';QLIST=null;AINEXT=0;
       if(v){toast('Тексеріп жатырмын…');aiJson('Тек JSON: {"ok":true}',v).then(()=>{toast('ЖИ қосылды');aiUi()}).catch(e=>{const c=e&&e.code;if(c===401||c===403){try{localStorage.removeItem(LS_AIK)}catch(x){}toast('Кілт қате')}else {let m='';try{m=(JSON.parse(e.text).error.message||'').slice(0,60)}catch(x){}toast('Тексеру болмады'+(c?' ('+c+')':' — желі')+(m?': '+m:''))};aiUi()})}else{toast('ЖИ өшірілді');aiUi()}break}
+    case 'autostart':try{window.UnemNative.openAutostart()}catch(e){}break
+    case 'appSet':try{window.UnemNative.appSettings()}catch(e){}break
     case 'hideBal':{HIDE=!HIDE;try{localStorage.setItem('aq.v1.hide',HIDE?'1':'0')}catch(e){}Object.keys(ROLL).forEach(k=>delete ROLL[k]);render();toast(HIDE?'Сомалар жасырылды':'Сомалар көрсетілді');break}
     case 'saveAiKeyG':case 'saveAiKeyO':{const g=b.dataset.act==='saveAiKeyG',el=$(g?'#aiKeyG':'#aiKeyO'),v=el.value.trim(),ls=g?LS_GEM:LS_OR;try{if(v)localStorage.setItem(ls,v);else localStorage.removeItem(ls)}catch(e){}el.value='';AINEXT=0;toast(v?(g?'Gemini':'OpenRouter')+' кілті сақталды':'Кілт өшірілді');aiUi();render();break}
     case 'memDel':{const i=Number(b.dataset.i);S.settings.notes=(S.settings.notes||[]).filter((x,k)=>k!==i);saveSettings();break}
@@ -2873,6 +2875,7 @@ function syncNative(){
 let LOGI=[];
 function drawLog(){
   const N=window.UnemNative,box=$('#logList');if(!N||!box)return;
+  try{const xb=$('#xiaomiBox');if(xb)xb.hidden=!(N.isXiaomi&&N.isXiaomi())}catch(e){}
   let a=[];try{a=JSON.parse(N.log()||'[]')}catch(e){}
   LOGI=a.slice().reverse().slice(0,25);
   if(!LOGI.length){box.innerHTML='<p class="note">Әзірге хабарлама жоқ. Төлем жасап көріңіз.</p>';return}
@@ -2882,7 +2885,8 @@ function drawLog(){
     if(!x.ok){st='өткізілді';cl='warn'}
     else{const p=parseLine(line,S.settings.rules,x.ts);if(p){st=(p.type==='in'?'+':'−')+money(p.amount)+' · '+(CATS[p.cat]?CATS[p.cat].n:'');cl='good'}else{st='танылмады';cl='bad'}}
     const d=new Date(x.ts),tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-    return '<div class="logrow"><div class="lt"><span>'+tm+' · '+esc(String(x.pkg||'').split('.').slice(-2).join('.'))+'</span><b class="'+cl+'">'+esc(st)+'</b></div><div class="lx">'+esc(line.slice(0,160))+'</div>'+(cl!=='good'?'<button class="btn ghost sm" data-act="logAdd" data-i="'+i+'" type="button">Қолмен қосу</button>':'')+'</div>'}).join('');
+    const dl=x.rt?x.rt-x.ts:0,lateTag=x.late?'<div class="lx" style="color:var(--bad,#b3402a)">⏱ Қызмет үзіліп қалып, қайта қосылғанда ғана алынды (телефон Үнемді фонда өшірген)</div>':(dl>20000?'<div class="lx" style="color:var(--bad,#b3402a)">⏱ Үнем хабарламаны '+Math.round(dl/1000)+' сек кеш көрді</div>':'');
+    return '<div class="logrow"><div class="lt"><span>'+tm+' · '+esc(String(x.pkg||'').split('.').slice(-2).join('.'))+'</span><b class="'+cl+'">'+esc(st)+'</b></div><div class="lx">'+esc(line.slice(0,160))+'</div>'+lateTag+(cl!=='good'?'<button class="btn ghost sm" data-act="logAdd" data-i="'+i+'" type="button">Қолмен қосу</button>':'')+'</div>'}).join('');
 }
 function permUi(){
   const N=window.UnemNative,g=$('#perm');if(!N||!g)return;
