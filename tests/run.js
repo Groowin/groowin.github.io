@@ -62,5 +62,9 @@ let fail=0;const ok=(n,c,x)=>{console.log((c?'✓ ':'✗ ')+n+(c?'':'  → '+JSO
    await p2.goto('http://localhost:'+port+'/aqsha-qayda/index.html?test=1');await p2.waitForTimeout(900);
    const h=await p2.evaluate(()=>window.__unem.alerts().map(x=>x.h));
    ok('ай соңы тапшылық ескертуі',h.some(x=>/тапшылық/.test(x)),h);}
+
+  /* бір хабарламада екі төлем (Freedom: кешбэк + покупка) */
+  const sp=await page.evaluate(()=>{const u=window.__unem,l=u.splitPush([{id:'n1',pkg:'kz.ffin',title:'Freedom',text:'Кешбэк за покупку +7,95 ₸ MURAT SHOP\nПокупка Murat shop -530 ₸ Доступно 144 802,05 ₸',ts:Date.now()},{id:'n2',pkg:'kz.ffin',title:'Freedom',text:'Кешбэк за покупку +7,95 ₸ MURAT SHOP Покупка Murat shop -530 ₸ Доступно 144 802,05 ₸',ts:Date.now()}]);return l.map(x=>x.id+'|'+u.parseLine(x.text,{},Date.now()).type+'|'+u.parseLine(x.text,{},Date.now()).amount)});
+  ok('екі төлем бөлінеді (кешбэк+покупка)',sp.join()==='n1#0|in|7.95,n1#1|out|530,n2#0|in|7.95,n2#1|out|530',sp);
   console.log(fail?('\nҚАТЕ: '+fail):'\nБәрі жақсы ✓');await b.close();srv.close();process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(2)});

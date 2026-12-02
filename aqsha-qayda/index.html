@@ -638,7 +638,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 77 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 78 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -2906,14 +2906,25 @@ async function applyCorr(){
     try{if(pre>0)N.ackCorr(pre)}catch(e){}
   }finally{CORRING=false}
 }
+/* бір хабарламада бірнеше төлем (мысалы Freedom: «Кешбэк +7,95 ₸» + «Покупка −530 ₸») — әрқайсысын бөлек жазбаға бөлеміз */
+const MSG_SPLIT=/(?=(?:Кеш?бэк за|Покупка|Оплата|Перевод|Пополнение|Снятие|Списание|Поступление)\s)/i;
+function splitMoney(text){
+  const lines=String(text||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);let parts=[];
+  lines.forEach(l=>{const p=l.split(MSG_SPLIT).map(x=>x.trim()).filter(Boolean);p.length>1&&p.filter(x=>/\d[\d\s.,]*\s*(₸|тг|kzt|тенге)/i.test(x)).length>1?parts.push(...p):parts.push(l)});
+  parts=parts.filter(x=>/\d[\d\s.,]*\s*(₸|тг|kzt|тенге)/i.test(x));return parts;
+}
+function splitPush(list){
+  const out=[];list.forEach(it=>{const p=splitMoney(it.text);if(p.length>1)p.forEach((x,k)=>out.push(Object.assign({},it,{id:it.id+'#'+k,base:it.id,text:x})));else out.push(it)});return out;
+}
 function syncNative(){
   const N=window.UnemNative;if(!N||!S.ready||S.mode!=='local')return;
   pushRules();
   let list=[];try{list=JSON.parse(N.pending()||'[]')}catch(e){return}
   if(!list.length){applyCorr();return}
   const seen=new Set(S.txs.map(t=>t.nid).filter(Boolean));const done=[];let n=0;
+  list=splitPush(list);
   list.forEach(it=>{
-    done.push(it.id);if(seen.has(it.id))return;
+    {const bid=it.base||it.id;if(!done.includes(bid))done.push(bid)}if(seen.has(it.id)||(it.base&&seen.has(it.base)))return;
     const line=((it.title||'').replace(/^\s*(kaspi(\.kz)?\s*(gold|pay|red|bank)?|freedom\s*(bank)?|halyk|bcc(\.kz)?|jusan)\s*$/i,'')+' '+(it.text||'')).replace(/\s+/g,' ').replace(/карта\s*\d?\*+(\d{3,4})\s*:?/ig,'карта *$1 ').trim();
     const p=parseLine(line,S.settings.rules,it.ts);
     if(!p){if(aiKey()&&!AIING.has(it.id)&&Date.now()>=AINEXT){done.pop();AIING.add(it.id);aiQ.push({kind:'new',it,line})}return}
@@ -3007,7 +3018,7 @@ function kbdCheck(){const vh=window.visualViewport?window.visualViewport.height:
 window.addEventListener('resize',kbdCheck);if(window.visualViewport)window.visualViewport.addEventListener('resize',kbdCheck);
 document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('.send'))e.preventDefault()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='qaIn'){e.preventDefault();runAsk();return}if(e.key==='Tab')document.body.classList.add('kb')});document.addEventListener('pointerdown',()=>document.body.classList.remove('kb'));
-if(/[?&]test=1/.test(location.search))window.__unem={S,numCheck,entityHints,normAct,takeActs,actRun,alerts,ruleData,detectCat,parseLine,chatReply,qaContext,outIn,sumOf,memLearn,notSpend,reconcile:typeof reconcile==='function'?reconcile:null,render};
+if(/[?&]test=1/.test(location.search))window.__unem={splitPush,S,numCheck,entityHints,normAct,takeActs,actRun,alerts,ruleData,detectCat,parseLine,chatReply,qaContext,outIn,sumOf,memLearn,notSpend,reconcile:typeof reconcile==='function'?reconcile:null,render};
 boot();
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
