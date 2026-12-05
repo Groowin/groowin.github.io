@@ -66,5 +66,9 @@ let fail=0;const ok=(n,c,x)=>{console.log((c?'✓ ':'✗ ')+n+(c?'':'  → '+JSO
   /* бір хабарламада екі төлем (Freedom: кешбэк + покупка) */
   const sp=await page.evaluate(()=>{const u=window.__unem,l=u.splitPush([{id:'n1',pkg:'kz.ffin',title:'Freedom',text:'Кешбэк за покупку +7,95 ₸ MURAT SHOP\nПокупка Murat shop -530 ₸ Доступно 144 802,05 ₸',ts:Date.now()},{id:'n2',pkg:'kz.ffin',title:'Freedom',text:'Кешбэк за покупку +7,95 ₸ MURAT SHOP Покупка Murat shop -530 ₸ Доступно 144 802,05 ₸',ts:Date.now()}]);return l.map(x=>x.id+'|'+u.parseLine(x.text,{},Date.now()).type+'|'+u.parseLine(x.text,{},Date.now()).amount)});
   ok('екі төлем бөлінеді (кешбэк+покупка)',sp.join()==='n1#0|in|7.95,n1#1|out|530,n2#0|in|7.95,n2#1|out|530',sp);
+
+  /* «Перевод … от Имя» — кіріс */
+  const inc=await page.evaluate(()=>{const p=window.__unem.parseLine('Перевод 50 000 ₸ от Айгерим К. на карту *1234',{},Date.now());const q=window.__unem.parseLine('Перевод 10 000 ₸ Кирилл Ш.',{},Date.now());return[p.type,q.type]});
+  ok('«перевод от Имя» кіріс, «перевод Имя» шығыс',inc.join()==='in,out',inc);
   console.log(fail?('\nҚАТЕ: '+fail):'\nБәрі жақсы ✓');await b.close();srv.close();process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(2)});

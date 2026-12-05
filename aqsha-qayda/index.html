@@ -638,7 +638,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 78 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 79 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -728,6 +728,7 @@ const OUT_WORDS=/покупк|оплата|оплачено|списани|сп�
 function isIncome(line,low){
   if(/(?:^|[\s:(\-–—])[\-–−]\s*\d/.test(line)&&!/\+\s*\d/.test(line))return false;
   if(/(?:^|[\s:(])\+\s*\d/.test(line))return true;
+  if(/перевод[^.]{0,40}?\sот\s+[a-zа-яёәіңғүұқөһ]/i.test(low)&&!/покупк|оплата|списани/.test(low))return true;
   if(IN_TOPUP_NOT.test(low))return false;
   const inW=IN_WORDS.test(low),outW=OUT_WORDS.test(low);
   if(inW&&outW){
@@ -1233,7 +1234,7 @@ function histView(){
   return head+'<div class="hlist">'+L.map((c,i)=>'<div class="hrow"><button class="ht" data-act="chatOpen" data-i="'+i+'" type="button"><b>'+esc(c.t)+'</b><span>'+dayLabel(c.ts)+' · '+c.msgs.length+' хабар</span></button><button class="ibtn sm" data-act="chatDel" data-i="'+i+'" aria-label="Өшіру" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>').join('')+'</div>';
 }
 function viewAdvice(){
-  if(!aiAvail())return '<section class="card"><h2>ЖИ көмекші</h2><p class="note" style="margin:4px 0 10px">Шығындарың туралы сұрай аласың, көмекші жазба қосады, лимит қояды, сатып алуға кеңес береді. Мысалы:</p><div class="list">'+SUG.slice(0,4).map(x=>'<div class="rrow"><span>«'+esc(x)+'»</span></div>').join('')+'</div><p class="note" style="margin:10px 0 0">Қосу үшін баптауда Groq кілтін бір рет енгізіңіз, ол тегін.</p><div class="btns" style="margin-top:10px"><button class="btn" data-act="settings">Баптау</button></div></section>';
+  if(!aiAvail())return '<section class="card"><h2>ЖИ көмекші</h2><p class="note" style="margin:4px 0 10px">Шығындарың туралы сұрай аласың, көмекші жазба қосады, лимит қояды, сатып алуға кеңес береді. Мысалы:</p><div class="list">'+SUG.slice(0,4).map(x=>'<div class="rrow"><span>«'+esc(x)+'»</span></div>').join('')+'</div><p class="note" style="margin:10px 0 0">Қосу үшін баптауда Groq, Gemini немесе OpenRouter кілтінің біреуін бір рет енгізіңіз (бәрі тегін). Біреуінің лимиті бітсе, келесісіне өзі ауысады.</p><div class="btns" style="margin-top:10px"><button class="btn" data-act="settings">Баптау</button></div></section>';
   const C=S.chat,ms=C.msgs;
   if(C.hist)return histView();
   return '<div class="chathead"><button class="ibtn" data-act="chatHist" aria-label="Сөйлесу тарихы" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button><b class="cht">Көмекші</b><span class="chr"><button class="ibtn" data-act="chatNew" aria-label="Жаңа сөйлесу" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button><button class="ibtn" data-act="settings" aria-label="Баптаулар"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>'+'<div class="msgs" id="msgs">'+ms.map(msgHtml).join('')+((C.busy||C.auto)?'<div class="bub a typing" aria-label="Жазып жатыр"><i></i><i></i><i></i></div>':'')+'</div>'+(C.err?'<p class="note" style="color:var(--bad)">'+esc(C.err)+'</p>':'');
