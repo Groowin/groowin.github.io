@@ -161,6 +161,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .gate-in p{margin:0 0 26px;color:var(--muted);font-size:15px}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:999px;background:#fff;color:#1f1f1f;border:1px solid #d6d9de;font-weight:600;font-size:16px}
 .addrow{width:100%;padding:14px 16px;border-radius:20px;border:1.5px dashed var(--line);color:var(--muted);font-weight:600;font-size:14px;text-align:left}
+.dg{margin:12px 0 4px}.dgr{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}.dgr span{flex:1}.dgr b{font-weight:600;font-size:12.5px;color:var(--muted)}.dgr i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}.dgr i.ok{background:var(--good)}.dgr i.no{background:var(--bad)}.dgv{margin:8px 0 10px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.4}.dgv.good{background:color-mix(in srgb,var(--good) 14%,transparent)}.dgv.warn{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .logrow{padding:10px 0;border-top:1px solid var(--line);font-size:13px}.logrow .lt{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.logrow .lx{margin:4px 0 6px;word-break:break-word}.logrow b.good{color:var(--good)}.logrow b.bad{color:var(--bad)}.logrow b.warn{color:var(--warn)}
 .mechip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
 .acct{display:flex;align-items:center;gap:12px}
@@ -619,7 +620,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     </div>
     <div class="card" id="nativeCard" hidden><div class="srow"><div class="grow"><div class="t1">Автоматты оқу</div><div class="t2" id="nativeNote"></div></div><button class="btn ghost sm" id="nativeBtn" type="button">Рұқсат</button></div><div class="srow" style="margin-top:12px"><div class="grow"><div class="t1">Фонда жұмыс</div></div><button class="btn ghost sm" id="batBtn" type="button">Баптау</button></div></div>
     <div class="card" id="notifCard" hidden><div class="srow"><div class="grow"><div class="t1">«Үнем» хабарламасы</div><div class="t2" id="notifNote">Төлем болғанда санат таңдау батырмалары</div></div><button class="btn ghost sm" id="notifBtn" data-act="notifToggle" type="button">Өшіру</button></div></div>
-    <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="xiaomiBox" hidden><p class="note" style="margin:12px 0 6px">Төлемнен кейін хабарлама кеш келсе, Xiaomi Үнемді фонда тоқтатып тастаған. Автостартты қосып, батареяны «Шектеусіз» етіңіз.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="autostart" type="button">Автостарт</button><button class="btn ghost sm" data-act="appSet" type="button">Қолданба баптауы</button></div></div><div id="logList" hidden></div></div>
+    <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="diagBox"></div><div id="xiaomiBox" hidden><p class="note" style="margin:12px 0 6px">Төлемнен кейін хабарлама кеш келсе, Xiaomi Үнемді фонда тоқтатып тастаған. Автостартты қосып, батареяны «Шектеусіз» етіңіз.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="autostart" type="button">Автостарт</button><button class="btn ghost sm" data-act="appSet" type="button">Қолданба баптауы</button></div></div><div id="logList" hidden></div></div>
     <div class="card" id="devCard" hidden><h2>Құрылғылар</h2><div id="devList"></div></div>
     <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">Бір кілттің лимиті бітсе, ЖИ келесі кілтке өзі ауысады. Бәрін толтырудың қажеті жоқ.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyO" type="password" autocomplete="off" placeholder="OpenRouter кілті" aria-label="OpenRouter API кілті"><button class="btn" data-act="saveAiKeyO" type="button">Сақтау</button></div><div id="provBox" style="margin-top:6px"></div><div id="memBox"></div></div>
     <div class="card"><h2>Карталар</h2><div id="cardList"></div>
@@ -638,7 +639,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 80 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 81 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1216,7 +1217,7 @@ function countUp(){
 function msgHtml(m){
   if(m.r!=='a')return '<div class="bub u"><p>'+esc(m.t)+'</p></div>';
   const wide=/\[\[(forecast|cats|months|days|recurring|rates|rule|plan|income|loans|norm|sim:|goalplan:)/.test(m.t);
-  return '<div class="bub a'+(wide?' wide':'')+'"'+(S.chat.rv&&S.chat.rv===m.ts?' data-rv="1"':'')+'>'+richHtml(m.t)+(m.acts||[]).map((x,i)=>actHtml(m,x,i)).join('')+(m.web?'<small>Интернеттен</small>':'')+(m.via?'<small class="via">'+esc(m.via)+'</small>':'')+'</div>';
+  return '<div class="bub a'+(wide?' wide':'')+'"'+(S.chat.rv&&S.chat.rv===m.ts?' data-rv="1"':'')+'>'+richHtml(m.t)+(m.acts||[]).map((x,i)=>actHtml(m,x,i)).join('')+(m.web?'<small>Интернеттен</small>':'')+'</div>';
 }
 const GREET={r:'a',t:'Сәлем! 👋 Мен Үнемнің ЖИ көмекшісімін. Шығындарыңды талдап, график көрсетемін, жазба қосып, өзгертіп, өшіре аламын, валюта курсын айтамын. Не істейік?'};
 function chatsGet(){return lsGet('aq.v1.chats',[])}
@@ -2463,11 +2464,15 @@ document.addEventListener('click',e=>{
     case 'cardF':S.cardF=S.cardF===b.dataset.i?'all':b.dataset.i;render();break;
     case 'saveAdd':saveAdd();break;
     case 'pdel':S.preview.splice(Number(b.dataset.i),1);drawPreview();break;
-    case 'logToggle':{const l=$('#logList');l.hidden=!l.hidden;$('#logBtn').textContent=l.hidden?'Көру':'Жасыру';if(!l.hidden)drawLog();break}
+    case 'logToggle':{const l=$('#logList');l.hidden=!l.hidden;$('#logBtn').textContent=l.hidden?'Көру':'Жасыру';if(!l.hidden){drawLog();drawDiag()}break}
     case 'logAdd':{const x=LOGI[Number(b.dataset.i)];if(x){const line=((x.title||'')+' '+(x.text||'')).replace(/\s+/g,' ').trim();closeSheets();S.addType='out';setAddType('out');openSheet('#sheetAdd');$('#addText').value=line;parseAdd()}break}
     case 'devDel':{const id=b.dataset.id;if(FB.user&&id&&id!==DEVID){FB.db.ref('unem/'+FB.user.uid+'/devices/'+id).remove().then(()=>{delete FB.devices[id];drawDevs()}).catch(()=>toast('Алып тастау болмады'))}break}
     case 'saveAiKey':{const v=$('#aiKey').value.trim();try{if(v)localStorage.setItem(LS_AIK,v);else if(!$('#aiKey').value)localStorage.removeItem(LS_AIK)}catch(e){}$('#aiKey').value='';QMODEL='';QLIST=null;AINEXT=0;
       if(v){toast('Тексеріп жатырмын…');aiJson('Тек JSON: {"ok":true}',v).then(()=>{toast('ЖИ қосылды');aiUi()}).catch(e=>{const c=e&&e.code;if(c===401||c===403){try{localStorage.removeItem(LS_AIK)}catch(x){}toast('Кілт қате')}else {let m='';try{m=(JSON.parse(e.text).error.message||'').slice(0,60)}catch(x){}toast('Тексеру болмады'+(c?' ('+c+')':' — желі')+(m?': '+m:''))};aiUi()})}else{toast('ЖИ өшірілді');aiUi()}break}
+    case 'diagTest':{const N=window.UnemNative;S.testOk=0;let ok=false;try{ok=N.selfTest()}catch(e){}if(!ok){toast('Сынақ жіберілмеді: хабарламаға рұқсатты тексеріңіз');break}toast('Сынақ жіберілді, күтіңіз…');let k=0;const iv=setInterval(()=>{syncNative();k++;if(S.testOk||k>6){clearInterval(iv);drawDiag();if(!S.testOk)toast('Сынақ өтпеді: тыңдаушы хабарламаны көрмеді. «Қайта қосу» басыңыз')}},1000);break}
+    case 'diagRebind':{try{window.UnemNative.rebind();toast('Қайта қосылды, 3 секундтан кейін «Сынау» басыңыз')}catch(e){}setTimeout(drawDiag,1500);break}
+    case 'diagPerm':{try{window.UnemNative.openSettings()}catch(e){}break}
+    case 'diagKeep':{try{const N=window.UnemNative;N.setKeep(!N.keepOn())}catch(e){}setTimeout(drawDiag,400);break}
     case 'autostart':try{window.UnemNative.openAutostart()}catch(e){}break
     case 'appSet':try{window.UnemNative.appSettings()}catch(e){}break
     case 'hideBal':{HIDE=!HIDE;try{localStorage.setItem('aq.v1.hide',HIDE?'1':'0')}catch(e){}Object.keys(ROLL).forEach(k=>delete ROLL[k]);render();toast(HIDE?'Сомалар жасырылды':'Сомалар көрсетілді');break}
@@ -2945,6 +2950,7 @@ function syncNative(){
   let list=[];try{list=JSON.parse(N.pending()||'[]')}catch(e){return}
   if(!list.length){applyCorr();return}
   const seen=new Set(S.txs.map(t=>t.nid).filter(Boolean));const done=[];let n=0;
+  {const tst=list.filter(x=>/UNEM TEST/.test((x.title||'')+' '+(x.text||'')));if(tst.length){S.testOk=Date.now();try{N.ack(JSON.stringify(tst.map(x=>x.id)))}catch(e){}list=list.filter(x=>tst.indexOf(x)<0);try{drawDiag()}catch(e){}if(!list.length)return}}
   list=splitPush(list);
   list.forEach(it=>{
     {const bid=it.base||it.id;if(!done.includes(bid))done.push(bid)}if(seen.has(it.id)||(it.base&&seen.has(it.base)))return;
@@ -2971,6 +2977,21 @@ function syncNative(){
   applyCorr();if(aiQ.length)aiRun();
 }
 let LOGI=[];
+function drawDiag(){
+  const N=window.UnemNative,b=$('#diagBox');if(!N||!b||typeof N.diag!=='function')return;
+  let d;try{d=JSON.parse(N.diag())}catch(e){return}
+  const now=Date.now(),idle=d.lp?now-d.lp:Infinity,alive=idle<45*60e3;
+  const row=(ok,t,v)=>'<div class="dgr"><i class="'+(ok?'ok':'no')+'">'+(ok?'✓':'!')+'</i><span>'+t+'</span><b>'+v+'</b></div>';
+  let v,cl='warn';
+  if(!d.listener)v='Хабарламаға қолжетімділік өшірулі. «Рұқсат» батырмасын басып, Үнемді қосыңыз.';
+  else if(!d.lp)v='Қызмет қосулы, бірақ ешбір хабарлама көрмеді. «Қайта қосу» батырмасын басыңыз, сосын «Сынау».';
+  else if(!alive)v='Қызмет ұйықтап қалған болуы мүмкін: соңғы хабарлама '+agoStr(d.lp)+'. «Қайта қосу» басыңыз және Xiaomi автостартын тексеріңіз.';
+  else{v='Бәрі дұрыс көрінеді. Банк хабарламасы келмесе, «Сынау» арқылы тексеріңіз.';cl='good'}
+  if(S.testOk&&now-S.testOk<120e3){v='✓ Сынақ өтті: хабарлама тыңдаушыдан қосымшаға дейін жетті. Төлемдер есептелуі керек.';cl='good'}
+  b.innerHTML='<div class="dg">'+row(d.listener,'Хабарламаға қолжетімділік',d.listener?'қосулы':'өшірулі')+row(d.notif,'Үнем хабарлама көрсете алады',d.notif?'иә':'жоқ')
+   +row(alive,'Қызмет тірі',d.lp?'соңғы хабарлама '+agoStr(d.lp):'әлі жоқ')+row(d.keep,'Фонда тірі ұстау',d.keep?'қосулы':'өшірулі')
+   +'<p class="dgv '+cl+'">'+v+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="diagTest" type="button">Сынау</button><button class="btn ghost sm" data-act="diagRebind" type="button">Қайта қосу</button><button class="btn ghost sm" data-act="diagPerm" type="button">Рұқсат</button><button class="btn ghost sm" data-act="diagKeep" type="button">'+(d.keep?'Тірі ұстауды өшіру':'Тірі ұстауды қосу')+'</button></div></div>';
+}
 function drawLog(){
   const N=window.UnemNative,box=$('#logList');if(!N||!box)return;
   try{const xb=$('#xiaomiBox');if(xb)xb.hidden=!(N.isXiaomi&&N.isXiaomi())}catch(e){}
@@ -3000,7 +3021,7 @@ function permUi(){
 function nativeUi(){
   permUi();
   const N=window.UnemNative,c=$('#nativeCard');if(!N||!c)return;
-  c.hidden=false;$('#logCard').hidden=false;let on=false;try{on=N.listenerEnabled()}catch(e){}
+  c.hidden=false;$('#logCard').hidden=false;try{drawDiag()}catch(e){}let on=false;try{on=N.listenerEnabled()}catch(e){}
   $('#nativeNote').textContent=on?'Қосулы':'Өшірулі';
   $('#nativeBtn').textContent=on?'Баптау':'Қосу';
   {const nc=$('#notifCard');if(nc&&typeof N.notifyOn==='function'){nc.hidden=false;let n=true;try{n=N.notifyOn()}catch(e){}$('#notifBtn').textContent=n?'Өшіру':'Қосу';$('#notifNote').textContent=n?'Қосулы: төлем болғанда санат батырмалары шығады':'Өшірулі: жазбалар бәрібір өздігінен сақталады'}}
