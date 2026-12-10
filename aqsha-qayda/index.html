@@ -162,6 +162,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:999px;background:#fff;color:#1f1f1f;border:1px solid #d6d9de;font-weight:600;font-size:16px}
 .addrow{width:100%;padding:14px 16px;border-radius:20px;border:1.5px dashed var(--line);color:var(--muted);font-weight:600;font-size:14px;text-align:left}
 .dg{margin:12px 0 4px}.dgr{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}.dgr span{flex:1}.dgr b{font-weight:600;font-size:12.5px;color:var(--muted)}.dgr i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}.dgr i.ok{background:var(--good)}.dgr i.no{background:var(--bad)}.dgv{margin:8px 0 10px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.4}.dgv.good{background:color-mix(in srgb,var(--good) 14%,transparent)}.dgv.warn{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.nm .nmh{display:flex;justify-content:space-between;align-items:baseline}.nm h2{margin:0}.nmd{font-size:12.5px;color:var(--muted)}.nmv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 10px}.nmv b{font-size:34px;line-height:1;letter-spacing:-.03em}.nmv span{font-size:13.5px;color:var(--muted)}.nmbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.nmbar i{display:block;height:100%;border-radius:99px;transition:width .5s}.nmt{margin:8px 0 12px;font-size:13px}.nmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}.nmc span{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;min-height:29px}.nmc b{font-size:15px;display:block;margin-top:2px;white-space:nowrap}
 .logrow{padding:10px 0;border-top:1px solid var(--line);font-size:13px}.logrow .lt{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.logrow .lx{margin:4px 0 6px;word-break:break-word}.logrow b.good{color:var(--good)}.logrow b.bad{color:var(--bad)}.logrow b.warn{color:var(--warn)}
 .mechip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
 .acct{display:flex;align-items:center;gap:12px}
@@ -639,7 +640,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 81 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 82 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -2012,7 +2013,13 @@ function normCard(){
   const due=loansList().reduce((a,l)=>{const n=loanNext(l);return a+((!n.paidNow&&new Date(n.ts).getMonth()===m)?l.monthly:0)},0);
   const free=B-spent-due,norm=Math.floor(free/left),rest=norm-0;
   const bad=free<=0;
-  return '<section class="card"><h2>Бүгінгі норма</h2><div class="rrow" style="margin-top:6px"><span>'+(bad?'Айлық лимит таусылды':'Бүгін жұмсауға болады')+'</span><b class="num" style="font-size:20px;color:'+(bad?'var(--bad)':'var(--accent)')+'">'+(bad?'0 ₸':money(Math.max(0,norm)))+'</b></div><p class="note" style="margin:6px 0 0">Лимит '+money(B)+' − жұмсалды '+money(spent)+(due>0?' − рассрочка/қарыз '+money(due):'')+' = '+money(Math.max(0,free))+', '+left+' күнге бөлінген. Бүгін жұмсалды: '+money(today)+'.</p></section>';
+  const nrm=Math.max(0,norm),pct=nrm>0?Math.min(100,Math.round(today/nrm*100)):(today>0?100:0),over=today>nrm&&nrm>=0?today-nrm:0;
+  const cell=(a,b,c)=>'<div class="nmc"><span>'+a+'</span><b class="num">'+b+'</b>'+(c?'<em>'+c+'</em>':'')+'</div>';
+  return '<section class="card nm"><div class="nmh"><h2>Бүгінгі норма</h2><span class="nmd">'+left+' күн қалды</span></div>'
+   +'<div class="nmv"><b class="num" style="color:'+(bad?'var(--bad)':'var(--accent)')+'">'+(bad?'0 ₸':money(nrm))+'</b><span>'+(bad?'айлық лимит таусылды':'бүгін жұмсауға болады')+'</span></div>'
+   +'<div class="nmbar"><i style="width:'+pct+'%;background:'+(over>0?'var(--bad)':'var(--accent)')+'"></i></div>'
+   +'<p class="nmt">'+(today===0?'Бүгін әлі жұмсаған жоқсыз':'Бүгін '+money(today)+' жұмсалды'+(over>0&&!bad?' · нормадан '+money(over)+' артық':''))+'</p>'
+   +'<div class="nmg">'+cell('Лимит',money(B))+cell('Жұмсалды',money(spent))+cell(due>0?'Қалды (қарызды алып)':'Қалды',money(Math.max(0,free)))+'</div></section>';
 }
 
 
