@@ -638,7 +638,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 79 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 80 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -2066,20 +2066,38 @@ function updCard(){
 }
 
 /* ---------- Жаңалықтар ---------- */
+const GN='https://news.google.com/rss';
 const NEWS_T=[
+  {k:'top',r:'kz',n:'Басты',u:GN+'?hl=ru&gl=KZ&ceid=KZ:ru'},
+  {k:'kk',r:'kz',n:'Қазақша',u:GN+'?hl=kk&gl=KZ&ceid=KZ:kk'},
+  {k:'eco',r:'kz',n:'Экономика',q:'экономика Казахстан'},
   {k:'rate',r:'kz',n:'Базалық мөлшерлеме',q:'базовая ставка Нацбанк Казахстан'},
   {k:'kzt',r:'kz',n:'Теңге бағамы',q:'курс тенге доллар Казахстан'},
   {k:'infl',r:'kz',n:'Инфляция',q:'инфляция в Казахстане'},
   {k:'fuel',r:'kz',n:'Жанармай',q:'цены на бензин Казахстан'},
   {k:'tar',r:'kz',n:'Тариф',q:'тарифы коммунальные услуги Казахстан'},
+  {k:'sal',r:'kz',n:'Жалақы, зейнетақы',q:'зарплаты пенсии пособия Казахстан'},
+  {k:'home',r:'kz',n:'Баспана',q:'ипотека жилье цены на квартиры Казахстан'},
+  {k:'bank',r:'kz',n:'Банктер',q:'Kaspi Halyk Freedom банки Казахстан'},
+  {k:'tax',r:'kz',n:'Салық',q:'налоги Налоговый кодекс Казахстан'},
+  {k:'fraud',r:'kz',n:'Алаяқтық',q:'мошенники кибермошенничество Казахстан'},
+  {k:'tech',r:'kz',n:'Технология',q:'технологии искусственный интеллект Казахстан'},
+  {k:'wtop',r:'w',n:'Басты',u:GN+'/headlines/section/topic/WORLD?hl=ru&gl=KZ&ceid=KZ:ru'},
+  {k:'wbiz',r:'w',n:'Бизнес',u:GN+'/headlines/section/topic/BUSINESS?hl=ru&gl=KZ&ceid=KZ:ru'},
+  {k:'wtech',r:'w',n:'Технология',u:GN+'/headlines/section/topic/TECHNOLOGY?hl=ru&gl=KZ&ceid=KZ:ru'},
+  {k:'wsci',r:'w',n:'Ғылым',u:GN+'/headlines/section/topic/SCIENCE?hl=ru&gl=KZ&ceid=KZ:ru'},
   {k:'usd',r:'w',n:'Доллар',q:'курс доллара ФРС индекс доллара'},
+  {k:'eur',r:'w',n:'Евро, юань',q:'курс евро юань рубль'},
   {k:'gold',r:'w',n:'Алтын',q:'цена золота'},
   {k:'oil',r:'w',n:'Мұнай',q:'нефть Brent цена'},
-  {k:'btc',r:'w',n:'Bitcoin',q:'биткоин курс'}
+  {k:'btc',r:'w',n:'Bitcoin',q:'биткоин курс'},
+  {k:'stock',r:'w',n:'Биржа',q:'фондовый рынок S&P 500 Уолл-стрит'},
+  {k:'trade',r:'w',n:'Сауда, санкция',q:'торговые пошлины санкции мировая торговля'},
+  {k:'ai',r:'w',n:'ЖИ',q:'нейросети искусственный интеллект OpenAI Anthropic Google'}
 ];
 const NWS={busy:false,err:false,why:{}};
 S.cardF='all';S.newsR=lsGet('aq.v1.nr','kz')==='w'?'w':'kz';S.newsT='all';
-const newsUrl=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:7d')+'&hl=ru&gl=KZ&ceid=KZ:ru';
+const newsUrl=x=>x.u||('https://news.google.com/rss/search?q='+encodeURIComponent(x.q+' when:7d')+'&hl=ru&gl=KZ&ceid=KZ:ru');
 function newsParse(xml){
   const d=new DOMParser().parseFromString(xml,'text/xml'),out=[];
   d.querySelectorAll('item').forEach(it=>{
@@ -2108,9 +2126,13 @@ async function newsLoad(force){
   if(!force&&Date.now()-(C.t||0)<2*60e3&&ks.every(x=>C.d[x.k]&&C.d[x.k].length))return;
   NWS.busy=true;NWS.err=false;NWS.tt[S.newsR]=Date.now();if(S.tab==='news')render();
   try{
-    const res=await Promise.all(ks.map(x=>newsGet(newsUrl(x.q))));let got=0;
-    ks.forEach((x,i)=>{if(res[i]&&res[i].length){C.d[x.k]=res[i].slice(0,12);got++}});
-    if(got)C.t=Date.now();NWS.err=!got&&!ks.some(x=>C.d[x.k]&&C.d[x.k].length);
+    let got=0;
+    for(let b=0;b<ks.length;b+=6){
+      const part=ks.slice(b,b+6),res=await Promise.all(part.map(x=>newsGet(newsUrl(x))));
+      part.forEach((x,i)=>{if(res[i]&&res[i].length){C.d[x.k]=res[i].slice(0,15);got++}else if(!C.d[x.k])C.d[x.k]=[]});
+      if(got){C.t=Date.now();lsSet('aq.v1.news',C);NWS.err=false;if(S.tab==='news')render()}
+    }
+    NWS.err=!got&&!ks.some(x=>C.d[x.k]&&C.d[x.k].length);
     lsSet('aq.v1.news',C);
   }catch(e){NWS.err=true}
   NWS.busy=false;if(S.tab==='news')render();
@@ -2127,12 +2149,12 @@ function viewNews(){
   setTimeout(()=>newsLoad(false),0);
   const C=lsGet('aq.v1.news',{t:0,d:{}}),R=S.newsR,ks=NEWS_T.filter(x=>x.r===R);
   let items=[];ks.forEach(x=>{if(S.newsT!=='all'&&S.newsT!==x.k)return;(C.d[x.k]||[]).forEach(a=>items.push(Object.assign({tg:x.n},a)))});
-  const seen=new Set();items=items.filter(a=>{const k=a.t.slice(0,48).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,40);
+  const seen=new Set();items=items.filter(a=>{const k=a.t.slice(0,48).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,60);
   const why=lsGet('aq.v1.nwhy2',{}),wk=R+new Date().toISOString().slice(0,10),wtxt=why[wk];
   const ref='<button class="icon-btn" data-act="newsRefresh" aria-label="Жаңарту" type="button">'+ic('M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4')+'</button>';
   let h='<div class="nhead"><h2>Жаңалықтар</h2>'+ref+'</div><div class="seg"><button data-act="newsR" data-v="kz" aria-pressed="'+(R==='kz')+'" type="button">Қазақстан</button><button data-act="newsR" data-v="w" aria-pressed="'+(R==='w')+'" type="button">Әлем</button></div>';
   h+=newsStats();
-  h+='<div class="nchips"><button class="chip" data-act="newsT" data-v="all" aria-pressed="'+(S.newsT==='all')+'" type="button">Барлығы</button>'+ks.map(x=>'<button class="chip" data-act="newsT" data-v="'+x.k+'" aria-pressed="'+(S.newsT===x.k)+'" type="button">'+x.n+'</button>').join('')+'</div>';
+  h+='<div class="nchips"><button class="chip" data-act="newsT" data-v="all" aria-pressed="'+(S.newsT==='all')+'" type="button">Барлығы</button>'+ks.filter(x=>!(C.t&&C.d[x.k]&&!C.d[x.k].length)).map(x=>'<button class="chip" data-act="newsT" data-v="'+x.k+'" aria-pressed="'+(S.newsT===x.k)+'" type="button">'+x.n+'</button>').join('')+'</div>';
   if(items.length&&aiAvail()&&!wtxt&&!NWS.why[R]&&!(NWS.wt&&NWS.wt[R]&&Date.now()-NWS.wt[R]<90e3)){NWS.wt=NWS.wt||{};NWS.wt[R]=Date.now();setTimeout(newsWhy,0)}
   if(items.length&&aiAvail())h+=wtxt?'<div class="nwhy"><b>ЖИ қысқаша</b>'+esc(wtxt)+'</div>':'<div class="btns" style="margin:0 0 10px"><button class="btn ghost" data-act="newsWhy" type="button">'+(NWS.why[R]?'Ойланып жатыр…':'ЖИ: не болып жатыр, қысқаша түсіндір')+'</button></div>';
   if(items.length)h+=items.map(a=>'<a class="nitem" href="'+esc(a.u)+'" target="_blank" rel="noopener noreferrer"><span class="tg">'+esc(a.tg)+'</span><div class="tt">'+esc(a.t)+'</div><div class="mt">'+esc(a.s)+(a.s&&a.ts?' · ':'')+agoStr(a.ts)+'</div></a>').join('');
@@ -2144,7 +2166,7 @@ function viewNews(){
 async function newsWhy(){
   const R=S.newsR,k=aiKey();if(!k||NWS.why[R])return;
   const C=lsGet('aq.v1.news',{t:0,d:{}}),ks=NEWS_T.filter(x=>x.r===R),heads=[];
-  ks.forEach(x=>(C.d[x.k]||[]).slice(0,3).forEach(a=>heads.push('['+x.n+'] '+a.t)));if(heads.length<3)return;
+  ks.filter(x=>x.k!=='kk').forEach(x=>(C.d[x.k]||[]).slice(0,2).forEach(a=>heads.push('['+x.n+'] '+a.t)));heads.length=Math.min(heads.length,26);if(heads.length<3)return;
   NWS.why[R]=1;render();
   try{
     const p='Төмендегі жаңалық тақырыптарына қарап, ақшасын санайтын қарапайым адамға (мұғалімге) таза қазақ тілінде түсіндір. ДӘЛ 3 қысқа сөйлем, жалпы 380 таңбадан аспасын: 1) не болып жатыр, 2) бұл қалтаға қалай әсер етуі мүмкін, 3) қандай мұқият қадам жасауға болады. Тақырыптар орысша болуы мүмкін, бірақ жауабыңда орыс сөзін қолданба (мысалы «базалық ставка» емес, «базалық мөлшерлеме»). Бір ойды екі рет қайталама, «қалтаңызға әсері» деген сөзді тек бір рет қолдан. Тек тақырыптардағы деректі қолдан, цифр ойдан қоспа. Тізім, белгі, тақырып жоқ, жай мәтін. Соңғы сөйлемді міндетті түрде нүктемен аяқта.\n\n'+heads.join('\n');
