@@ -163,6 +163,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .addrow{width:100%;padding:14px 16px;border-radius:20px;border:1.5px dashed var(--line);color:var(--muted);font-weight:600;font-size:14px;text-align:left}
 .dg{margin:12px 0 4px}.dgr{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}.dgr span{flex:1}.dgr b{font-weight:600;font-size:12.5px;color:var(--muted)}.dgr i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}.dgr i.ok{background:var(--good)}.dgr i.no{background:var(--bad)}.dgv{margin:8px 0 10px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.4}.dgv.good{background:color-mix(in srgb,var(--good) 14%,transparent)}.dgv.warn{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .nm .nmh{display:flex;justify-content:space-between;align-items:baseline}.nm h2{margin:0}.nmd{font-size:12.5px;color:var(--muted)}.nmv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 10px}.nmv b{font-size:34px;line-height:1;letter-spacing:-.03em}.nmv span{font-size:13.5px;color:var(--muted)}.nmbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.nmbar i{display:block;height:100%;border-radius:99px;transition:width .5s}.nmt{margin:8px 0 12px;font-size:13px}.nmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}.nmc span{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;min-height:29px}.nmc b{font-size:15px;display:block;margin-top:2px;white-space:nowrap}
+.qimp{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;min-height:56px}.qimp .qi{flex:none;width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}.qimp .qi svg{width:20px;height:20px}.qimp .qx{display:flex;flex-direction:column;gap:2px;min-width:0}.qimp b{font-size:14.5px;color:var(--t)}.qimp em{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.3}.hsum{margin-bottom:0}.chip{min-height:40px;display:inline-flex;align-items:center}.rt em{font-size:11.5px}
 .logrow{padding:10px 0;border-top:1px solid var(--line);font-size:13px}.logrow .lt{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.logrow .lx{margin:4px 0 6px;word-break:break-word}.logrow b.good{color:var(--good)}.logrow b.bad{color:var(--bad)}.logrow b.warn{color:var(--warn)}
 .mechip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
 .acct{display:flex;align-items:center;gap:12px}
@@ -320,7 +321,7 @@ textarea.field{resize:vertical;min-height:116px}
 .rt span{font-size:12px;color:var(--text);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt .rtb{height:5px;border-radius:99px;background:color-mix(in srgb,var(--t) 18%,transparent);overflow:hidden;margin-top:5px}
 .rt .rtb i{display:block;height:100%;border-radius:99px;background:var(--t)}
-.rt em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.rt em{font-style:normal;font-size:11.5px;color:var(--muted)}
 .rt.t-need{--t:#0b6477}.rt.t-want{--t:#c9772b}.rt.t-save{--t:#2f9e5b}
 .rt.bad{border-color:var(--bad,#c0463f)}.rt.bad b{color:var(--bad,#c0463f)}
 :root[data-theme="dark"] .rt.t-need{--t:#6cc4d6}:root[data-theme="dark"] .rt.t-want{--t:#f0a45f}:root[data-theme="dark"] .rt.t-save{--t:#6fd195}
@@ -449,7 +450,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
 .mcards.f .mcard:not([aria-pressed="true"]):not(.add){opacity:.5}
 .mcard[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2.5px var(--accent);transform:translateY(-1px)}
 .mcard .n{font-size:12px;font-weight:700;opacity:.9}.mcard .v{font-size:16px;font-weight:800}.mcard .s{font-size:11px;opacity:.8}
-.mcard.add{background:var(--surface);color:var(--accent);opacity:1;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:13px;justify-content:center}
+.mcard.add{min-height:40px;background:var(--surface);color:var(--accent);opacity:1;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:13px;justify-content:center}
 /* ---- Жаңалықтар ---- */
 .nhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
 .nhead h2{margin:0;font-size:22px}
@@ -640,7 +641,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 82 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 83 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1131,7 +1132,7 @@ function stRemind(){
   if(T.getDate()<d||lsGet('aq.v1.stlast','')===ym||lsGet('aq.v1.stlater','')===T.toDateString())return '';
   return '<section class="card" style="background:var(--accent-soft)"><h2>Үзінді-көшірмені жүктеу уақыты</h2><p class="note" style="margin:4px 0 10px">Банктен осы айдың үзінді-көшірмесін алып жүктесең, барлық шығын мен кіріс дәл болады.</p><div class="btns"><button class="btn" data-act="stmt" type="button">Жүктеу</button><button class="btn ghost" data-act="stLater" type="button">Кейін</button></div></section>';
 }
-function stBtn(){return '<div class="qtiles"><button class="qt a" data-act="stmt" type="button" style="min-height:104px"><div class="qh"><span>Банк үзінді-көшірмесі</span>'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+'</div><div><div class="qb" style="font-size:18px">Жүктеп, тарихты толтыр</div><div class="qs">PDF не CSV · ЖИ санаттайды, қайталанғанын өткізеді</div></div></button></div>'}
+function stBtn(){return '<button class="qimp" data-act="stmt" type="button"><span class="qi">'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+'</span><span class="qx"><b>Банк үзіндісін жүктеу</b><em>PDF не CSV · ЖИ санаттайды, қайталанғанын өткізеді</em></span></button>'}
 async function stSmart(rows){
   // 1) тарихтағы әдетпен: сол орын бұрын қай санатқа жазылған
   const hist=new Map();S.txs.forEach(t=>{if(t.type!=='out'||!t.cat||t.cat==='other'||t.cat==='transfer')return;const k=mkey(t.merchant);if(!k)return;const m=hist.get(k)||{};m[t.cat]=(m[t.cat]||0)+1;hist.set(k,m)});
