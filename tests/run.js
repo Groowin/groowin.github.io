@@ -70,5 +70,18 @@ let fail=0;const ok=(n,c,x)=>{console.log((c?'✓ ':'✗ ')+n+(c?'':'  → '+JSO
   /* «Перевод … от Имя» — кіріс */
   const inc=await page.evaluate(()=>{const p=window.__unem.parseLine('Перевод 50 000 ₸ от Айгерим К. на карту *1234',{},Date.now());const q=window.__unem.parseLine('Перевод 10 000 ₸ Кирилл Ш.',{},Date.now());return[p.type,q.type]});
   ok('«перевод от Имя» кіріс, «перевод Имя» шығыс',inc.join()==='in,out',inc);
+
+  /* ЖИ сервері: кілтсіз істейді; күндік лимит түсінікті хабар береді */
+  {const p3=await b.newPage();let mode='ok',seen={};
+   await p3.route('**/functions/v1/unem-ai',async r=>{const rq=r.request();seen={auth:rq.headers()['authorization'],body:JSON.parse(rq.postData()||'{}')};
+     if(mode==='limit')return r.fulfill({status:429,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({error:'Бүгінгі лимит бітті',limit:true})});
+     r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({choices:[{message:{role:'assistant',content:'Сәлем, мен Үнем көмекшісімін.'}}],provider:'groq',model:'openai/gpt-oss-120b'})})});
+   await p3.addInitScript(()=>sessionStorage.setItem('un.s','1'));
+   await p3.goto('http://localhost:'+port+'/aqsha-qayda/index.html?test=1');await p3.waitForTimeout(800);
+   const r1=await p3.evaluate(async()=>{const a=await window.__unem.chatReply('сәлем');return{t:a.t,m:window.__unem.S.lastModel}});
+   ok('кілтсіз ЖИ сервер арқылы жауап береді',/Үнем көмекшісімін/.test(r1.t)&&/groq\/openai/.test(r1.m||''),r1);
+   ok('құрылғы белгісі жіберіледі, мазмұн дұрыс',/^Bearer [A-Za-z0-9-]{16,64}$/.test(seen.auth||'')&&Array.isArray(seen.body.messages),seen);
+   mode='limit';const r2=await p3.evaluate(async()=>{try{await window.__unem.chatReply('қайта сұрау');return'no-throw'}catch(e){return{code:e.code,daily:e.daily}}});
+   ok('күндік лимит: қайталамайды (daily)',r2&&r2.code===429&&r2.daily===true,r2);await p3.close();}
   console.log(fail?('\nҚАТЕ: '+fail):'\nБәрі жақсы ✓');await b.close();srv.close();process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(2)});
