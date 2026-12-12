@@ -625,7 +625,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     <div class="card" id="notifCard" hidden><div class="srow"><div class="grow"><div class="t1">«Үнем» хабарламасы</div><div class="t2" id="notifNote">Төлем болғанда санат таңдау батырмалары</div></div><button class="btn ghost sm" id="notifBtn" data-act="notifToggle" type="button">Өшіру</button></div></div>
     <div class="card" id="logCard" hidden><div class="srow"><div class="grow"><div class="t1">Хабарламалар</div><div class="t2" id="logSub">Соңғы ұсталғандар</div></div><button class="btn ghost sm" id="logBtn" data-act="logToggle" type="button">Көру</button></div><div id="diagBox" hidden></div><div id="xiaomiBox" hidden><p class="note" style="margin:12px 0 6px">Төлемнен кейін хабарлама кеш келсе, Xiaomi Үнемді фонда тоқтатып тастаған. Автостартты қосып, батареяны «Шектеусіз» етіңіз.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="autostart" type="button">Автостарт</button><button class="btn ghost sm" data-act="appSet" type="button">Қолданба баптауы</button></div></div><div id="logList" hidden></div></div>
     <div class="card" id="devCard" hidden><h2>Құрылғылар</h2><div id="devList"></div></div>
-    <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">Бір кілттің лимиті бітсе, ЖИ келесі кілтке өзі ауысады. Бәрін толтырудың қажеті жоқ.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div id="provBox" style="margin-top:6px"></div><div id="memBox"></div></div>
+    <div class="card" id="aiCard" hidden><h2>ЖИ</h2><p class="note" style="margin:0 0 8px">ЖИ кілтсіз де істейді (Үнем сервері арқылы, күніне шектеулі). Өз Groq не Gemini кілтіңіз болса, қосыңыз: лимит көбейеді, біреуі таусылса, келесісіне өзі ауысады.</p><div class="addcard"><input class="field" id="aiKey" type="password" autocomplete="off" placeholder="Groq кілті" aria-label="Groq API кілті"><button class="btn" data-act="saveAiKey" type="button">Сақтау</button></div><div class="addcard"><input class="field" id="aiKeyG" type="password" autocomplete="off" placeholder="Gemini кілті" aria-label="Gemini API кілті"><button class="btn" data-act="saveAiKeyG" type="button">Сақтау</button></div><div id="provBox" style="margin-top:6px"></div><div id="memBox"></div></div>
     <div class="card"><h2>Карталар</h2><div id="cardList"></div>
       <div class="addcard"><select class="field" id="cBank" aria-label="Банк"><option value="Kaspi">Kaspi</option><option value="Freedom">Freedom</option><option value="BCC">BCC</option><option value="Halyk">Halyk</option><option value="Other">Басқа</option></select><button class="btn" data-act="addCard" type="button">Қосу</button></div></div>
     <div class="card" id="pinCard"><h2>PIN-код</h2><p class="note" id="pinNote" style="margin:0 0 10px"></p><div class="addcard" style="margin-top:0"><input class="field" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 сан" aria-label="PIN" style="flex:1 1 110px"><button class="btn" data-act="pinSet" type="button">Орнату</button><button class="btn ghost" data-act="pinOff" type="button">Өшіру</button></div><div class="btns" style="margin-top:10px"><button class="btn ghost" id="bioBtn" data-act="bioToggle" type="button" hidden></button></div></div>
@@ -642,7 +642,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 85 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 86 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1705,7 +1705,7 @@ async function answerQ(q){
   const C=S.chat;
   C.busy=true;C.err='';chatRender();
   try{const a=await chatReply(q);chatPush('a',a.t,a.web,a.acts,a.via);memSoon()}
-  catch(e){C.err=llmErr(e);if(e&&e.code===429){setTimeout(()=>{const l=C.msgs[C.msgs.length-1];if(!C.busy&&C.err&&l&&l.r==='u'&&l.t===q)answerQ(q)},Math.max(6000,((e.wait||30)+2)*1000))}}
+  catch(e){C.err=llmErr(e);if(e&&e.code===429&&!e.daily){setTimeout(()=>{const l=C.msgs[C.msgs.length-1];if(!C.busy&&C.err&&l&&l.r==='u'&&l.t===q)answerQ(q)},Math.max(6000,((e.wait||30)+2)*1000))}}
   C.busy=false;if(S.tab==='advice')chatRender();
 }
 async function runAsk(text){
@@ -2797,11 +2797,14 @@ function nfetchWeb(method,url,auth,body){
 }
 let QLIST=null;
 const LS_GEM='aq.v1.gmk',LS_OR='aq.v1.ork';
+const SRV_URL='https://bllkkofusnxwuynuvvnn.supabase.co/functions/v1/unem-ai';
+function devId(){let d=lsk('aq.v1.dev');if(!/^[A-Za-z0-9-]{16,64}$/.test(d)){d=(window.crypto&&crypto.randomUUID?crypto.randomUUID():'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8));try{localStorage.setItem('aq.v1.dev',d)}catch(e){}}return d}
 function lsk(n){try{return localStorage.getItem(n)||''}catch(e){return ''}}
 function groqKey(){return lsk(LS_AIK)}
 const PROV=[
   {id:'groq',name:'Groq',url:'https://api.groq.com/openai/v1/chat/completions',key:groqKey},
   {id:'gemini',name:'Gemini',url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',key:()=>lsk(LS_GEM),models:['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash']},
+  {id:'srv',name:'Үнем сервері',url:SRV_URL,key:devId,models:['auto']},
   {id:'or',name:'OpenRouter',url:'https://openrouter.ai/api/v1/chat/completions',key:()=>lsk(LS_OR),models:['openai/gpt-oss-120b:free','meta-llama/llama-3.3-70b-instruct:free','google/gemma-3-27b-it:free','deepseek/deepseek-chat-v3.1:free']}
 ];
 async function groqModels(k){
@@ -2836,6 +2839,7 @@ function chainOf(pref){
   for(let i=0;i<n;i++){if(g[i])add('groq',g[i]);if(gm[i]&&(i>0||g.length>pref.length+0))add('gemini',gm[i])}
   gm.forEach(m=>add('gemini',m));
   OR_M.forEach(m=>add('or',m));
+  add('srv','auto');
   return o;
 }
 async function groqChat(k,mk,pref){
@@ -2849,12 +2853,13 @@ async function groqChat(k,mk,pref){
       const w=(COOL[ck]||0)-Date.now();if(w>0){minWait=minWait?Math.min(minWait,w):w;continue}
       try{
         const t=await nfetch('POST',p.url,'Bearer '+key,JSON.stringify(mk(m)));
-        const c=JSON.parse(t).choices[0].message.content;
-        S.lastModel=m;S.lastProv=pid;pstSet(pid,{ok:Date.now(),model:m,err:0});
+        const j=JSON.parse(t),c=j.choices[0].message.content,mm=pid==='srv'&&j.model?(j.provider||'')+'/'+j.model:m;
+        S.dailyLimit=false;S.lastModel=mm;S.lastProv=pid;pstSet(pid,{ok:Date.now(),model:mm,err:0});
         if(c==null||String(c).trim()==='')continue;
         return c;
       }catch(e){
         last=e;const c=e&&e.code;pstSet(pid,{err:c==null?-1:c,t:Date.now(),em:m});
+        if(c===429&&/"limit"\s*:\s*true/.test((e&&e.text)||'')){COOL[ck]=Date.now()+30*60e3;S.dailyLimit=true;continue}
         if(c===429){const ms=retryMs(e);COOL[ck]=Date.now()+ms;minWait=minWait?Math.min(minWait,ms):ms;continue}
         if(c===404||c===400||c===413||c===422){BADM.add(ck);continue}
         continue;
@@ -2862,6 +2867,7 @@ async function groqChat(k,mk,pref){
     }
     if(minWait>0&&round===0&&minWait<=25000){await sleep(minWait);continue}
     if(minWait>0)throw Object.assign(new Error('rate'),{code:429,wait:Math.ceil(minWait/1000)});
+    if(last&&last.code===429&&S.dailyLimit)last.daily=true;
     throw last||Object.assign(new Error('ai'),{code:0});
   }
 }
@@ -2903,8 +2909,8 @@ async function aiRun(){
   if(ch){lsSet(LS_TX,S.txs);try{saveSettings()}catch(e){}fbQueue();render();toast('ЖИ '+ch+' жазбаны реттеді')}
 }
 /* бірыңғай ЖИ арнасы: Claude (artifact) немесе Groq (қосымша) */
-function aiAvail(){return !!(S.sample||aiKey())}
-function llmErr(e){const c=e&&e.code;const bad=PROV.filter(p=>p.key()&&PST[p.id]&&PST[p.id].err&&(!PST[p.id].ok||PST[p.id].t>PST[p.id].ok)).map(p=>p.name+': '+pstWhy(PST[p.id].err));if(bad.length&&c!==401&&c!==403&&c!==429)return '⚠ ЖИ жауап бермеді. '+bad.join('; ');if(c===401||c===403)return 'Кілт жұмыс істемейді. Баптаудан жаңасын енгізіңіз.';if(c===429||c==='rate_limited')return 'Лимит таусылды'+(e&&e.wait?' — ~'+e.wait+' секундтан кейін өзі қайталайды.':'. Сәл кейін қайталаңыз.');if(c==='not_granted')return 'ЖИ-ға рұқсат берілмеді.';return 'ЖИ жауап бермеді. Қайталап көріңіз.'}
+function aiAvail(){return true}
+function llmErr(e){const c=e&&e.code;const bad=PROV.filter(p=>p.key()&&PST[p.id]&&PST[p.id].err&&(!PST[p.id].ok||PST[p.id].t>PST[p.id].ok)).map(p=>p.name+': '+pstWhy(PST[p.id].err));if(bad.length&&c!==401&&c!==403&&c!==429)return '⚠ ЖИ жауап бермеді. '+bad.join('; ');if(c===401||c===403)return 'Кілт жұмыс істемейді. Баптаудан жаңасын енгізіңіз.';if(e&&e.daily)return 'Бүгінгі тегін ЖИ лимиті бітті. Ертең қайта көріңіз, не Баптауда өз Groq немесе Gemini кілтіңізді қосыңыз.';if(c===429||c==='rate_limited')return 'Лимит таусылды'+(e&&e.wait?' — ~'+e.wait+' секундтан кейін өзі қайталайды.':'. Сәл кейін қайталаңыз.');if(c==='not_granted')return 'ЖИ-ға рұқсат берілмеді.';return 'ЖИ жауап бермеді. Қайталап көріңіз.'}
 async function llmText(sys,user){
   if(S.sample){const r=await S.sample(sys+'\n\n'+user,{cache:false});return String(r.text||'').trim()}
   const k=aiKey();
