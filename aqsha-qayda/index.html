@@ -536,7 +536,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
     <div class="seg" id="addType" role="group" aria-label="Түрі"><button data-act="atype" data-v="out" aria-pressed="true">Шығыс</button><button data-act="atype" data-v="in" aria-pressed="false">Кіріс</button></div>
     <div>
       <label class="lbl" for="addText">Хабарлама немесе қысқа жазба</label>
-      <textarea class="field" id="addText" placeholder="кофе 1500, такси 2200&#10;кеше базарға 8 мың"></textarea>
+      <textarea class="field" id="addText" spellcheck="false" autocomplete="off" autocorrect="off" enterkeyhint="done" placeholder="кофе 1500, такси 2200&#10;кеше базарға 8 мың"></textarea>
     </div>
     <div id="preview" class="list" style="gap:10px"></div>
     <button class="btn" id="saveAdd" data-act="saveAdd" disabled>Қосу</button>
@@ -647,7 +647,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 91 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 92 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -2488,7 +2488,7 @@ document.addEventListener('click',e=>{
       if(S.tab==='advice'&&was!=='advice'){const ms=S.chat.msgs,l=ms[ms.length-1];if(ms.some(x=>x.r==='u')&&l&&Date.now()-(l.ts||0)>10*60000){try{memLearn(ms.slice())}catch(e){}archiveChat();S.chat.msgs=[];S.chat.err='';S.chat.hist=false;lsSet('aq.v1.chat',[])}else S.chat.hist=false}
       render();setHash(S.tab);scr(0);break}
     case 'mo':{let m=S.m+Number(b.dataset.d),y=S.y;if(m<0){m=11;y--}if(m>11){m=0;y++}S.m=m;S.y=y;render();break}
-    case 'add':{S.addType='out';setAddType('out');openSheet('#sheetAdd');S.preview=[];S.fails=[];drawPreview();setTimeout(()=>{$('#addText').focus()},50);break}
+    case 'add':{S.addType='out';setAddType('out');openSheet('#sheetAdd');S.preview=[];S.fails=[];drawPreview();setTimeout(()=>{const t=$('#addText');if(t&&!t.closest('[hidden]')){try{t.focus({preventScroll:true})}catch(e){t.focus()}}},480);break}
     case 'close':closeSheets();break;
     case 'settings':openSettings();break;
     case 'plan':openPlan();break;
