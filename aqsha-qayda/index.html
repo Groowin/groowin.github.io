@@ -130,6 +130,11 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .wcard .sub2{color:rgba(255,255,255,.95);font-size:13px;margin:0}
 .inc-h{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:13px;font-weight:600}.inc-h b{color:var(--accent);font-size:14px}.inc-a{font-size:26px;font-weight:800;margin:4px 0 10px}
 .inc .track i{background:var(--accent);animation:incgrow 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes incgrow{from{width:0}}
+.updt{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;color:#fff;background:radial-gradient(120% 120% at 100% 0%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(150deg,var(--deep),var(--deep2,#0a3f4d));border:0;box-shadow:0 10px 26px color-mix(in srgb,var(--deep) 32%,transparent)}
+.updt .uic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.18)}.updt .uic .ic{width:24px;height:24px}
+.updt h2{margin:0 0 2px;color:#fff;font-size:17px}.updt p{margin:0;font-size:13px;line-height:1.35;color:rgba(255,255,255,.85)}
+.updt .ubt{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}.updt .btn{background:#fff;color:#12303a;flex:1}.updt .btn.ghost{background:rgba(255,255,255,.16);color:#fff;flex:0 0 auto}.updt .btn:disabled{opacity:.7}
+.updt .ubar{height:6px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}.updt .ubar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .2s}
 .warncard{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}.warncard b{display:block;font-size:15px}.warncard span{font-size:13px;color:var(--muted)}
 .wpill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.2);color:#fff;align-self:flex-start}
 .wcard .chart{margin:0}
@@ -642,7 +647,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 90 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 91 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -2072,9 +2077,27 @@ function askCard(){
   const t=askTx();if(!t)return '';
   return '<section class="card" style="background:var(--accent-soft)"><h2>Бұл ақша не үшін түсті?</h2><p class="note" style="margin:4px 0 10px"><b>+'+money(t.amount)+'</b>'+(t.bank?' · '+esc(t.bank)+(t.card?' ••'+esc(t.card):''):'')+' · '+esc(dayLabel(t.ts).toLowerCase())+'. Өз шотыңнан аударған болсаң, ол табысқа қосылмайды.</p><div class="btns"><button class="btn" data-act="askOwn" data-id="'+esc(t.id)+'" type="button">Өз шотымнан</button><button class="btn ghost" data-act="askIn" data-id="'+esc(t.id)+'" type="button">Табыс</button></div></section>';
 }
+let WEBUPD=false;
 function updCard(){
-  const U=lsGet('aq.v1.upd',null);if(!UPD.n||!U||(U.dis||0)>=UPD.n)return '';
-  return '<section class="card" style="background:var(--accent-soft)"><h2>Жаңа нұсқа бар</h2><p class="note" style="margin:4px 0 10px">Жаңартсаңыз, жаңа мүмкіндіктер келеді (орнатылған №'+esc(String(U.mine||'?'))+', жаңасы №'+esc(String(UPD.n))+'). Деректеріңіз сақталады: жүктеп, үстінен орната салыңыз.</p><div class="btns"><a class="btn" data-act="updGo" href="'+esc(UPD.url)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Жаңарту</a><button class="btn ghost" data-act="updHide" type="button">Кейін</button></div></section>';
+  const U=lsGet('aq.v1.upd',null),nat=!!(UPD.n&&U&&(U.dis||0)<UPD.n);
+  if(!nat&&!WEBUPD)return '';
+  const st=UPD.st||'',pc=UPD.pct||0;
+  const ico='<span class="uic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>';
+  if(!nat)return '<section class="card updt" id="updTile">'+ico+'<div class="utx"><h2>Жаңа нұсқа дайын</h2><p>Қолданба жаңарды. Қайта жүктесеңіз, жаңалықтар бірден шығады, деректер сақталады.</p></div><div class="ubt"><button class="btn" data-act="updWeb" type="button">Жаңарту</button></div></section>';
+  const busy=st==='dl'||st==='ready';
+  const msg=st==='dl'?'Жүктеліп жатыр… '+pc+'%':st==='ready'?'Орнату терезесін растаңыз':st==='err'?'Жүктелмеді. Интернетті тексеріп, қайта көріңіз.':'Жаңа мүмкіндіктер келеді. Деректеріңіз сақталады, файл «Жүктелгендер» қалтасына түспейді.';
+  return '<section class="card updt" id="updTile">'+ico+'<div class="utx"><h2>Жаңа нұсқа №'+esc(String(UPD.n))+'</h2><p id="updMsg">'+msg+'</p>'+(busy?'<div class="ubar"><i id="updBar" style="width:'+pc+'%"></i></div>':'')+'</div><div class="ubt"><button class="btn" data-act="updGo" type="button"'+(st==='dl'?' disabled':'')+'>'+(st==='err'?'Қайта':'Жаңарту')+'</button>'+(busy?'':'<button class="btn ghost" data-act="updHide" type="button">Кейін</button>')+'</div></section>';
+}
+window.__upd=function(st,pct){
+  UPD.st=st;UPD.pct=pct;
+  const t=$('#updTile');
+  if(!t){if(S.tab==='home')render();return}
+  t.outerHTML=updCard();
+};
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){WEBUPD=true;if(S.tab==='home')render()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 }
 
 /* ---------- Жаңалықтар ---------- */
@@ -2545,7 +2568,8 @@ document.addEventListener('click',e=>{
     case 'weekAi':weekAi();break;
     case 'askOwn':{const t=S.txs.find(x=>x.id===b.dataset.id);if(t){const A=lsGet('aq.v1.ask',{});A[t.id]=1;lsSet('aq.v1.ask',A);saveTx(Object.assign({},t,{own:true})).then(()=>{render();toast('Өз аударым деп белгіленді, табысқа қосылмайды')})}break}
     case 'askIn':{const A=lsGet('aq.v1.ask',{});A[b.dataset.id]=1;lsSet('aq.v1.ask',A);render();break}
-    case 'updGo':{const U=lsGet('aq.v1.upd',{});U.dis=UPD.n;lsSet('aq.v1.upd',U);break}
+    case 'updGo':{const N=window.UnemNative;if(N&&typeof N.installUpdate==='function'){try{window.__upd('dl',0);N.installUpdate(UPD.url,UPD.n)}catch(e){window.__upd('err',0)}}else window.open(UPD.url,'_blank');break}
+    case 'updWeb':{try{navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.waiting)r.waiting.postMessage('skip')}).catch(()=>{})}catch(e){}location.reload();break}
     case 'updHide':{const U=lsGet('aq.v1.upd',{});U.dis=UPD.n;lsSet('aq.v1.upd',U);render();break}
     case 'newsR':S.newsR=b.dataset.v==='w'?'w':'kz';S.newsT='all';lsSet('aq.v1.nr',S.newsR);render();break
     case 'newsT':S.newsT=b.dataset.v;render();break
@@ -3075,7 +3099,7 @@ async function fbPoll(){
   try{const v=(await FB.db.ref('unem/'+FB.user.uid+'/ver').once('value')).val();if(v!==FB.ver)fbSync()}catch(e){}
 }
 setInterval(()=>{if(!document.hidden)fbPoll()},60000);
-setInterval(()=>{if(S.ready)syncNative()},4000);
+setInterval(()=>{const ae=document.activeElement;if(S.ready&&!(ae&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)))syncNative()},4000);
 let MAXH=window.innerHeight;
 function kbdCheck(){const vh=window.visualViewport?window.visualViewport.height:window.innerHeight;MAXH=Math.max(MAXH,window.innerHeight);const on=Math.min(vh,window.innerHeight)<MAXH*0.8;if(on===document.body.classList.contains('kbd'))return;document.body.classList.toggle('kbd',on);if(S.tab==='advice')requestAnimationFrame(()=>scr())}
 window.addEventListener('resize',kbdCheck);if(window.visualViewport)window.visualViewport.addEventListener('resize',kbdCheck);
