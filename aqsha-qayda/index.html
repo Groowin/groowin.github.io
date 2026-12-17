@@ -647,7 +647,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 92 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 93 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -684,7 +684,7 @@ const CAT_KEYS=Object.keys(CATS);
 const RULES=[
   ['subs',/netflix|spotify|youtube|apple\.com|itunes|icloud|google ?(one|play|storage)|chatgpt|openai|claude|anthropic|подписк|жазылым|okko|kinopoisk|кинопоиск|ivi\b/],
   ['telecom',/beeline|билайн|kcell|activ\b|tele2|altel|мобильн|байланыс|интернет|megaline|казахтелеком|kazakhtelecom/],
-  ['transport',/yandex ?go|яндекс ?go|яндекс ?такси|indrive|indriver|такси|taxi|бензин|азс|helios|sinooil|qazaq ?oil|парковк|автобус|onay|жол ақы|көлік|проезд|мойка|шиномонтаж|техосмотр|заправк/],
+  ['transport',/yandex[ .]?go|яндекс[ .]?go|яндекс ?такси|indrive|indriver|такси|taxi|бензин|азс|helios|sinooil|qazaq ?oil|парковк|автобус|onay|жол ақы|көлік|проезд|мойка|шиномонтаж|техосмотр|заправк/],
   ['food',/шашлык|шаурма|донер|самса|лагман|бешбармақ|плов|пицц|бургер|суши|кофе|кафе|ресторан|обед|ланч|түскі ас|тамақ|ас ішу|hlebzavod|hleb|xleb|bakery|пекарн|хлеб|(?<![а-яәіңғүұқөһё])нан(?![а-яәіңғүұқөһё])|продукт|market\b|маркет|supermarket|магазин продукт|magnum|small|galmart|arbuz|ромат|ресторан|кафе|кофе|coffee|cafe|starbucks|dodo|kfc|burger|бургер|pizza|пицц|шаурма|glovo|wolt|яндекс ?еда|yandex ?eda|(?<![а-яәіңғүұқөһё])еда|тамақ|нан|дүкен|продукт|базар|рынок|шай|чай|обед|ужин|завтрак|суши|лагман|бешбармақ|айран|сүт|молоко|хлеб|market|маркет|пекарн|булочн|столов|асхана/],
   ['shop',/zara|lcw|waikiki|bershka|stradivarius|sportmaster|спортмастер|wildberries|ozon|aliexpress|temu|mechta|мечта|sulpak|технодом|одежда|киім|обувь|аяқ киім|lamoda|shop|kaspi магазин|техника|телефон|наушник/],
   ['health',/drug ?stores?|\bfarm\b|фарм|аптека|дәріхана|pharm|europharma|sadykhan|клиника|больница|стоматолог|дәрі|врач|анализ|медцентр|emirmed|invivo|олимп|дәрігер/],
@@ -708,10 +708,10 @@ const BANKISH=/(покупка|оплата|списание|платеж|пла
 const INCOME_RE=/(пополнение\s*[:(]|пополнение (счета|карты|депозита|баланса kaspi)|перевод поступил|поступил|поступление|зачисление|получен|вам перевели|входящий перевод|принят перевод|сізге аударылды|жалақы|зарплата|түсім|келді|түсті|возврат|кэшбэк|кешбэк|cashback|перевод от|стипендия)/i;
 const LET='a-zа-яәіңғүұқөһё';
 function mkey(s){return String(s||'').toLowerCase().replace(new RegExp('[^'+LET+'0-9 ]','g'),'').replace(/\s+/g,' ').trim()}
-function toNum(int,dec){const n=parseFloat(String(int).replace(/[   ]/g,'')+(dec?'.'+dec:''));return isFinite(n)?n:0}
+function toNum(int,dec){const n=parseFloat(String(int).replace(/[   ]/g,'').replace(/[.,](?=\d{3}(?!\d))/g,'')+(dec?'.'+dec:''));return isFinite(n)?n:0}
 function findAmount(raw){
   let s=raw.replace(/(баланс|остаток|доступно|қалдық|қолжетімді|available)[\s\S]*$/i,' ').replace(/\*+\s*\d{3,4}/g,' ').replace(/\b\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?\b/g,' ');
-  const NUMP='(\\d{1,3}(?:[ \\u00A0\\u202F]\\d{3})+|\\d+)(?:[.,](\\d{1,2}))?';
+  const NUMP='(\\d{1,3}(?:[ \\u00A0\\u202F]\\d{3})+(?!\\d)|\\d{1,3}(?:,\\d{3})+(?![\\d,])|\\d{1,3}(?:\\.\\d{3})+(?![\\d.])|\\d+)(?:[.,](\\d{1,2}))?';
   let m=s.match(new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(мың|мын|тыс|к|k)(?![a-zа-яәіңғүұқөһ])','i'));
   if(m)return{value:toNum(m[1].replace(',','.'))*1000,text:m[0],rest:s};
   m=s.match(new RegExp(NUMP+'\\s*(?:₸|тг|тенге|kzt|тнг|т(?![a-zа-яәіңғүұқөһ]))','i'));
@@ -1145,7 +1145,7 @@ async function stSmart(rows){
   let n1=0;rows.forEach(r=>{if(r.type!=='out'||r.cat!=='other')return;const m=hist.get(mkey(r.merchant));if(!m)return;const c=Object.keys(m).sort((a,b)=>m[b]-m[a])[0];if(c){r.cat=c;n1++}});
   // 2) қалғанын ЖИ санаттайды
   let n2=0;const k=aiKey();const unk=[...new Set(rows.filter(r=>r.type==='out'&&r.cat==='other').map(r=>r.merchant))].slice(0,40);
-  if(k&&aiAvail()&&unk.length){
+  if(aiOn()&&unk.length){
     try{
       const cats=CAT_KEYS.filter(c=>c!=='income'&&c!=='transfer'&&c!=='other').map(c=>c+'='+CATS[c].n).join(', ');
       const j=await aiJson('Банк үзінді-көшірмесіндегі дүкен/қызмет атауларын санатқа бөл. Санаттар (кілт=атауы): '+cats+'. Нақты білмесең «other» қой. Жауапты тек JSON нысанында бер: {"атау":"кілт"}. Атаулар:\n'+unk.join('\n'),k);
@@ -2199,7 +2199,7 @@ function viewNews(){
   return h;
 }
 async function newsWhy(){
-  const R=S.newsR,k=aiKey();if(!k||NWS.why[R])return;
+  const R=S.newsR,k=aiKey();if(!aiOn()||NWS.why[R])return;
   const C=lsGet('aq.v1.news',{t:0,d:{}}),ks=NEWS_T.filter(x=>x.r===R),heads=[];
   ks.filter(x=>x.k!=='kk').forEach(x=>(C.d[x.k]||[]).slice(0,2).forEach(a=>heads.push('['+x.n+'] '+a.t)));heads.length=Math.min(heads.length,26);if(heads.length<3)return;
   NWS.why[R]=1;render();
@@ -2302,7 +2302,7 @@ function weekCard(force){
   return h+'</section>';
 }
 async function weekAi(){
-  const k=aiKey(),w=weekData(false);if(!k||!w||WK.busy)return;
+  const k=aiKey(),w=weekData(false);if(!aiOn()||!w||WK.busy)return;
   WK.busy=true;render();refreshInfo();
   try{
     const p='Төмендегі апта қорытындысына қарап, мұғалімге қазақша 3 қысқа, нақты сөйлеммен кеңес бер: не жақсы болды, қай жерде артық кетті, келесі аптаға бір нақты қадам. Цифр ойдан қоспа, тек берілгенді қолдан. Тізім, белгі жоқ. Әр сөйлемді толық аяқта.\n\n'+weekText(w).join('\n');
@@ -2802,6 +2802,8 @@ async function fbOut(){try{await FB.auth.signOut()}catch(e){}lsSet(LS_FB,{on:fal
 /* ---------- ЖИ: танылмаған хабарламаларды Groq оқиды ---------- */
 const LS_AIK='aq.v1.gk';
 function aiKey(){return lsk(LS_AIK)||lsk(LS_GEM)||lsk(LS_OR)}
+/* ЖИ кілтсіз де қолжетімді (Үнем сервері); тек күндік лимит біткенде фондық ЖИ тоқтайды */
+function aiOn(){return !S.dailyLimit}
 let QMODEL='',AIBUSY=false,AINEXT=0;const AIING=new Set(),aiQ=[],NF={};
 window.__nf=(id,code,text)=>{const f=NF[id];if(f){delete NF[id];f(code,text)}};
 /* Groq браузерден CORS-ты қабылдамайды: қосымшада сұрауды Android өзі жібереді */
@@ -2906,10 +2908,10 @@ function aiPrompt(line){
 async function aiRun(){
   if(AIBUSY)return;AIBUSY=true;const k=aiKey();const N=window.UnemNative;let ch=0,cnt=0;
   try{
-    while(aiQ.length&&k&&cnt++<8){
+    while(aiQ.length&&cnt++<8){
       const q=aiQ.shift();let res;
-      try{res=await aiJson(aiPrompt(q.line),k)}catch(e){AINEXT=Date.now()+90000;if(q.it)AIING.delete(q.it.id);aiQ.length=0;break}
-      const ack=()=>{if(q.it&&N){try{N.ack(JSON.stringify([q.it.id]))}catch(e){}}};
+      try{res=await aiJson(aiPrompt(q.line),k)}catch(e){AINEXT=Date.now()+90000;if(q.it)AIING.delete(q.it.id);aiQ.forEach(x=>{if(x.it)AIING.delete(x.it.id)});aiQ.length=0;break}
+      const ack=()=>{if(q.it&&N){try{N.ack(JSON.stringify([q.it.base||q.it.id]))}catch(e){}}AIING.delete(q.it&&q.it.id)};
       if(!res||res.skip||!(res.amount>0)){ack();continue}
       const cat=CATS[res.cat]?res.cat:(res.type==='in'?'income':'other');
       const mer=String(res.merchant||'').trim().slice(0,40);
@@ -2951,7 +2953,7 @@ function aiUi(){
 function pkgBank(p){p=p||'';return /kaspi/i.test(p)?'Kaspi':/ffin|freedom/i.test(p)?'Freedom':/halyk|homebank/i.test(p)?'Halyk':/bcc|centercredit/i.test(p)?'BCC':''}
 function pushRules(){const N=window.UnemNative;if(!N||!N.setRules||!S.settings)return;try{const j=JSON.stringify(S.settings.rules||{});if(j!==pushRules.l){pushRules.l=j;N.setRules(j)}}catch(e){}}
 async function catFromText(text){
-  let c=detectCat(text,S.settings.rules);if(c!=='other'||!aiKey())return c;
+  let c=detectCat(text,S.settings.rules);if(c!=='other'||!aiOn())return c;
   try{const r=await llmText('Қолданушы төлемге түсініктеме жазды. Мәтінге қарап санат кілтін таңда: food, transport, subs, telecom, shop, health, edu, home, fun, transfer, other. Тек кілтті қайтар.','Мәтін: '+text);
     const k=String(r||'').toLowerCase().match(/food|transport|subs|telecom|shop|health|edu|home|fun|transfer|other/);if(k)return k[0]}catch(e){}
   return 'other';
@@ -2991,14 +2993,14 @@ function syncNative(){
   pushRules();
   let list=[];try{list=JSON.parse(N.pending()||'[]')}catch(e){return}
   if(!list.length){applyCorr();return}
-  const seen=new Set(S.txs.map(t=>t.nid).filter(Boolean));const done=[];let n=0;
+  const seen=new Set(S.txs.map(t=>t.nid).filter(Boolean));const done=[],keep=new Set();let n=0;
   {const tst=list.filter(x=>/UNEM TEST/.test((x.title||'')+' '+(x.text||'')));if(tst.length){S.testOk=Date.now();try{N.ack(JSON.stringify(tst.map(x=>x.id)))}catch(e){}list=list.filter(x=>tst.indexOf(x)<0);try{drawDiag()}catch(e){}if(!list.length)return}}
   list=splitPush(list);
   list.forEach(it=>{
     {const bid=it.base||it.id;if(!done.includes(bid))done.push(bid)}if(seen.has(it.id)||(it.base&&seen.has(it.base)))return;
     const line=((it.title||'').replace(/^\s*(kaspi(\.kz)?\s*(gold|pay|red|bank)?|freedom\s*(bank)?|halyk|bcc(\.kz)?|jusan)\s*$/i,'')+' '+(it.text||'')).replace(/\s+/g,' ').replace(/карта\s*\d?\*+(\d{3,4})\s*:?/ig,'карта *$1 ').trim();
     const p=parseLine(line,S.settings.rules,it.ts);
-    if(!p){if(aiKey()&&!AIING.has(it.id)&&Date.now()>=AINEXT){done.pop();AIING.add(it.id);aiQ.push({kind:'new',it,line})}return}
+    if(!p){if(aiOn()){keep.add(it.base||it.id);if(!AIING.has(it.id)&&Date.now()>=AINEXT){AIING.add(it.id);aiQ.push({kind:'new',it,line})}}return}
     {const al=S.settings.alias&&S.settings.alias[mkey(p.merchant)];if(al)p.merchant=al}
     if(p.type==='in'&&p.merchant&&p.merchant.indexOf(':')>0)p.merchant=p.merchant.split(':')[0].trim();
     const isW=/walletnfcrel|google\.android\.apps\.wallet|com\.google\.android\.gms/i.test(it.pkg||'');
@@ -3012,9 +3014,9 @@ function syncNative(){
     const t={id:uid(),nid:it.id,ts:p.ts,amount:p.amount,type:p.type,cat:p.cat,merchant:p.merchant,src:'push'};
     if(isW){t.wallet=true;t.pay='nfc'}
     const tb=bankOfName(it.title)||pkgBank(it.pkg);if(tb||p.bank)t.bank=tb||p.bank;if(p.card)t.card=p.card;if(p.bal!=null)t.bal=p.bal;S.txs.push(t);n++;
-    if(p.cat==='other'&&p.type==='out'&&aiKey())aiQ.push({kind:'fix',txid:t.id,line,orig:p.merchant});
+    if(p.cat==='other'&&p.type==='out'&&aiOn())aiQ.push({kind:'fix',txid:t.id,line,orig:p.merchant});
   });
-  lsSet(LS_TX,S.txs);if(n)fbQueue();try{N.ack(JSON.stringify(done))}catch(e){}
+  lsSet(LS_TX,S.txs);if(n)fbQueue();try{N.ack(JSON.stringify(done.filter(x=>!keep.has(x))))}catch(e){}
   render();if(n)toast('Хабарламадан '+n+' жазба қосылды');
   applyCorr();if(aiQ.length)aiRun();
 }
