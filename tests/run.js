@@ -70,6 +70,9 @@ let fail=0;const ok=(n,c,x)=>{console.log((c?'✓ ':'✗ ')+n+(c?'':'  → '+JSO
   /* «Перевод … от Имя» — кіріс */
   const inc=await page.evaluate(()=>{const p=window.__unem.parseLine('Перевод 50 000 ₸ от Айгерим К. на карту *1234',{},Date.now());const q=window.__unem.parseLine('Перевод 10 000 ₸ Кирилл Ш.',{},Date.now());return[p.type,q.type]});
   ok('«перевод от Имя» кіріс, «перевод Имя» шығыс',inc.join()==='in,out',inc);
+  {const am=await page.evaluate(()=>['Покупка 1,234.00 KZT SMALL','Покупка 1.234 ₸ Magnum','Оплата 12 500,50 ₸ Kcell','Покупка 2,50 ₸ Test','Покупка 1 234 ₸ Magnum. Доступно 50 000 ₸'].map(l=>{const p=window.__unem.parseLine(l,{},Date.now());return p&&p.amount}));
+   ok('мыңдық бөлгіш (1,234.00 / 1.234) дұрыс оқылады',am.join()==='1234,1234,12500.5,2.5,1234',am);
+   const yc=await page.evaluate(()=>window.__unem.detectCat('Покупка 990 KZT в YANDEX.GO',{}));ok('YANDEX.GO → Көлік',yc==='transport',yc);}
 
   /* ЖИ сервері: кілтсіз істейді; күндік лимит түсінікті хабар береді */
   {const p3=await b.newPage();let mode='ok',seen={};
