@@ -79,7 +79,7 @@ let fail=0;const ok=(n,c,x)=>{console.log((c?'✓ ':'✗ ')+n+(c?'':'  → '+JSO
      U.stMatch(rows);S.txs=keep;return rows.map(x=>(x.dup?x.match+(x.fix?'*':''):'new')).join()});
    ok('үзінді-көшірме: қолмен жазылғаны (±күн, шамамен сома) мен push сәйкес, атауы сақталады',r==='m1*,p1,new,new',r);}
   {const r=await page.evaluate(()=>{const U=window.__unem,S=U.S,old=JSON.stringify(S.look);const out=[];for(const st of ['snow','black','milk']){S.look.style=st;S.look.autoDark=false;U.applyLook();out.push(st+':'+document.documentElement.getAttribute('data-theme')+':'+getComputedStyle(document.documentElement).getPropertyValue('--accent').trim())}S.look=JSON.parse(old);U.applyLook();return out.join(' ')});
-   ok('стильдер: Ақ/Қара/Сүтті тақырыбы мен акценті',/snow:light:#1f5fbf black:dark:#7fb0ff milk:light:#0b6477/.test(r),r);}
+   ok('стильдер: Ақ/Қара/Сүтті тақырыбы мен акценті',/snow:light:#2457ff black:dark:#6b95ff milk:light:#0b6477/.test(r),r);}
   {const r=await page.evaluate(()=>{const U=window.__unem,S=U.S,keep=S.txs,now=new Date(),y=now.getFullYear(),m=now.getMonth(),pm=m?m-1:11,py=m?y:y-1;
      S.txs=[{id:'a',ts:new Date(py,pm,3,12).getTime(),amount:4000,type:'out',cat:'food',merchant:'Magnum'},{id:'b',ts:new Date(py,pm,9,12).getTime(),amount:2500,type:'out',cat:'food',merchant:'Magnum'},{id:'c',ts:new Date(py,pm,9,12).getTime(),amount:900,type:'out',cat:'transport',merchant:'Onay'},{id:'d',ts:new Date(y,m,1,12).getTime(),amount:7000,type:'out',cat:'food',merchant:'Magnum'}];
      const mn=['қаңтарда','ақпанда','наурызда','сәуірде','мамырда','маусымда','шілдеде','тамызда','қыркүйекте','қазанда','қарашада','желтоқсанда'][pm];
