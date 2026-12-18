@@ -196,7 +196,7 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .sw{width:38px;height:38px;border-radius:50%;background:var(--swc);flex:none}
 .sw.auto{background:conic-gradient(var(--swc) 0 50%,var(--surface-2) 0)}
 .sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--swc)}
-.thms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .thm{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:10px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;text-align:left;min-height:44px;transition:border-color .15s}
 .thm[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .thm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -205,6 +205,15 @@ body.kb :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
 .thm[data-v="snow"] .thm-p{background:#f3f5f8}.thm[data-v="snow"] .thm-p i{background:#ffffff;box-shadow:0 0 0 1px #dfe4eb}.thm[data-v="snow"] .thm-p i:last-child{background:#1f5fbf;box-shadow:none}
 .thm[data-v="milk"] .thm-p{background:#f1ece1}.thm[data-v="milk"] .thm-p i{background:#fcfaf5;box-shadow:0 0 0 1px #ddd6c7}.thm[data-v="milk"] .thm-p i:last-child{background:#0b6477;box-shadow:none}
 .thm-n{font-weight:600;font-size:15px;padding:0 2px 2px}
+.thm[data-v="black"] .thm-p{background:#000}.thm[data-v="black"] .thm-p i{background:#1c1e24;box-shadow:0 0 0 1px #2a2c33}.thm[data-v="black"] .thm-p i:last-child{background:#7fb0ff;box-shadow:none}
+.accs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.acc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;border:1.5px solid transparent;background:none;color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer;min-height:44px}
+.acc i{width:30px;height:30px;border-radius:50%;background:var(--swc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 14%,transparent)}
+.acc[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.acc:focus-visible,.tog:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tog{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.tog:checked{background:var(--accent)}.tog:checked::after{transform:translateX(20px)}
 .list{display:flex;flex-direction:column}
 .row-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line);min-width:0}
 .row-btn:first-child{border-top:0}
@@ -632,15 +641,18 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <div class="addcard"><select class="field" id="cBank" aria-label="Банк"><option value="Kaspi">Kaspi</option><option value="Freedom">Freedom</option><option value="BCC">BCC</option><option value="Halyk">Halyk</option><option value="Other">Басқа</option></select><button class="btn" data-act="addCard" type="button">Қосу</button></div></div>
     <div class="card" id="pinCard"><h2>PIN-код</h2><p class="note" id="pinNote" style="margin:0 0 10px"></p><div class="addcard" style="margin-top:0"><input class="field" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 сан" aria-label="PIN" style="flex:1 1 110px"><button class="btn" data-act="pinSet" type="button">Орнату</button><button class="btn ghost" data-act="pinOff" type="button">Өшіру</button></div><div class="btns" style="margin-top:10px"><button class="btn ghost" id="bioBtn" data-act="bioToggle" type="button" hidden></button></div></div>
     <div class="card"><h2>Көрініс</h2>
-      <div class="thms" role="group" aria-label="Стиль"><button class="thm" data-act="style" data-v="snow" aria-pressed="false" type="button"><span class="thm-p" aria-hidden="true"><i></i><i></i><i></i></span><span class="thm-n">Ақ қар</span></button><button class="thm" data-act="style" data-v="milk" aria-pressed="false" type="button"><span class="thm-p" aria-hidden="true"><i></i><i></i><i></i></span><span class="thm-n">Сүтті</span></button></div>
-      <p class="note" style="margin:10px 0 0">Жарық не қараңғы түс телефон баптауына қарай өзі ауысады.</p>
+      <div class="thms" role="group" aria-label="Стиль"><button class="thm" data-act="style" data-v="snow" aria-pressed="false" type="button"><span class="thm-p" aria-hidden="true"><i></i><i></i><i></i></span><span class="thm-n">Ақ</span></button><button class="thm" data-act="style" data-v="black" aria-pressed="false" type="button"><span class="thm-p" aria-hidden="true"><i></i><i></i><i></i></span><span class="thm-n">Қара</span></button><button class="thm" data-act="style" data-v="milk" aria-pressed="false" type="button"><span class="thm-p" aria-hidden="true"><i></i><i></i><i></i></span><span class="thm-n">Сүтті</span></button></div>
+      <span class="lbl" style="margin-top:14px">Акцент түсі</span>
+      <div class="accs" id="accRow" role="group" aria-label="Акцент түсі"></div>
+      <label class="srow" style="margin-top:12px;cursor:pointer"><div class="grow"><div class="t1">Түнде Қара стиль</div><div class="t2">Телефон түнгі режимде болса, өзі ауысады</div></div><input type="checkbox" id="autoDark" class="tog" aria-label="Түнде Қара стиль"></label>
     </div>
+    <div class="card" id="cusCard" hidden><h2>Менің санаттарым</h2><div id="cusList"></div></div>
     <div class="card"><h2>Деректер</h2>
       <div class="btns"><button class="btn ghost" data-act="exportBk" type="button">Көшірме алу</button><button class="btn ghost" data-act="importBk" type="button">Қалпына келтіру</button></div>
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 95 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 96 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -854,7 +866,7 @@ async function removeTx(id){
   S.txs=S.txs.filter(x=>x.id!==id);lsSet(LS_TX,S.txs);fbTomb(id);render();return true;
 }
 async function saveSettings(){
-  if(S.mode==='cloud'){try{await S.coll.doc('settings').set({kind:'settings',budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal||null,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved||0,savePct:S.settings.savePct==null?10:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},notes:S.settings.notes||[],mem:S.settings.mem||[],custom:S.settings.custom||[]})}catch(e){toast('Баптау сақталмады')}}
+  if(S.mode==='cloud'){try{await S.coll.doc('settings').set({kind:'settings',budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal||null,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved||0,savePct:S.settings.savePct==null?10:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},notes:S.settings.notes||[],mem:S.settings.mem||[],custom:S.settings.custom||[],rulesClr:S.settings.rulesClr||0})}catch(e){toast('Баптау сақталмады')}}
   else{S.settings=Object.assign({},S.settings,{mt:Date.now()});lsSet(LS_SET,S.settings);fbQueue()}
   render();try{memUi()}catch(e){}
 }
@@ -1099,16 +1111,31 @@ function stParse(lines){
     const p=parseLine(det+' '+Math.round(best.v)+' ₸',S.settings.rules||{},ts)||{};
     rows.push({ts,amount:best.v,type,merchant:(p.merchant||det||'Үзінді-көшірме').slice(0,48),cat:type==='in'?'income':(p.cat||'other'),bank:p.bank||'',card:p.card||'',src:'stmt'});
   });
-  // қайталануды белгілеу: құрамында бірдей күн+сома+түр бар жазбалар
-  const have=new Map();S.txs.forEach(t=>{const k=startOfDay(t.ts)+'|'+Math.round(t.amount)+'|'+t.type;have.set(k,(have.get(k)||0)+1)});
-  rows.forEach(r=>{const k=startOfDay(r.ts)+'|'+Math.round(r.amount)+'|'+r.type,c=have.get(k)||0;if(c>0){r.dup=true;have.set(k,c-1)}});
+  stMatch(rows);
   return rows;
 }
+/* Үзінді-көшірмені бар жазбалармен салыстыру. Банк төлемді 1–3 күн кейін жазуы мүмкін,
+   қолмен жазылған сома шамамен болуы мүмкін («8 мың»). Сәйкес келсе, жаңа жазба қосылмайды:
+   қолданушының атауы мен санаты сақталады, сомасы банктікімен түзетіледі. */
+function stMatch(rows){
+  const used=new Set(),D=86400000;
+  const cand=S.txs.filter(t=>t.type==='in'||t.type==='out');
+  const pass=(fit)=>rows.forEach(r=>{if(r.dup)return;let best=null,bs=1e18;
+    cand.forEach(t=>{if(used.has(t.id)||t.type!==r.type)return;const dd=Math.abs(startOfDay(t.ts)-startOfDay(r.ts))/D,da=Math.abs(t.amount-r.amount);const sc=fit(t,dd,da);if(sc!=null&&sc<bs){bs=sc;best=t}});
+    if(best){used.add(best.id);r.dup=true;r.match=best.id;r.fix=Math.abs(best.amount-r.amount)>=1}});
+  // 1) дәл сома, сол күн → 2) дәл сома, ±3 күн → 3) қолмен жазылған шамамен сома (≤3%, ≤2000 ₸), ±2 күн
+  pass((t,dd,da)=>da<1&&dd===0?0:null);
+  pass((t,dd,da)=>da<1&&dd<=3?dd:null);
+  pass((t,dd,da)=>t.src!=='stmt'&&t.src!=='push'&&dd<=2&&da<=Math.min(2000,r0(t.amount)*0.03)?dd*10+da/1000:null);
+}
+const r0=v=>Math.max(1,Math.abs(v));
 function stDraw(){
   const R=ST.rows,nw=R.filter(r=>!r.dup),i=sumOf(nw.filter(r=>r.type==='in')),o=sumOf(nw.filter(r=>r.type==='out'));
-  $('#stStat').textContent=R.length?'Табылды: '+R.length+' жазба. Жаңасы: '+nw.length+' (кіріс +'+money(i)+', шығыс −'+money(o)+'), қайталанғаны: '+(R.length-nw.length)+', ол өткізіледі.'+(ST.sm&&(ST.sm.n1+ST.sm.n2)?' Тарихтағы әдет бойынша '+ST.sm.n1+', ЖИ '+ST.sm.n2+' жазбаны санаттады.':''):'';
+  const mt=R.filter(r=>r.dup),fx=mt.filter(r=>r.fix).length;
+  $('#stStat').textContent=R.length?'Табылды: '+R.length+' жазба. Жаңасы: '+nw.length+' (кіріс +'+money(i)+', шығыс −'+money(o)+'). Бұрын жазылғаны: '+mt.length+', олар қайта қосылмайды, сіздің атауыңыз бен санатыңыз сақталады'+(fx?'; '+fx+' жазбаның сомасы банк бойынша түзетіледі':'')+'.'+(ST.sm&&(ST.sm.n1+ST.sm.n2)?' Тарихтағы әдет бойынша '+ST.sm.n1+', ЖИ '+ST.sm.n2+' жазбаны санаттады.':''):'';
   $('#stList').innerHTML=nw.slice(0,6).map(r=>'<div class="rrow" style="gap:10px;justify-content:space-between"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(dayLabel(r.ts))+' · '+esc(r.merchant)+'</span><b class="num">'+(r.type==='in'?'+':'−')+money(r.amount)+'</b></div>').join('')+(nw.length>6?'<p class="note" style="margin:6px 0 0">…тағы '+(nw.length-6)+' жазба</p>':'');
-  $('#stGo').hidden=!nw.length;$('#stGo').textContent=nw.length+' жазбаны қосу';
+  {const L=$('#stList'),fxs=mt.filter(r=>r.fix).slice(0,4);if(fxs.length)L.innerHTML+='<p class="note" style="margin:10px 0 4px">Сомасы түзетіледі:</p>'+fxs.map(r=>{const t=S.txs.find(x=>x.id===r.match);return t?'<div class="rrow" style="gap:10px;justify-content:space-between"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(dayLabel(t.ts))+' · '+esc(t.merchant)+'</span><b class="num">'+money(t.amount)+' → '+money(r.amount)+'</b></div>':''}).join('')}
+  const go=nw.length+fx;$('#stGo').hidden=!go;$('#stGo').textContent=nw.length?nw.length+' жазбаны қосу'+(fx?' және '+fx+' сомасын түзету':''):fx+' сомасын түзету';
 }
 function openStmt(){ST.rows=[];$('#stStat').textContent='';$('#stList').innerHTML='';$('#stGo').hidden=true;$('#stFile').value='';$('#stDay').value=S.settings.stDay||'';openSheet('#sheetStmt')}
 /* Банк қосымшасынан «Бөлісу» арқылы келген үзінді-көшірме (Android): native файлды береді, біз оны ашып оқимыз */
@@ -1135,16 +1162,28 @@ async function stLoad(file){
   }catch(e){st.textContent='Файлды оқу мүмкін болмады'+(/script|fetch|Network/i.test(String(e&&e.message))?' (PDF оқитын құрал жүктелмеді, интернетті тексеріңіз)':'')+'.'}
 }
 async function stImport(){
-  const nw=ST.rows.filter(r=>!r.dup);if(!nw.length)return;$('#stGo').disabled=true;let n=0;
-  for(const p of nw){const t={id:uid(),ts:p.ts,amount:p.amount,type:p.type,cat:p.cat,merchant:p.merchant,src:'stmt'};if(p.bank)t.bank=p.bank;if(p.card)t.card=p.card;if(await saveTx(t))n++}
-  const T=new Date();lsSet('aq.v1.stlast',T.getFullYear()+'-'+T.getMonth());ST.rows=[];$('#stGo').disabled=false;closeSheets();toast(n+' жазба қосылды');
+  const nw=ST.rows.filter(r=>!r.dup),fx=ST.rows.filter(r=>r.dup&&r.fix);if(!nw.length&&!fx.length)return;$('#stGo').disabled=true;let n=0,f=0;
+  const U={ts:Date.now(),add:[],chg:[]};
+  for(const p of nw){const t={id:uid(),ts:p.ts,amount:p.amount,type:p.type,cat:p.cat,merchant:p.merchant,src:'stmt'};if(p.bank)t.bank=p.bank;if(p.card)t.card=p.card;if(await saveTx(t)){n++;U.add.push(t.id)}}
+  for(const p of fx){const t=S.txs.find(x=>x.id===p.match);if(!t)continue;U.chg.push({id:t.id,amount:t.amount});if(await saveTx(Object.assign({},t,{amount:p.amount,stm:1})))f++}
+  lsSet(LS_STU,U);
+  const T=new Date();lsSet('aq.v1.stlast',T.getFullYear()+'-'+T.getMonth());ST.rows=[];$('#stGo').disabled=false;closeSheets();render();
+  toast((n?n+' жазба қосылды':'')+(n&&f?', ':'')+(f?f+' сома түзетілді':'')+'. Қате болса: Тарих → «Кері қайтару»');
+}
+const LS_STU='aq.v1.stundo';
+function stUndoInfo(){const U=lsGet(LS_STU,null);if(!U||!U.ts||Date.now()-U.ts>14*86400000)return null;const a=(U.add||[]).filter(id=>S.txs.some(t=>t.id===id)).length,c=(U.chg||[]).filter(x=>S.txs.some(t=>t.id===x.id)).length;return a+c?{U,a,c}:null}
+async function stUndo(){
+  const I=stUndoInfo();if(!I)return;
+  for(const id of I.U.add||[]){if(S.txs.some(t=>t.id===id))await removeTx(id)}
+  for(const x of I.U.chg||[]){const t=S.txs.find(y=>y.id===x.id);if(t){const o=Object.assign({},t,{amount:x.amount});delete o.stm;await saveTx(o)}}
+  localStorage.removeItem(LS_STU);render();toast('Соңғы үзінді-көшірме кері қайтарылды');
 }
 function stRemind(){
   const d=+S.settings.stDay||0;if(!d)return '';const T=new Date(),ym=T.getFullYear()+'-'+T.getMonth();
   if(T.getDate()<d||lsGet('aq.v1.stlast','')===ym||lsGet('aq.v1.stlater','')===T.toDateString())return '';
   return '<section class="card" style="background:var(--accent-soft)"><h2>Үзінді-көшірмені жүктеу уақыты</h2><p class="note" style="margin:4px 0 10px">Банктен осы айдың үзінді-көшірмесін алып жүктесең, барлық шығын мен кіріс дәл болады.</p><div class="btns"><button class="btn" data-act="stmt" type="button">Жүктеу</button><button class="btn ghost" data-act="stLater" type="button">Кейін</button></div></section>';
 }
-function stBtn(){return '<button class="qimp" data-act="stmt" type="button"><span class="qi">'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+'</span><span class="qx"><b>Банк үзіндісін жүктеу</b><em>PDF не CSV · ЖИ санаттайды, қайталанғанын өткізеді</em></span></button>'}
+function stBtn(){const I=stUndoInfo();return (I?'<div class="srow card" style="padding:12px 14px;margin-bottom:10px"><div class="grow"><div class="t1">Соңғы үзінді-көшірме</div><div class="t2">'+(I.a?I.a+' жазба қосылды':'')+(I.a&&I.c?', ':'')+(I.c?I.c+' сома түзетілді':'')+' · '+esc(dayLabel(I.U.ts))+'</div></div><button class="btn ghost sm" data-act="stUndo" type="button">Кері қайтару</button></div>':'')+'<button class="qimp" data-act="stmt" type="button"><span class="qi">'+ic('M12 3v12M7 10l5 5 5-5M5 19h14')+'</span><span class="qx"><b>Банк үзіндісін жүктеу</b><em>PDF не CSV · ЖИ санаттайды, қайталанғанын өткізеді</em></span></button>'}
 async function stSmart(rows){
   // 1) тарихтағы әдетпен: сол орын бұрын қай санатқа жазылған
   const hist=new Map();S.txs.forEach(t=>{if(t.type!=='out'||!t.cat||t.cat==='other'||t.cat==='transfer')return;const k=mkey(t.merchant);if(!k)return;const m=hist.get(k)||{};m[t.cat]=(m[t.cat]||0)+1;hist.set(k,m)});
@@ -1154,7 +1193,7 @@ async function stSmart(rows){
   if(aiOn()&&unk.length){
     try{
       const cats=CAT_KEYS.filter(c=>c!=='income'&&c!=='transfer'&&c!=='other').map(c=>c+'='+CATS[c].n).join(', ');
-      const j=await aiJson('Банк үзінді-көшірмесіндегі дүкен/қызмет атауларын санатқа бөл. Санаттар (кілт=атауы): '+cats+'. Нақты білмесең «other» қой. Жауапты тек JSON нысанында бер: {"атау":"кілт"}. Атаулар:\n'+unk.join('\n'),k);
+      const j=await aiJson('Банк үзінді-көшірмесіндегі дүкен/қызмет атауларын санатқа бөл. Санаттар (кілт=атауы): '+cats+'. Нақты білмесең «other» қой.'+userCatHints()+' Жауапты тек JSON нысанында бер: {"атау":"кілт"}. Атаулар:\n'+unk.join('\n'),k);
       rows.forEach(r=>{if(r.type!=='out'||r.cat!=='other')return;const c=j&&j[r.merchant];if(c&&c!=='other'&&CATS[c]){r.cat=c;n2++}});
     }catch(e){}
   }
@@ -1375,8 +1414,14 @@ function openPlan(){
   {const g=S.settings.goal||{};$('#gName').value=g.name||'';$('#gAmt').value=g.amount||'';$('#gDate').value=g.date||'';$('#sPct').value=S.settings.savePct==null?10:S.settings.savePct;$('#savedNote').textContent=(S.settings.saved>0?'Жиналды: '+money(S.settings.saved):'Әзірге жинаққа бөлінген жоқ');drawLimits();drawLoans()}
   drawMethod();drawWish();$('#hrRate').value=S.settings.hourly||'';openSheet('#sheetPlan');
 }
+async function delCat(k){const c=CATS[k];if(!c||!c.custom)return;const n=S.txs.filter(t=>t.cat===k).length;if(!confirm('«'+c.n+'» санаты өшеді.'+(n?' Оның '+n+' жазбасы «Басқа» санатына ауысады.':'')+' Жалғастырайық па?'))return;
+      for(const t of S.txs.filter(t=>t.cat===k))await saveTx(Object.assign({},t,{cat:'other'}));
+      const R=Object.assign({},S.settings.rules);Object.keys(R).forEach(x=>{if(R[x]===k)delete R[x]});const L=Object.assign({},S.settings.catLimits);delete L[k];
+      S.settings=Object.assign({},S.settings,{custom:(S.settings.custom||[]).filter(x=>x.k!==k),rules:R,catLimits:L});delete CATS[k];const ix=CAT_KEYS.indexOf(k);if(ix>=0)CAT_KEYS.splice(ix,1);
+      await saveSettings();openSettings();toast('Санат өшірілді');}
+function cusUi(){const L=(S.settings.custom||[]).filter(c=>CATS[c.k]),box=$('#cusCard');if(!box)return;box.hidden=!L.length;$('#cusList').innerHTML=L.map(c=>{const n=S.txs.filter(t=>t.cat===c.k).length;return '<div class="srow" style="padding:6px 0"><div class="grow"><div class="t1">'+esc(c.n)+'</div><div class="t2">'+n+' жазба</div></div><button class="btn ghost sm" data-act="delCat" data-k="'+esc(c.k)+'" type="button">Өшіру</button></div>'}).join('')}
 function openSettings(){
-  applyLook();
+  applyLook();cusUi();
   pinUi();drawCards();nativeUi();fbUi();if(fbEnabled()&&!FB.app)fbLoad();openSheet('#sheetSet');
 }
 
@@ -1680,9 +1725,43 @@ function entityHints(q){
   if(!h.length&&toks.length<=2&&q.trim().length<14&&!YES_RE.test(q.trim())&&!NO_RE.test(q.trim())&&!/^(сәлем|салем|привет|рахмет|сау бол|қалайсың)/i.test(q.trim()))h.push('сұрақ тым қысқа және нақты емес: түсінбесең, болжап жауап берместен 2–3 нұсқа ұсынып, бір қысқа нақтылау сұрағын қой');
   return h.length?'\n\n[Жүйенің құпия анықтамасы, қолданушыға көрсетпе: '+h.join('; ')+']':'';
 }
+/* Сұраққа қарай нақты деректі код өзі іріктеп, өзі есептейді: кезең (ай, күн, апта) және орын/санат.
+   ЖИ тек осы дайын сандарды айтады, numCheck те осы мәтінмен тексереді. */
+const RU_MON=['январ','феврал','март','апрел','ма[йя]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+function qaWindow(q){
+  const l=String(q).toLowerCase(),T=new Date(),y=T.getFullYear(),m=T.getMonth(),d0=startOfDay(Date.now());
+  const mon=(mm)=>{const yy=mm>m?y-1:y;return{a:new Date(yy,mm,1).getTime(),b:new Date(yy,mm+1,1).getTime(),n:MONTHS[mm]+' '+yy}};
+  for(let i=0;i<12;i++){if(new RegExp(MONTHS_GEN[i].slice(0,5)).test(l)||new RegExp(RU_MON[i]).test(l))return mon(i)}
+  if(/бүгін|сегодня/.test(l))return{a:d0,b:d0+DAY,n:'бүгін'};
+  if(/алдыңғы күні|бұрнағы күні|позавчера/.test(l))return{a:d0-2*DAY,b:d0-DAY,n:'алдыңғы күні'};
+  if(/кеше|вчера/.test(l))return{a:d0-DAY,b:d0,n:'кеше'};
+  const wd=(T.getDay()+6)%7,ws=d0-wd*DAY;
+  if(/өткен апта|прошл\S* недел/.test(l))return{a:ws-7*DAY,b:ws,n:'өткен апта'};
+  if(/осы апта|бұл апта|эт\S* недел|апта ішінде/.test(l))return{a:ws,b:d0+DAY,n:'осы апта'};
+  if(/өткен ай|прошл\S* месяц/.test(l))return mon(m?m-1:11);
+  if(/осы ай|бұл ай|этот месяц|в этом месяце/.test(l))return mon(m);
+  const dm=l.match(/\b(\d{1,2})[.\/](\d{1,2})\b/);if(dm&&+dm[2]>=1&&+dm[2]<=12){const mm=+dm[2]-1,yy=mm>m?y-1:y,a=new Date(yy,mm,+dm[1]).getTime();return{a,b:a+DAY,n:dateVal(a)}}
+  const dd=l.match(/\b(\d{1,2})\s*-?\s*(?:і|і|ы|ші|шы|сі|сы|число|числа)?\s*(?:күні|числ)/);if(dd&&+dd[1]>=1&&+dd[1]<=31){const dn=+dd[1],a=new Date(y,dn>T.getDate()?m-1:m,dn).getTime();return{a,b:a+DAY,n:dateVal(a)}}
+  return null;
+}
+function qaFocus(q){
+  const W=qaWindow(q),toks=mkey(q).split(' ').filter(w=>w.length>=3&&!STOPW.has(w));
+  const cats=new Set();CAT_KEYS.forEach(c=>{const nm=mkey(CATS[c].n).split(' ');if(toks.some(w=>nm.some(x=>x.length>=3&&stem(x)===stem(w))))cats.add(c)});
+  const mers=new Set();S.txs.forEach(t=>{const k=mkey(t.merchant);if(k&&toks.some(w=>w.length>=3&&k.split(' ').some(x=>x.length>=3&&stem(x)===stem(w))))mers.add(k)});
+  if(!W&&!cats.size&&!mers.size)return '';
+  let L=S.txs.filter(t=>!OWN.has(t.id));if(W)L=L.filter(t=>t.ts>=W.a&&t.ts<W.b);
+  if(cats.size||mers.size)L=L.filter(t=>cats.has(t.cat)||mers.has(mkey(t.merchant)));
+  const what=[W?W.n:'барлық уақыт'].concat(cats.size?['санат: '+[...cats].map(c=>CATS[c].n).join(', ')]:[]).concat(mers.size?['орын: '+[...mers].slice(0,5).join(', ')]:[]).join('; ');
+  const o=L.filter(t=>t.type==='out'),i=L.filter(t=>t.type==='in');
+  let s='\nСҰРАҚҚА ДӘЛ ДЕРЕК (код есептеді, осы сандарды қолдан, өзгертпе) — '+what+': шығыс '+Math.round(sumOf(o))+' ₸ ('+o.length+' жазба), кіріс '+Math.round(sumOf(i))+' ₸ ('+i.length+' жазба).\n';
+  if(!L.length)return s+'Бұл сүзгіге сай жазба жоқ: солай деп айт, ойдан сан шығарма.\n';
+  const bc=groupBy(o,t=>t.cat);if(bc.size>1)s+='Санаттар бойынша: '+Array.from(bc.entries()).sort((a,b)=>b[1].sum-a[1].sum).map(([c,v])=>CATS[c].n+' '+Math.round(v.sum)+' ₸').join('; ')+'.\n';
+  s+='Жазбалар (күні | орын | сома | санат | түрі | id):\n'+L.slice().sort((a,b)=>a.ts-b.ts).slice(-80).map(t=>dateVal(t.ts)+' | '+t.merchant+' | '+Math.round(t.amount)+' | '+(CATS[t.cat]||CATS.other).n+' | '+(t.type==='in'?'кіріс':'шығыс')+' | '+t.id).join('\n')+'\n';
+  return s;
+}
 async function chatReply(q,auto){
   if(RATEQ.test(q))await getRates();
-  const ctx=qaContext(),web=!auto&&WEBQ.test(q)&&!RATEQ.test(q);
+  const ctx=qaContext()+(auto?'':qaFocus(q)),web=!auto&&WEBQ.test(q)&&!RATEQ.test(q);
   const hist=auto?S.chat.msgs.slice(-6):S.chat.msgs.slice(-9,-1);
   const sys=CHAT_SYS+'\n\nСанаттар (кілт=атау): '+CAT_KEYS.filter(c=>c!=='income').map(c=>c+'='+CATS[c].n).join(', ')+'.'+(web?' Бұл сұрақта интернеттен іздеп, көзін қысқаша ата.':'')+'\n\nДеректер:\n'+ctx;
   S.lastModel='';
@@ -2390,39 +2469,38 @@ function homeExtra(){
 const LS_LOOK='aq.v1.look';
 const VIEWER_THEME=document.documentElement.getAttribute('data-theme');
 S.look=Object.assign({mode:'light',accent:'auto',style:'milk',home:'list'},lsGet(LS_LOOK,{}));
-if(S.look.v!==4){S.look.style=S.look.style==='snow'?'snow':'milk';S.look.v=4}
-/* Тек екі стиль; жарық/қараңғы әрқашан телефон баптауына қарай */
-S.look.mode='auto';S.look.accent='auto';
+if(S.look.v!==5){S.look.style=S.look.style==='snow'?'snow':'milk';S.look.autoDark=true;S.look.acc={};S.look.v=5}
+if(!S.look.acc)S.look.acc={};
+/* Үш стиль: Ақ, Қара, Сүтті. Әрқайсысының өзіне сай акценттері бар. Қаласа, телефон түнгі режимде Қара стильге өзі ауысады */
 const STYLES={
-  snow:{
-    l:{'--bg':'#f3f5f8','--surface':'#ffffff','--surface-2':'#e9edf2','--fg':'#121722','--muted':'#5c6676','--line':'#dfe4eb','--accent':'#1f5fbf','--accent-soft':'#e3ecfa','--accent-fg':'#ffffff','--deep':'#1f5fbf','--deep2':'#0f2f66'},
-    k:{'--bg':'#0d1117','--surface':'#161b23','--surface-2':'#1e2530','--fg':'#e9eef5','--muted':'#98a3b3','--line':'#262e3a','--accent':'#7fb0ff','--accent-soft':'#182640','--accent-fg':'#08142a','--deep':'#1f4f9e','--deep2':'#0b1f40'}
-  },
-  milk:{
-    l:{'--bg':'#f1ece1','--surface':'#fcfaf5','--surface-2':'#e7e1d4','--fg':'#1c211f','--muted':'#5b605b','--line':'#ddd6c7','--accent':'#0b6477','--accent-soft':'#d9eef2','--accent-fg':'#ffffff','--deep':'#0e7490','--deep2':'#0a3f4d'},
-    k:{'--bg':'#0f1516','--surface':'#172021','--surface-2':'#1f2b2c','--fg':'#e8f0ef','--muted':'#9bacaa','--line':'#283636','--accent':'#6cc4d6','--accent-soft':'#17323a','--accent-fg':'#04181d','--deep':'#0b6477','--deep2':'#06303a'}
-  }
+  snow:{n:'Ақ',dark:0,v:{'--bg':'#f5f6f8','--surface':'#ffffff','--surface-2':'#eceef2','--fg':'#111318','--muted':'#5d6573','--line':'#e2e5ea'},
+    acc:{blue:['Көк','#1f5fbf','#e3ecfa','#ffffff','#1f5fbf','#0f2f66'],green:['Жасыл','#0f7a55','#dcf2e8','#ffffff','#0f7a55','#073d2a'],violet:['Күлгін','#5b3fd0','#ebe6fb','#ffffff','#5b3fd0','#2a1a6e'],graphite:['Графит','#2b313c','#e8eaee','#ffffff','#3a4250','#14171d']}},
+  black:{n:'Қара',dark:1,v:{'--bg':'#000000','--surface':'#111216','--surface-2':'#1c1e24','--fg':'#f2f3f5','--muted':'#9a9fab','--line':'#24262d'},
+    acc:{sky:['Көгілдір','#7fb0ff','#16233a','#06101f','#1f4f9e','#0b1f40'],mint:['Жалбыз','#5fd3a6','#0f2a22','#03140d','#0f6b4c','#06291d'],lilac:['Күлгін','#b39cff','#221c3a','#0e0724','#4b34b0','#1c1247'],white:['Ақ','#f2f3f5','#26282f','#0b0c0f','#3a3d46','#15161a']}},
+  milk:{n:'Сүтті',dark:0,v:{'--bg':'#f1ece1','--surface':'#fcfaf5','--surface-2':'#e7e1d4','--fg':'#1c211f','--muted':'#5b605b','--line':'#ddd6c7'},
+    acc:{sea:['Теңіз','#0b6477','#d9eef2','#ffffff','#0e7490','#0a3f4d'],forest:['Орман','#2f6b3f','#dcebd8','#ffffff','#2f7a46','#173f26'],coffee:['Кофе','#8a5528','#f3e4d3','#ffffff','#94602f','#4a2c12'],cherry:['Шие','#9c2f45','#f6dde2','#ffffff','#a8344c','#4d1220']}}
 };
 if(!STYLES[S.look.style])S.look.style='milk';
+function lookStyle(){return S.look.autoDark&&S.look.style!=='black'&&viewerDark()?'black':S.look.style}
+function lookAcc(st){const A=STYLES[st].acc,k=S.look.acc[st];return A[k]?k:Object.keys(A)[0]}
 const LOOK_VARS=['--bg','--surface','--surface-2','--fg','--muted','--line','--accent','--accent-soft','--accent-fg','--deep','--deep2','--cardimg','--font-ui','--font-num'];
 function viewerDark(){return VIEWER_THEME==='dark'||(VIEWER_THEME!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)}
 function applyLook(){
-  const root=document.documentElement,mode=S.look.mode,st=S.look.style;
-  if(mode==='light'||mode==='dark')root.setAttribute('data-theme',mode);
-  else if(VIEWER_THEME)root.setAttribute('data-theme',VIEWER_THEME);
-  else root.removeAttribute('data-theme');
-  const dark=mode==='dark'||(mode==='auto'&&viewerDark());
+  const root=document.documentElement,st=lookStyle(),S0=STYLES[st],a=S0.acc[lookAcc(st)];
+  root.setAttribute('data-theme',S0.dark?'dark':'light');
   root.setAttribute('data-style',st);root.setAttribute('data-home','list');
   LOOK_VARS.forEach(v=>root.style.removeProperty(v));
-  const set=STYLES[st][dark?'k':'l'];
+  const set=Object.assign({},S0.v,{'--accent':a[1],'--accent-soft':a[2],'--accent-fg':a[3],'--deep':a[4],'--deep2':a[5]});
   Object.keys(set).forEach(k=>root.style.setProperty(k,set[k]));
   const tc=document.querySelector('meta[name="theme-color"]');
   if(tc){const bg=getComputedStyle(root).getPropertyValue('--bg').trim();if(bg){tc.setAttribute('content',bg);
     try{const N=window.UnemNative;if(N&&N.setBars){const h=bg.replace('#','');const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);N.setBars(bg,(0.299*r+0.587*g+0.114*b)>150)}}catch(e){}}}
-  $$('#sheetSet [data-act="style"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st)));
+  $$('#sheetSet [data-act="style"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.look.style)));
+  const ar=$('#accRow');if(ar){const cs=S.look.style,A=STYLES[cs].acc,cur=lookAcc(cs);ar.innerHTML=Object.keys(A).map(k=>'<button class="acc" data-act="lookAcc" data-v="'+k+'" style="--swc:'+A[k][1]+'" aria-pressed="'+(k===cur)+'" type="button"><i></i><span>'+A[k][0]+'</span></button>').join('')}
+  const ad=$('#autoDark');if(ad){ad.checked=!!S.look.autoDark;ad.closest('.srow').hidden=S.look.style==='black'}
 }
-if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.look.mode==='auto')applyLook()})}catch(e){}}
-document.addEventListener('change',e=>{const f=e.target;if(f&&f.id==='stFile'&&f.files&&f.files[0])stLoad(f.files[0])});
+if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.look.autoDark)applyLook()})}catch(e){}}
+document.addEventListener('change',e=>{const f=e.target;if(f&&f.id==='autoDark'){S.look.autoDark=f.checked;lsSet(LS_LOOK,S.look);applyLook();return}if(f&&f.id==='stFile'&&f.files&&f.files[0])stLoad(f.files[0])});
 document.addEventListener('click',e=>{
   const sv=e.target.closest&&e.target.closest('svg.lc[data-c]');if(!sv)return;
   const c=sv.dataset.c.split(',').map(Number),p=sv.dataset.p?sv.dataset.p.split(',').map(Number):[],dim=+sv.dataset.dim,r=sv.getBoundingClientRect();
@@ -2487,6 +2565,7 @@ document.addEventListener('click',e=>{
     case 'delEdit':{const id=S.edit&&S.edit.id;if(id){removeTx(id).then(ok=>{if(ok){closeSheets();toast('Жазба өшірілді')}})}break}
     case 'capEdit':{const D=capitalData();$('#capAmt').value=Math.round(D.total)||'';drawCapList();openSheet('#sheetCap');break}
     case 'stmt':openStmt();break;
+    case 'stUndo':stUndo();break;
     case 'stImport':stImport();break
     case 'stLater':lsSet('aq.v1.stlater',new Date().toDateString());render();break
     case 'stDay':{const v=parseInt($('#stDay').value,10)||0;S.settings=Object.assign({},S.settings,{stDay:Math.max(0,Math.min(28,v))});saveSettings().then(()=>{render();toast(v>0?'Ай сайын '+v+'-күні еске салады':'Еске салу өшірілді')});break}
@@ -2549,7 +2628,8 @@ document.addEventListener('click',e=>{
       const cur=sumOf(outIn(T.getFullYear(),T.getMonth()).filter(t=>!notSpend(t))),src=arr.length?arr:(()=>{const b2=groupBy(outIn(T.getFullYear(),T.getMonth()).filter(t=>!notSpend(t)&&CATS[t.cat]),t=>t.cat),r=[];b2.forEach((v,k)=>r.push([k,v.sum]));return r})();
       if(!src.length){toast('Алдымен шығындарды жазыңыз');break}
       const L=Object.assign({},S.settings.catLimits||{});src.sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([k,v])=>{L[k]=Math.max(1000,Math.ceil(v*0.95/1000)*1000)});S.settings=Object.assign({},S.settings,{catLimits:L,method:'envelope'});saveSettings();render();toast('Конверттер толтырылды');break}
-    case 'clearRules':S.settings=Object.assign({},S.settings,{rules:{}});saveSettings().then(()=>{openSettings();toast('Тазаланды')});break;
+    case 'clearRules':if(!confirm('Үнем үйренген барлық «орын → санат» ережесі өшеді. Жазбалардың санаты өзгермейді. Жалғастырайық па?'))break;S.settings=Object.assign({},S.settings,{rules:{},alias:{},rulesClr:Date.now()});saveSettings().then(()=>{pushRules();openSettings();toast('Санат жады тазаланды')});break;
+    case 'delCat':delCat(b.dataset.k);break;
     case 'ask':runAsk();break;
     case 'notifSet':try{window.UnemNative.openSettings()}catch(e){}break;
     case 'wrapped':wrapOpen(S.y,S.m);break;
@@ -2569,6 +2649,7 @@ document.addEventListener('click',e=>{
     case 'homeLayout':S.look.home=b.dataset.v==='tiles'?'tiles':'list';lsSet(LS_LOOK,S.look);applyLook();break;
     case 'mkPeriod':S.mkp=b.dataset.v==='30'?30:7;lsSet('aq.v1.mkp',S.mkp);render();break;
     case 'style':S.look.style=b.dataset.v;lsSet(LS_LOOK,S.look);applyLook();break;
+    case 'lookAcc':S.look.acc[S.look.style]=b.dataset.v;lsSet(LS_LOOK,S.look);applyLook();break;
   }
 });
 document.addEventListener('input',e=>{
@@ -2631,7 +2712,7 @@ function subscribeCloud(){
   S.coll.onSnapshot(snap=>{
     const txs=[];let st=null;
     snap.docs.forEach(d=>{const x=d.data();if(!x)return;if(d.id==='settings')st=x;else if(x.kind==='tx')txs.push(Object.assign({},x,{id:d.id}))});
-    S.txs=txs;if(st)S.settings={budget:Number(st.budget)||0,rules:st.rules||{},cards:st.cards||[],goal:st.goal||undefined,loans:st.loans||[],method:st.method||'',wish:st.wish||[],wishSaved:st.wishSaved||0,hourly:st.hourly||0,selfMonth:st.selfMonth||'',own:st.own||{},cap:st.cap||undefined,saved:st.saved||0,savePct:st.savePct,sugDone:st.sugDone||[],catLimits:st.catLimits||{},notes:st.notes||[],mem:st.mem||[],custom:st.custom||[]};
+    S.txs=txs;if(st)S.settings={budget:Number(st.budget)||0,rules:st.rules||{},cards:st.cards||[],goal:st.goal||undefined,loans:st.loans||[],method:st.method||'',wish:st.wish||[],wishSaved:st.wishSaved||0,hourly:st.hourly||0,selfMonth:st.selfMonth||'',own:st.own||{},cap:st.cap||undefined,saved:st.saved||0,savePct:st.savePct,sugDone:st.sugDone||[],catLimits:st.catLimits||{},notes:st.notes||[],mem:st.mem||[],custom:st.custom||[],rulesClr:st.rulesClr||0};
     S.ready=true;first=false;render();
   },err=>{if(first||!S.ready){startLocal()}else{toast('Байланыс үзілді. Жазбалар жаңармай тұр.')}});
 }
@@ -2727,11 +2808,11 @@ async function fbSync(manual){
     if(cs){
       const cards=(ls.cards||[]).slice();(cs.cards||[]).forEach(c=>{if(c&&!cards.some(x=>x.id===c.id))cards.push(c)});
       const lNew=(ls.mt||0)>=(cs.mt||0);
-      const win=lNew?ls:cs,merged={budget:win.budget||0,rules:Object.assign({},cs.rules||{},ls.rules||{}),cards,goal:win.goal,loans:win.loans||[],method:win.method||'',wish:win.wish||[],wishSaved:win.wishSaved||0,hourly:win.hourly||0,selfMonth:win.selfMonth||'',own:win.own||{},cap:win.cap||undefined,saved:win.saved,savePct:win.savePct,sugDone:win.sugDone||[],catLimits:win.catLimits||{},notes:win.notes||[],mem:win.mem||[],custom:win.custom||[],mt:Math.max(ls.mt||0,cs.mt||0)};
-      const before=JSON.stringify({budget:ls.budget||0,rules:ls.rules||{},cards:ls.cards||[],goal:ls.goal,loans:ls.loans||[],method:ls.method||'',wish:ls.wish||[],wishSaved:ls.wishSaved||0,hourly:ls.hourly||0,selfMonth:ls.selfMonth||'',own:ls.own||{},cap:ls.cap||null,saved:ls.saved,savePct:ls.savePct,sugDone:ls.sugDone||[],catLimits:ls.catLimits||{},notes:ls.notes||[],mem:ls.mem||[],custom:ls.custom||[],mt:ls.mt||0});
+      const win=lNew?ls:cs,merged={budget:win.budget||0,rules:Object.assign({},(ls.rulesClr||0)>=(cs.mt||0)?{}:cs.rules||{},(cs.rulesClr||0)>=(ls.mt||0)?{}:ls.rules||{}),cards,goal:win.goal,loans:win.loans||[],method:win.method||'',wish:win.wish||[],wishSaved:win.wishSaved||0,hourly:win.hourly||0,selfMonth:win.selfMonth||'',own:win.own||{},cap:win.cap||undefined,saved:win.saved,savePct:win.savePct,sugDone:win.sugDone||[],catLimits:win.catLimits||{},notes:win.notes||[],mem:win.mem||[],custom:win.custom||[],rulesClr:Math.max(ls.rulesClr||0,cs.rulesClr||0),mt:Math.max(ls.mt||0,cs.mt||0)};
+      const before=JSON.stringify({budget:ls.budget||0,rules:ls.rules||{},cards:ls.cards||[],goal:ls.goal,loans:ls.loans||[],method:ls.method||'',wish:ls.wish||[],wishSaved:ls.wishSaved||0,hourly:ls.hourly||0,selfMonth:ls.selfMonth||'',own:ls.own||{},cap:ls.cap||null,saved:ls.saved,savePct:ls.savePct,sugDone:ls.sugDone||[],catLimits:ls.catLimits||{},notes:ls.notes||[],mem:ls.mem||[],custom:ls.custom||[],rulesClr:ls.rulesClr||0,mt:ls.mt||0});
       if(JSON.stringify(merged)!==before){S.settings=Object.assign({},ls,merged);changed=true}
     }
-    const sStr=JSON.stringify({budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved,savePct:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},notes:S.settings.notes||[],mem:S.settings.mem||[],custom:S.settings.custom||[],mt:S.settings.mt||0});
+    const sStr=JSON.stringify({budget:S.settings.budget||0,rules:S.settings.rules||{},cards:S.settings.cards||[],goal:S.settings.goal,loans:S.settings.loans||[],method:S.settings.method||'',wish:S.settings.wish||[],wishSaved:S.settings.wishSaved||0,hourly:S.settings.hourly||0,selfMonth:S.settings.selfMonth||'',own:S.settings.own||{},cap:S.settings.cap||null,saved:S.settings.saved,savePct:S.settings.savePct,sugDone:S.settings.sugDone||[],catLimits:S.settings.catLimits||{},notes:S.settings.notes||[],mem:S.settings.mem||[],custom:S.settings.custom||[],rulesClr:S.settings.rulesClr||0,mt:S.settings.mt||0});
     if(sStr!==val.settings)up['settings']=sStr;
     const me=FB.devices[DEVID];if(!me||Date.now()-(me.t||0)>10*60000||me.n!==devName()){up['devices/'+DEVID]={n:devName(),t:Date.now()};FB.devices[DEVID]=up['devices/'+DEVID]}
     const real=Object.keys(up).some(k=>!k.startsWith('devices/'));
@@ -2862,9 +2943,11 @@ async function aiJson(prompt,k){
   return JSON.parse(await groqChat(k,m=>({model:m,temperature:0,response_format:{type:'json_object'},messages:[{role:'user',content:prompt}]})));
 }
 function aiRedact(t){return String(t).replace(/(баланс|остаток|доступно|қалдық|қолжетімді|available)[\s\S]*$/i,' ').replace(/\*+\s*\d{3,4}/g,' ').replace(/\s+/g,' ').trim().slice(0,300)}
+/* Қолданушының өз түзетулері (орын → санат): ЖИ сол әдетпен санаттасын */
+function userCatHints(){const R=S.settings.rules||{},ks=Object.keys(R).filter(k=>CATS[R[k]]&&R[k]!=='other').slice(-30);return ks.length?' Қолданушы бұрын өзі осылай санаттаған, ұқсас орынды да солай санатта: '+ks.map(k=>k+'→'+R[k]).join(', ')+'.':''}
 function aiPrompt(line){
   const cats=Object.keys(CATS).map(k=>k+'='+CATS[k].n).join(', ');
-  return 'Қазақстан банкінің push-хабарламасы. Тек JSON қайтар: {"amount":сан,"type":"out"|"in","merchant":"дүкеннің немесе адамның қысқа таза аты","cat":"санат кілті"}. Санаттар: '+cats+'. Ақша КЕЛСЕ (пополнение, поступление, зачисление, перевод от, возврат, зарплата, кешбэк, түсті) type=in және cat=income; ақша ШЫҚСА (покупка, оплата, списание, перевод на, снятие, төлем) type=out, cat=income ешқашан емес. Төлем емес болса (код, жарнама, кіру, бонус) тек {"skip":true}. Хабарлама: '+aiRedact(line);
+  return 'Қазақстан банкінің push-хабарламасы. Тек JSON қайтар: {"amount":сан,"type":"out"|"in","merchant":"дүкеннің немесе адамның қысқа таза аты","cat":"санат кілті"}. Санаттар: '+cats+'. Ақша КЕЛСЕ (пополнение, поступление, зачисление, перевод от, возврат, зарплата, кешбэк, түсті) type=in және cat=income; ақша ШЫҚСА (покупка, оплата, списание, перевод на, снятие, төлем) type=out, cat=income ешқашан емес. Төлем емес болса (код, жарнама, кіру, бонус) тек {"skip":true}.'+userCatHints()+' Хабарлама: '+aiRedact(line);
 }
 async function aiRun(){
   if(AIBUSY)return;AIBUSY=true;const k=aiKey();const N=window.UnemNative;let ch=0,cnt=0;
@@ -3068,7 +3151,7 @@ function kbdCheck(){const vh=window.visualViewport?window.visualViewport.height:
 window.addEventListener('resize',kbdCheck);if(window.visualViewport)window.visualViewport.addEventListener('resize',kbdCheck);
 document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('.send'))e.preventDefault()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='qaIn'){e.preventDefault();runAsk();return}if(e.key==='Tab')document.body.classList.add('kb')});document.addEventListener('pointerdown',()=>document.body.classList.remove('kb'));
-if(/[?&]test=1/.test(location.search))window.__unem={splitPush,S,numCheck,entityHints,normAct,takeActs,actRun,alerts,ruleData,detectCat,parseLine,chatReply,qaContext,outIn,sumOf,memLearn,notSpend,reconcile:typeof reconcile==='function'?reconcile:null,render};
+if(/[?&]test=1/.test(location.search))window.__unem={splitPush,S,numCheck,entityHints,normAct,takeActs,actRun,alerts,ruleData,detectCat,parseLine,chatReply,qaContext,outIn,sumOf,memLearn,notSpend,reconcile:typeof reconcile==='function'?reconcile:null,render,stParse,stMatch,stUndoInfo,applyLook,STYLES,qaFocus};
 boot();
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
