@@ -640,7 +640,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 94 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 95 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1110,6 +1110,19 @@ function stDraw(){
   $('#stList').innerHTML=nw.slice(0,6).map(r=>'<div class="rrow" style="gap:10px;justify-content:space-between"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(dayLabel(r.ts))+' · '+esc(r.merchant)+'</span><b class="num">'+(r.type==='in'?'+':'−')+money(r.amount)+'</b></div>').join('')+(nw.length>6?'<p class="note" style="margin:6px 0 0">…тағы '+(nw.length-6)+' жазба</p>':'');
   $('#stGo').hidden=!nw.length;$('#stGo').textContent=nw.length+' жазбаны қосу';
 }
+function openStmt(){ST.rows=[];$('#stStat').textContent='';$('#stList').innerHTML='';$('#stGo').hidden=true;$('#stFile').value='';$('#stDay').value=S.settings.stDay||'';openSheet('#sheetStmt')}
+/* Банк қосымшасынан «Бөлісу» арқылы келген үзінді-көшірме (Android): native файлды береді, біз оны ашып оқимыз */
+window.unemShare=async function(){
+  const N=window.UnemNative;if(!N||typeof N.takeShare!=='function')return;
+  for(let i=0;i<40&&!S.ready;i++)await sleep(250);
+  let j=null;try{j=JSON.parse(N.takeShare()||'null')}catch(e){}
+  if(!j||!j.b64){if(j&&j.err)toast(j.err);return}
+  const bin=atob(j.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  let name=String(j.name||'vypiska'),type=String(j.mime||'');
+  if(u8[0]===0x25&&u8[1]===0x50&&u8[2]===0x44&&u8[3]===0x46){type='application/pdf';if(!/\.pdf$/i.test(name))name+='.pdf'}
+  try{closeSheets()}catch(e){}
+  openStmt();stLoad(new File([u8],name,{type}));
+};
 async function stLoad(file){
   const st=$('#stStat');ST.rows=[];$('#stList').innerHTML='';$('#stGo').hidden=true;st.textContent='Оқып жатырмын…';
   try{
@@ -2473,7 +2486,7 @@ document.addEventListener('click',e=>{
     case 'eown':if(S.edit){S.edit.own=!S.edit.own;setOwnBtn()}break;
     case 'delEdit':{const id=S.edit&&S.edit.id;if(id){removeTx(id).then(ok=>{if(ok){closeSheets();toast('Жазба өшірілді')}})}break}
     case 'capEdit':{const D=capitalData();$('#capAmt').value=Math.round(D.total)||'';drawCapList();openSheet('#sheetCap');break}
-    case 'stmt':{ST.rows=[];$('#stStat').textContent='';$('#stList').innerHTML='';$('#stGo').hidden=true;$('#stFile').value='';$('#stDay').value=S.settings.stDay||'';openSheet('#sheetStmt');break}
+    case 'stmt':openStmt();break;
     case 'stImport':stImport();break
     case 'stLater':lsSet('aq.v1.stlater',new Date().toDateString());render();break
     case 'stDay':{const v=parseInt($('#stDay').value,10)||0;S.settings=Object.assign({},S.settings,{stDay:Math.max(0,Math.min(28,v))});saveSettings().then(()=>{render();toast(v>0?'Ай сайын '+v+'-күні еске салады':'Еске салу өшірілді')});break}
