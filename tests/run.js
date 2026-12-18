@@ -73,6 +73,18 @@ let fail=0;const ok=(n,c,x)=>{console.log((c?'✓ ':'✗ ')+n+(c?'':'  → '+JSO
   {const am=await page.evaluate(()=>['Покупка 1,234.00 KZT SMALL','Покупка 1.234 ₸ Magnum','Оплата 12 500,50 ₸ Kcell','Покупка 2,50 ₸ Test','Покупка 1 234 ₸ Magnum. Доступно 50 000 ₸'].map(l=>{const p=window.__unem.parseLine(l,{},Date.now());return p&&p.amount}));
    ok('мыңдық бөлгіш (1,234.00 / 1.234) дұрыс оқылады',am.join()==='1234,1234,12500.5,2.5,1234',am);
    const yc=await page.evaluate(()=>window.__unem.detectCat('Покупка 990 KZT в YANDEX.GO',{}));ok('YANDEX.GO → Көлік',yc==='transport',yc);}
+  {const r=await page.evaluate(()=>{const U=window.__unem,S=U.S,D=86400000,now=new Date(),b=new Date(now.getFullYear(),now.getMonth(),1,12).getTime();const keep=S.txs;
+     S.txs=[{id:'m1',ts:b,amount:8000,type:'out',cat:'food',merchant:'базар',src:'manual'},{id:'p1',ts:b+D,amount:2200,type:'out',cat:'transport',merchant:'Yandex Go',src:'push'},{id:'m2',ts:b,amount:5000,type:'out',cat:'fun',merchant:'кино',src:'manual'}];
+     const rows=[{ts:b+D,amount:7950,type:'out',merchant:'IP BAZAR',cat:'other'},{ts:b+3*D,amount:2200,type:'out',merchant:'YANDEX.GO',cat:'transport'},{ts:b+5*D,amount:5000,type:'out',merchant:'Cinema',cat:'fun'},{ts:b+D,amount:300000,type:'in',merchant:'Зарплата',cat:'income'}];
+     U.stMatch(rows);S.txs=keep;return rows.map(x=>(x.dup?x.match+(x.fix?'*':''):'new')).join()});
+   ok('үзінді-көшірме: қолмен жазылғаны (±күн, шамамен сома) мен push сәйкес, атауы сақталады',r==='m1*,p1,new,new',r);}
+  {const r=await page.evaluate(()=>{const U=window.__unem,S=U.S,old=JSON.stringify(S.look);const out=[];for(const st of ['snow','black','milk']){S.look.style=st;S.look.autoDark=false;U.applyLook();out.push(st+':'+document.documentElement.getAttribute('data-theme')+':'+getComputedStyle(document.documentElement).getPropertyValue('--accent').trim())}S.look=JSON.parse(old);U.applyLook();return out.join(' ')});
+   ok('стильдер: Ақ/Қара/Сүтті тақырыбы мен акценті',/snow:light:#1f5fbf black:dark:#7fb0ff milk:light:#0b6477/.test(r),r);}
+  {const r=await page.evaluate(()=>{const U=window.__unem,S=U.S,keep=S.txs,now=new Date(),y=now.getFullYear(),m=now.getMonth(),pm=m?m-1:11,py=m?y:y-1;
+     S.txs=[{id:'a',ts:new Date(py,pm,3,12).getTime(),amount:4000,type:'out',cat:'food',merchant:'Magnum'},{id:'b',ts:new Date(py,pm,9,12).getTime(),amount:2500,type:'out',cat:'food',merchant:'Magnum'},{id:'c',ts:new Date(py,pm,9,12).getTime(),amount:900,type:'out',cat:'transport',merchant:'Onay'},{id:'d',ts:new Date(y,m,1,12).getTime(),amount:7000,type:'out',cat:'food',merchant:'Magnum'}];
+     const mn=['қаңтарда','ақпанда','наурызда','сәуірде','мамырда','маусымда','шілдеде','тамызда','қыркүйекте','қазанда','қарашада','желтоқсанда'][pm];
+     const f=U.qaFocus(mn+' Magnum-ға қанша кетті');S.txs=keep;return f});
+   ok('чат: сұраққа сай кезең мен орын бойынша дәл қосынды',/шығыс 6500 ₸ \(2 жазба\)/.test(r),r.slice(0,200));}
 
   /* ЖИ сервері: кілтсіз істейді; күндік лимит түсінікті хабар береді */
   {const p3=await b.newPage();let mode='ok',seen={};
