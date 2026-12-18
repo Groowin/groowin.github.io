@@ -660,7 +660,7 @@ html[data-home=tiles] .wcard .big{font-size:26px}
       <textarea class="field" id="bkText" hidden rows="4" placeholder="Көшірме мәтіні осында" style="margin-top:10px"></textarea>
       <div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="stWipe" type="button">Үзінді-көшірме жазбаларын өшіру</button><button class="btn ghost" data-act="clearRules" type="button">Санат жадын тазалау</button><button class="btn ghost" data-act="wipeAll" type="button" style="color:var(--bad)">Барлық деректі өшіру</button></div>
     </div>
-    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 97 · негізін қалаған Аскеров Алмас</p>
+    <p class="note" style="text-align:center;margin:0">Үнем · нұсқа 98 · негізін қалаған Аскеров Алмас</p>
   </div>
 </div>
 
@@ -1336,7 +1336,7 @@ function render(){
 
 /* ---------- sheets ---------- */
 function openSheet(id){const s=$(id);s.hidden=false;return s}
-function closeSheets(){$$('.sheet').forEach(s=>{s.hidden=true});}
+function closeSheets(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('.sheet')&&ae.blur)ae.blur();$$('.sheet').forEach(s=>{s.hidden=true});}
 function setAddType(v){$$('#addType button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));$('#addText').placeholder=v==='in'?'зарплата 250000\nшәкіртақы 40000':'кофе 1500, такси 2200\nкеше базарға 8 мың'}
 const AIC={};
 function aiRow(it,r){
@@ -3166,6 +3166,8 @@ let MAXH=window.innerHeight;
 function kbdCheck(){const vh=window.visualViewport?window.visualViewport.height:window.innerHeight;MAXH=Math.max(MAXH,window.innerHeight);const on=Math.min(vh,window.innerHeight)<MAXH*0.8;if(on===document.body.classList.contains('kbd'))return;document.body.classList.toggle('kbd',on);if(S.tab==='advice')requestAnimationFrame(()=>scr())}
 window.addEventListener('resize',kbdCheck);if(window.visualViewport)window.visualViewport.addEventListener('resize',kbdCheck);
 document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('.send'))e.preventDefault()});
+/* Android WebView: пернетақта ашылып, әріп өріске түспейтін қатенің алдын алу — фокус алған сайын IME байланысын жаңартамыз */
+document.addEventListener('focusin',e=>{const t=e.target,N=window.UnemNative;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName)||!N||typeof N.imeReset!=='function')return;setTimeout(()=>{if(document.activeElement===t){try{N.imeReset()}catch(x){}}},80)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='qaIn'){e.preventDefault();runAsk();return}if(e.key==='Tab')document.body.classList.add('kb')});document.addEventListener('pointerdown',()=>document.body.classList.remove('kb'));
 if(/[?&]test=1/.test(location.search))window.__unem={splitPush,S,numCheck,entityHints,normAct,takeActs,actRun,alerts,ruleData,detectCat,parseLine,chatReply,qaContext,outIn,sumOf,memLearn,notSpend,reconcile:typeof reconcile==='function'?reconcile:null,render,stParse,stMatch,stUndoInfo,applyLook,STYLES,qaFocus};
 boot();
